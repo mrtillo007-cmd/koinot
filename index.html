@@ -32,6 +32,9 @@ if(W.setHeaderColor)try{W.setHeaderColor('#04060c')}catch(e){}if(W.setBackground
 header>div:first-child{flex:1 1 auto;min-width:0}
 header::before{content:"";position:absolute;inset:0 0 -28px 0;background:linear-gradient(to bottom,rgba(4,6,12,.94) 0,rgba(4,6,12,.82) 62%,rgba(4,6,12,0) 100%);z-index:-1;pointer-events:none}
 header{z-index:2;position:fixed;top:0;left:0;right:0;padding:16px 18px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#backb{pointer-events:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(12,17,30,.85);color:#fff;font:400 30px/1 system-ui,sans-serif;padding:0 0 4px;cursor:pointer;display:grid;place-items:center}
+#backb[hidden]{display:none}
+.ttlrow{display:flex;align-items:center;gap:10px}
 h1{font:700 clamp(30px,6vw,46px)/1.05 "Exo 2",system-ui,sans-serif;margin:0;letter-spacing:.01em}
 .sub{margin:6px 0 0;color:var(--dim);font-size:14px;max-width:30ch}
 details{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:270px}
@@ -47,7 +50,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 <div id="stage" aria-label="Yer sayyorasining 3D modeli. Burish uchun torting, yaqinlashtirish uchun g'ildirak yoki ikki barmoq." role="img"></div>
 <header>
   <div>
-    <h1>Yer</h1>
+    <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Orqaga">‹</button><h1>Yer</h1></div>
     <p class="sub" id="hint">Davlatlar chizilmoqda…</p>
     <nav id="modes" aria-label="Ko‘rinish"><button type="button" data-m="earth" aria-pressed="true">Yer</button><button type="button" data-m="astro" aria-pressed="false">Astronomiya</button><button type="button" data-m="phys" aria-pressed="false">Fizika</button></nav>
     <nav id="astroNav" hidden aria-label="Astronomiya bo‘limlari"><button type="button" data-a="solar">Quyosh tizimi</button><button type="button" data-a="galaxy">Somon yo‘li</button><button type="button" data-a="sky">Osmon</button><button type="button" data-a="seasons">Fasllar</button><button type="button" data-a="eclipse">Oy va tutilish</button><button type="button" data-a="scale">O‘lchamlar</button></nav>
@@ -1826,8 +1829,10 @@ function focusOn(k){
   else{const b=bodies[k];focus=b.mesh;rT=Math.max(1.4,b.r*(k==='saturn'?7:6))}
   vT=vP=0;
 }
+var navStack=[],navBack=false;
 function setMode(m){
   if(m===mode)return;
+  if(!navBack){navStack.push(mode);if(navStack.length>40)navStack.shift()}
   views[mode]={theta,phi,radius};
   if(m==='solar'&&!T){T=makeT();sunMesh.material.map=T.sun;sunMesh.material.color.set(0xffffff);sunMesh.material.needsUpdate=true;
     for(const k in bodies)if(k!=='earth'){const mt=bodies[k].mesh.material;mt.map=T[k];mt.color.set(0xffffff);mt.needsUpdate=true;}}
@@ -3579,8 +3584,28 @@ function openLabDlg(){
   if(SINFX[labSinf]){lab='Astronomiya';SINFX[labSinf].forEach(([k,t,d])=>buf+=item(k,t,d));flush()}
   $('labList').innerHTML=seg+(labSinf==='all'?'':'<p class="src" style="margin:8px 4px 0">'+labSinf+'-sinf darsligidagi mavzular bo‘yicha: '+cnt+' ta</p>')+h;$('labDlg').hidden=false}
 $('labAll').onclick=openLabDlg;$('labClose').onclick=()=>{$('labDlg').hidden=true};
-$('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;setMode(b.dataset.p)});
+$('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;const was=mode;setMode(b.dataset.p);if(mode!==was)navStack.push('#labDlg')});
 applySinf();
+/* ---------- Orqaga tugmasi ---------- */
+const TGW=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton?window.Telegram.WebApp:null;
+function backTargets(){return !$('labDlg').hidden||!$('locDlg').hidden||!$('search').hidden||!$('cmap').hidden||!cardEl.hidden||!!fQ||navStack.length>0||mode!=='earth'}
+function goBack(){
+  if(!$('labDlg').hidden){$('labDlg').hidden=true;return updBack()}
+  if(!$('locDlg').hidden){$('locDlg').hidden=true;locPick=false;return updBack()}
+  if(!$('search').hidden){closeSearch();return updBack()}
+  if(!$('cmap').hidden){closeCMap();return updBack()}
+  if(!cardEl.hidden){const x=cardEl.querySelector('.x');if(x)x.click();else cardEl.hidden=true;cardEl.hidden=true;return updBack()}
+  if(fQ){fQ=null;$('P_formulas').dataset.built='';fRender();return updBack()}
+  while(navStack.length){const p=navStack.pop();if(p==='#labDlg'){openLabDlg();return updBack()}if(p!==mode){navBack=true;setMode(p);navBack=false;return updBack()}}
+  if(mode!=='earth'){navBack=true;setMode('earth');navBack=false}
+  updBack();
+}
+let backShown=null;
+function updBack(){const s=backTargets();if(s===backShown)return;backShown=s;$('backb').hidden=!s;if(TGW){try{s?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}}}
+$('backb').onclick=goBack;
+if(TGW){try{TGW.BackButton.onClick(goBack)}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('input,textarea'))goBack()});
+setInterval(updBack,250);updBack();
 /* ---------- Mening joyim ---------- */
 const UZC=[['Toshkent',41.311,69.279],['Samarqand',39.654,66.959],['Buxoro',39.768,64.421],['Andijon',40.783,72.344],['Namangan',40.998,71.672],['Farg‘ona',40.389,71.783],['Qo‘qon',40.528,70.943],['Marg‘ilon',40.471,71.725],['Shahrixon',40.713,72.057],['Asaka',40.641,72.239],['Xonobod',40.803,72.99],['Baliqchi',40.87,71.86],['Izboskan',40.92,72.25],['Paxtaobod',40.93,72.5],['Xo‘jaobod',40.67,72.56],['Qo‘rg‘ontepa',40.73,72.76],['Buloqboshi',40.62,72.5],['Jalaquduq',40.72,72.64],['Oltinko‘l',40.8,72.17],['Marhamat',40.5,72.32],['Chust',41.0,71.24],['Kosonsoy',41.25,71.55],['Pop',40.87,71.11],['Uchqo‘rg‘on',41.11,72.08],['Quva',40.52,72.07],['Rishton',40.357,71.284],['Oltiariq',40.39,71.48],['Chirchiq',41.469,69.582],['Olmaliq',40.845,69.598],['Angren',41.017,70.143],['Bekobod',40.221,69.269],['Nurafshon',41.04,69.36],['Yangiyo‘l',41.112,69.047],['Nukus',42.46,59.6],['Qo‘ng‘irot',43.05,58.84],['Chimboy',42.93,59.77],['Beruniy',41.69,60.75],['To‘rtko‘l',41.55,61.0],['Mo‘ynoq',43.77,59.02],['Xiva',41.378,60.364],['Urganch',41.55,60.63],['Qarshi',38.86,65.79],['Shahrisabz',39.058,66.834],['Kitob',39.12,66.88],['G‘uzor',38.62,66.25],['Termiz',37.224,67.278],['Denov',38.27,67.89],['Sherobod',37.67,67.0],['Boysun',38.2,67.2],['Jarqo‘rg‘on',37.5,67.41],['Qumqo‘rg‘on',37.83,67.59],['Navoiy',40.103,65.374],['Zarafshon',41.574,64.201],['Uchquduq',42.16,63.55],['Kogon',39.722,64.552],['G‘ijduvon',40.1,64.68],['Jizzax',40.116,67.842],['Guliston',40.49,68.78],['Yangiyer',40.275,68.822],['Kattaqo‘rg‘on',39.899,66.257],['Urgut',39.4,67.25],['Ishtixon',39.97,66.49]];
 let LOC={name:'Toshkent',lat:41.31,lon:69.24,set:false};
