@@ -54,7 +54,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 <div id="stage" aria-label="3D-модель Земли. Тяните, чтобы вращать; колесо или два пальца — приблизить." role="img"></div>
 <header>
   <div>
-    <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Назад">‹</button><h1>Земля</h1><button id="langb" type="button" aria-label="Язык: русский / oʻzbekcha">RU</button></div>
+    <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Назад">‹</button><h1>Земля</h1><button id="langb" type="button" aria-label="Язык: русский / oʻzbekcha">UZ</button></div>
     <p class="sub" id="hint">Рисуются страны…</p>
     <nav id="modes" aria-label="Вид"><button type="button" data-m="earth" aria-pressed="true">Земля</button><button type="button" data-m="astro" aria-pressed="false">Астрономия</button><button type="button" data-m="phys" aria-pressed="false">Физика</button></nav>
     <nav id="astroNav" hidden aria-label="Разделы астрономии"><button type="button" data-a="solar">Солнечная система</button><button type="button" data-a="galaxy">Млечный Путь</button><button type="button" data-a="sky">Небо</button><button type="button" data-a="seasons">Времена года</button><button type="button" data-a="eclipse">Луна и затмения</button><button type="button" data-a="scale">Размеры</button><button type="button" data-a="aweight">Ваш вес на планетах</button><button type="button" data-a="astar">Жизнь звезды</button><button type="button" data-a="amoon">Лунный календарь</button><button type="button" data-a="ahist">История космоса</button></nav>
@@ -449,7 +449,7 @@ body:not([data-mode=earth]) #quiz{display:none!important}
   <button id="locb" type="button" class="locb">Моё место</button>
   <button id="city" type="button" aria-pressed="false">Ташкент<span class="lbl-long"> — найти</span></button>
   <button id="lights" type="button" aria-pressed="true">Огни</button>
-  <button id="issb" type="button" aria-pressed="true">XKS</button>
+  <button id="issb" type="button" aria-pressed="true">МКС</button>
   <button id="quiz" type="button" aria-pressed="false">Тест</button>
   </div>
 </div>
@@ -2713,7 +2713,7 @@ const iss=new THREE.Group();iss.position.set(1.075,0,0);issPiv.add(iss);
   issG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.35})));
 }
 let issOn=true;
-const issTag=document.createElement('span');issTag.textContent='XKS';labBox.appendChild(issTag);issTag.className='iss';
+const issTag=document.createElement('span');issTag.textContent='МКС';labBox.appendChild(issTag);issTag.className='iss';
 /* ---------- Kometa ---------- */
 const AUMAP=[[0,3.4],[.39,6],[.72,8.5],[1,11.5],[1.52,14.5],[2.77,19],[5.2,25],[9.5,33],[19.2,41],[30.1,48],[39.5,55],[67.8,66],[120,78]];
 function auToM(r){for(let i=1;i<AUMAP.length;i++)if(r<=AUMAP[i][0]){const a=AUMAP[i-1],b=AUMAP[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 78}
