@@ -54,7 +54,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
     <p class="sub" id="hint">Davlatlar chizilmoqda…</p>
     <nav id="modes" aria-label="Ko‘rinish"><button type="button" data-m="earth" aria-pressed="true">Yer</button><button type="button" data-m="astro" aria-pressed="false">Astronomiya</button><button type="button" data-m="phys" aria-pressed="false">Fizika</button></nav>
     <nav id="astroNav" hidden aria-label="Astronomiya bo‘limlari"><button type="button" data-a="solar">Quyosh tizimi</button><button type="button" data-a="galaxy">Somon yo‘li</button><button type="button" data-a="sky">Osmon</button><button type="button" data-a="seasons">Fasllar</button><button type="button" data-a="eclipse">Oy va tutilish</button><button type="button" data-a="scale">O‘lchamlar</button><button type="button" data-a="aweight">Sayyorada vazningiz</button><button type="button" data-a="astar">Yulduz hayoti</button><button type="button" data-a="amoon">Oy taqvimi</button><button type="button" data-a="ahist">Kosmos tarixi</button></nav>
-    <nav id="physNav" hidden aria-label="Fizika tajribalari"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Laboratoriyalar</button><button type="button" data-p="formulas" class="fbtn">ƒ Formulalar</button><i>Mexanika</i><button type="button" data-p="motion">Harakat</button><button type="button" data-p="gravity">Tortishish</button><button type="button" data-p="projectile">Otish</button><button type="button" data-p="pendulum">Mayatnik</button><button type="button" data-p="spring">Prujina</button><button type="button" data-p="incline">Qiya tekislik</button><button type="button" data-p="lever">Richag</button><button type="button" data-p="collision">Impuls</button><button type="button" data-p="energy">Energiya</button><button type="button" data-p="archimedes">Arximed</button><button type="button" data-p="press">Gidravlik press</button><button type="button" data-p="launch">Kosmik tezlik</button><i>Issiqlik</i><button type="button" data-p="heatq">Issiqlik miqdori</button><button type="button" data-p="states">Modda holatlari</button><button type="button" data-p="gas">Gaz qonunlari</button><i>Elektr va magnetizm</i><button type="button" data-p="coulomb">Zaryadlar</button><button type="button" data-p="circuit">Elektr zanjiri</button><button type="button" data-p="capacitor">Kondensator</button><button type="button" data-p="magnet">Magnit maydon</button><button type="button" data-p="induction">Induksiya</button><button type="button" data-p="transformer">Transformator</button><i>Optika va to‘lqinlar</i><button type="button" data-p="mirror">Ko‘zgu</button><button type="button" data-p="refraction">Sinish</button><button type="button" data-p="lens">Linza</button><button type="button" data-p="prism">Prizma</button><button type="button" data-p="sound">Tovush</button><button type="button" data-p="waves">Interferensiya</button><i>Atom fizikasi</i><button type="button" data-p="photo">Fotoeffekt</button><button type="button" data-p="decay">Radioaktivlik</button><i>Yer</i><button type="button" data-p="layers">Yer ichi</button></nav>
+    <nav id="physNav" hidden aria-label="Fizika tajribalari"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Laboratoriyalar</button><button type="button" data-p="formulas" class="fbtn">ƒ Formulalar</button><i>Mexanika</i><button type="button" data-p="motion">Harakat</button><button type="button" data-p="gravity">Tortishish</button><button type="button" data-p="projectile">Otish</button><button type="button" data-p="pendulum">Mayatnik</button><button type="button" data-p="spring">Prujina</button><button type="button" data-p="incline">Qiya tekislik</button><button type="button" data-p="lever">Richag</button><button type="button" data-p="collision">Impuls</button><button type="button" data-p="energy">Energiya</button><button type="button" data-p="archimedes">Arximed</button><button type="button" data-p="press">Gidravlik press</button><button type="button" data-p="launch">Kosmik tezlik</button><i>Issiqlik</i><button type="button" data-p="heatq">Issiqlik miqdori</button><button type="button" data-p="states">Modda holatlari</button><button type="button" data-p="gas">Gaz qonunlari</button><i>Elektr va magnetizm</i><button type="button" data-p="coulomb">Zaryadlar</button><button type="button" data-p="circuit">Elektr zanjiri</button><button type="button" data-p="capacitor">Kondensator</button><button type="button" data-p="magnet">Magnit maydon</button><button type="button" data-p="induction">Induksiya</button><button type="button" data-p="transformer">Transformator</button><i>Optika va to‘lqinlar</i><button type="button" data-p="mirror">Ko‘zgu</button><button type="button" data-p="refraction">Sinish</button><button type="button" data-p="lens">Linza</button><button type="button" data-p="prism">Prizma</button><button type="button" data-p="sound">Tovush</button><button type="button" data-p="waves">Interferensiya</button><button type="button" data-p="emspec">EM to‘lqinlar shkalasi</button><i>Atom fizikasi</i><button type="button" data-p="photo">Fotoeffekt</button><button type="button" data-p="decay">Radioaktivlik</button><button type="button" data-p="atom">Atom tuzilishi</button><i>Yer</i><button type="button" data-p="layers">Yer ichi</button></nav>
   </div>
   <div class="hr"><button id="sopen" type="button" aria-label="Davlat yoki viloyat qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <details>
@@ -162,6 +162,28 @@ body:not([data-mode=earth]) header details,body:not([data-mode=earth]) #tag,body
 #lab2d{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
 #physNav{pointer-events:auto;display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 #physNav[hidden],#astroNav[hidden]{display:none}
+.ftabs{margin-bottom:4px}
+.mq{background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mqh{display:flex;align-items:center;gap:8px}.mqn{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(74,163,255,.18);color:#8cc6ff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.mqt{font-weight:700;font-size:14px}.mqh em{margin-left:auto;font-style:normal;color:#ffb547;font-size:11px;font-weight:600}
+.mq p{margin:8px 0;font-size:15px;line-height:1.5}
+.mqhint,.mqsol{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.5}
+.mq.sh .mqhint{display:block;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.35)}
+.mq.ss .mqsol{display:block;background:rgba(125,255,168,.08);border:1px solid rgba(125,255,168,.3)}
+.mqsol ol{margin:0;padding-left:20px}.mqsol li{margin:3px 0}.mqans{margin:6px 0 0!important}.mqans b{color:#7dffa8}
+.tbl{background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.tblh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:0 14px;border:0;background:none;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.tblh span{color:var(--dim);font-size:20px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:var(--dim);font-weight:600;font-size:12px;padding:6px 14px}
+.tbl td{padding:7px 14px;border-top:1px solid var(--line)}.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.cvbox{display:flex;gap:8px;margin:8px 0}.cvbox input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);padding:0 12px;font-size:20px;font-weight:700}
+.cvbox select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#121827;color:var(--ink);padding:0 10px;font-size:15px;max-width:52%}
+.cvdl{background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;padding:6px 12px}.cvdl dd{font-variant-numeric:tabular-nums;font-weight:600}.cvdl .cvme{color:var(--sun)}
+.sci{background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.scih{display:flex;gap:10px;align-items:center}.scii{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,181,71,.12);display:grid;place-items:center;font-size:22px}
+.scih b{display:block;font-size:16px}.scih span{color:var(--dim);font-size:12px}
+.sci p{margin:8px 0;font-size:14px;line-height:1.5;color:#cfd6e4}.sci button{min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;cursor:pointer}
+
 .apage h2{margin:0;font-size:22px}.apage h3{margin:20px 2px 10px}
 .wtop{background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .wtop label{display:block;font-size:15px;margin-bottom:6px}.wtop b{color:var(--sun);font-size:18px}.wtop input{width:100%}
@@ -3552,8 +3574,12 @@ function fRender(){
   const P=$('P_formulas');if(fQ){fQuizRender();return}
   const seg=['all','7','8','9','10','11'].map(s=>'<button type="button" data-fs="'+s+'" aria-pressed="'+(s===labSinf)+'">'+(s==='all'?'Hammasi':s+'-sinf')+'</button>').join('');
   let h='',n=0;FSEC.forEach((sec,i)=>{const fs=FL.filter(f=>f.sec===i&&fVisible(f));if(!fs.length)return;n+=fs.length;h+='<h3>'+sec+'</h3>'+fs.map(f=>'<div class="fcard'+(fOpen===f.id?' open':'')+'" data-f="'+f.id+'"><button type="button" class="fhead" aria-expanded="'+(fOpen===f.id)+'"><span class="fx">'+f.disp+'</span><span class="fn">'+f.name+(labSinf==='all'?' <em>'+f.sf.join(' · ')+'-sinf</em>':'')+'</span></button>'+(fOpen===f.id?fBody(f):'')+'</div>').join('')});
-  if(!P.dataset.built){P.innerHTML='<div class="ftop"><input id="fq" type="search" placeholder="Qidirish: tezlanish, Om, zichlik…" autocomplete="off" aria-label="Formula qidirish"><button type="button" id="fquiz" class="hl">Test</button></div><div class="sinfSeg" id="fseg"></div><p class="src" id="fcount"></p><div id="flist"></div>';P.dataset.built=1;$('fq').value=fSearch;
+  if(!P.dataset.built){P.innerHTML='<div class="sinfSeg ftabs" id="ftabs"></div><div class="ftop"><input id="fq" type="search" placeholder="Qidirish: tezlanish, Om, zichlik…" autocomplete="off" aria-label="Formula qidirish"><button type="button" id="fquiz" class="hl">Test</button></div><div class="sinfSeg" id="fseg"></div><p class="src" id="fcount"></p><div id="flist"></div>';P.dataset.built=1;$('fq').value=fSearch;
     $('fq').addEventListener('input',e=>{fSearch=e.target.value;fRender()});$('fquiz').onclick=fQuizStart}
+  $('ftabs').innerHTML=FTABS.map(([k,n])=>'<button type="button" data-ft="'+k+'" aria-pressed="'+(k===fTab)+'">'+n+'</button>').join('');
+  {const at=$('ftabs').querySelector('[aria-pressed=true]');if(at)$('ftabs').scrollLeft=Math.max(0,at.offsetLeft-$('ftabs').clientWidth/2+at.clientWidth/2);}
+  {const isF=fTab==='f';P.querySelector('.ftop').style.display=isF?'':'none';$('fseg').style.display=(isF||fTab==='m')?'':'none';$('fcount').style.display=isF?'':'none';
+  if(!isF){$('fseg').innerHTML=seg;$('flist').innerHTML=fTab==='m'?mqRender():fTab==='j'?tblRender():fTab==='k'?cvRender():sciRender();return}}
   $('fseg').innerHTML=seg;$('fcount').textContent=n+' ta formula'+(labSinf==='all'?'':' · '+labSinf+'-sinf')+'. Bossangiz — izoh va kalkulyator ochiladi.';
   $('flist').innerHTML=h||'<p class="src">Topilmadi. Boshqa so‘z bilan qidiring yoki «Hammasi»ni tanlang.</p>';
 }
@@ -3568,7 +3594,13 @@ function fCalc(id){const f=FL.find(x=>x.id===id),card=document.querySelector('.f
   if(r===null){out.textContent='Bu qiymatlar bilan yechim topilmadi. Qiymatlar va birliklarni tekshiring.';return}
   empty[0].value=String(+r.toPrecision(6)).replace('.',',');empty[0].classList.add('got');
   out.innerHTML='<b>'+vv.s+' = '+fNum(r)+(vv.u?' '+vv.u:'')+'</b> — '+vv.n;}
-function fClick(e){const s=e.target.closest('[data-fs]');if(s){labSinf=s.dataset.fs;applySinf();fRender();return}
+function fClick(e){
+  const ft=e.target.closest('[data-ft]');if(ft){fTab=ft.dataset.ft;fRender();$('P_formulas').scrollTop=0;return}
+  const mt=e.target.closest('[data-mt]');if(mt){mt.closest('.mq').classList.toggle(mt.dataset.mt==='h'?'sh':'ss');return}
+  const ml=e.target.closest('[data-mlab]');if(ml){setMode(ml.dataset.mlab);return}
+  const tb=e.target.closest('[data-tb]');if(tb){tblOpen=tblOpen===+tb.dataset.tb?-1:+tb.dataset.tb;fRender();return}
+  const cc=e.target.closest('[data-cc]');if(cc){cvCat=cc.dataset.cc;cvU=cvCat==='Tezlik'?1:0;cvV=cvCat==='Harorat'?'25':cvCat==='Tezlik'?'72':'1';fRender();return}
+  const s=e.target.closest('[data-fs]');if(s){labSinf=s.dataset.fs;applySinf();fRender();return}
   const a=e.target.closest('[data-fa]');if(a){const id=a.closest('.fcard').dataset.f,f=FL.find(x=>x.id===id);if(a.dataset.fa==='calc')fCalc(id);else if(a.dataset.fa==='lab')setMode(f.lab);else{a.closest('.fcard').querySelectorAll('input[data-v]').forEach(i=>{const v=f.vars.find(q=>q.k===i.dataset.v);i.value=v.d?String(v.d).replace('.',','):'';i.classList.remove('got','bad')});a.closest('.fcard').querySelector('.fout').textContent=''}return}
   const hd=e.target.closest('.fhead');if(hd){const id=hd.parentNode.dataset.f;fOpen=fOpen===id?null:id;fRender();if(fOpen){const c=document.querySelector('.fcard[data-f="'+id+'"]');c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
   const q=e.target.closest('[data-qa]');if(q)fQuizAnswer(+q.dataset.qa);if(e.target.closest('[data-qn]'))fQuizNext();if(e.target.closest('[data-qx]')){fQ=null;$('P_formulas').dataset.built='';fRender()}}
@@ -3588,7 +3620,7 @@ function fQuizAnswer(i){if(fQ.ans!==null)return;fQ.ans=i;if(fQ.cur.o[i]===fQ.cur
 function fQuizNext(){fQ.i++;fQ.ans=null;fQ.cur=fMakeQ(fQ.pool);fQuizRender();$('P_formulas').scrollTop=0}
 LABS.formulas={draw(){labArea();const P=$('P_formulas'),t=Math.round(hdrEl.getBoundingClientRect().bottom)+4;if(P.style.top!==t+'px')P.style.top=t+'px';if(!P.dataset.built&&!fQ)fRender()}};
 
-$('P_formulas').addEventListener('click',fClick);$('P_formulas').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.fcalc'))fCalc(e.target.closest('.fcard').dataset.f)});
+$('P_formulas').addEventListener('click',fClick);$('P_formulas').addEventListener('input',e=>{if(e.target.id==='cvin'){cvV=e.target.value;$('cvres').innerHTML=cvResHTML()}});$('P_formulas').addEventListener('change',e=>{if(e.target.id==='cvu'){cvU=+e.target.value;$('cvres').innerHTML=cvResHTML()}});$('P_formulas').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.fcalc'))fCalc(e.target.closest('.fcard').dataset.f)});
 /* ===== ASTRONOMIYA: qo‘shimcha bo‘limlar ===== */
 const ASTRO2=['aweight','astar','amoon','ahist'];
 const STARS_BG=Array.from({length:160},(_,i)=>{const r=rng(i*7919+13);return[r(),r(),r()*1.3+.3,r()]});
@@ -3734,17 +3766,176 @@ function hRender(){$('hBody').innerHTML=HIST.filter(h=>hFilter==='all'||h[4]).ma
 LABS.ahist={draw(){starBg();const P=$('P_ahist');pageTop(P);if(!hBuilt){hBuilt=true;hRender();P.addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(b){hFilter=b.dataset.hf;hRender()}})}}};
 
 mkPanel('astar','Yulduzlarning hayot yo‘li','Tumanlikdan oxirigacha',[{t:'c',id:'slm',v:'1',o:[['1','Quyoshdek yulduz'],['2','Massiv (8–20 M☉)'],['3','O‘ta massiv (25+ M☉)']]},{t:'b',o:[['prev','‹ Oldingi'],['play','⏸ To‘xtatish'],['next','Keyingi ›']]}],'Yulduz qanday tugashini uning massasi hal qiladi. Rasmlar masshtabda emas. M☉ — Quyosh massasi.');
+/* 15. Atom tuzilishi */
+const ELEM=[['Vodorod','H',0],['Geliy','He',2],['Litiy','Li',4],['Berilliy','Be',5],['Bor','B',6],['Uglerod','C',6],['Azot','N',7],['Kislorod','O',8],['Ftor','F',10],['Neon','Ne',10],['Natriy','Na',12],['Magniy','Mg',12],['Alyuminiy','Al',14],['Kremniy','Si',14],['Fosfor','P',16],['Oltingugurt','S',16],['Xlor','Cl',18],['Argon','Ar',22],['Kaliy','K',20],['Kalsiy','Ca',20]];
+const shells=Z=>{const cap=[2,8,8,2],r=[];let z=Z;for(const c of cap){if(z<=0)break;const k=Math.min(c,z);r.push(k);z-=k}return r};
+const SER=['','Layman (ultrabinafsha)','Balmer (ko‘rinadigan)','Pashen (infraqizil)','Brekket (infraqizil)','Pfund (infraqizil)'];
+let atCur=2,atAn=null,atA=0;
+const atLam=(hi,lo)=>1e9/(1.097e7*(1/(lo*lo)-1/(hi*hi)));
+function atFix(){if(LV.an2>=LV.an1){LV.an2=LV.an1-1;const e=$('L_an2');if(e)e.value=LV.an2}}
+LABS.atom={draw(dt){
+  const A=labArea(),tl=performance.now()/1000;atA+=dt;
+  if(LV.amd==='shell'){
+    const Z=+LV.az,[nm,sym,N]=ELEM[Z-1],sh=shells(Z),cx=A.x+A.w/2,cy=A.y+Math.min(A.h*.46,A.w*.5),Rm=Math.min(A.w*.46,A.h*.44),nr=8+Math.sqrt(Z+N)*4.2;
+    sh.forEach((cnt,i)=>{const r=nr+16+(Rm-nr-16)*(i+1)/4;lx.strokeStyle='rgba(140,200,255,.35)';lx.lineWidth=1.5;lx.beginPath();lx.arc(cx,cy,r,0,7);lx.stroke();
+      for(let j=0;j<cnt;j++){const a=j/cnt*6.283+tl*(.6-i*.12);disc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5,'#4aa3ff');tx('−',cx+Math.cos(a)*r,cy+Math.sin(a)*r+3.5,{a:'center',c:'#fff',f:'700 9px system-ui,sans-serif'})}});
+    const tot=Z+N;for(let i=0;i<tot;i++){const r=rng(i*17+Z)(),a=i*2.399,d=Math.sqrt(i/tot)*(nr-4);const isP=Math.floor((i+1)*Z/tot)!==Math.floor(i*Z/tot);disc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,4.2,isP?'#ff6b6b':'#a8b0bf')}
+    tx(sym,A.x+14,A.y+34,{c:'#fff',f:'800 34px system-ui,sans-serif'});tx(nm,A.x+14,A.y+56,{c:'#cfd6e4',f:B13});
+    tx('● proton',A.x+A.w-12,A.y+18,{a:'right',c:'#ff8a8a',f:F11});tx('● neytron',A.x+A.w-12,A.y+34,{a:'right',c:'#c4c9d2',f:F11});tx('● elektron',A.x+A.w-12,A.y+50,{a:'right',c:'#8cc6ff',f:F11});
+    return}
+  atFix();const hi=+LV.an1,lo=+LV.an2,narrow=A.w<560,ow=narrow?A.w:A.w*.55,cx=A.x+ow/2,cy=A.y+(narrow?A.h*.34:A.h*.46),Rm=Math.min(ow*.45,(narrow?A.h*.32:A.h*.42)),rn=n=>Rm*(.12+.88*(n-1)/5);
+  for(let n=1;n<=6;n++){lx.strokeStyle=n===hi||n===lo?'rgba(255,181,71,.6)':'rgba(255,255,255,.16)';lx.lineWidth=n===hi||n===lo?2:1;lx.setLineDash(n===hi||n===lo?[]:[3,4]);lx.beginPath();lx.arc(cx,cy,rn(n),0,7);lx.stroke();lx.setLineDash([]);tx('n='+n,cx+Math.cos(-.78)*rn(n)+3,cy+Math.sin(-.78)*rn(n)-2,{c:n===hi||n===lo?'#ffd28a':DIM,f:'10px system-ui,sans-serif'})}
+  glow(cx,cy,14,'#ff8a8a','#ff6b6b00');disc(cx,cy,6,'#ff6b6b');
+  let er=rn(atCur);const lam=atLam(hi,lo),col=lam>=380&&lam<=750?wlCol(lam):lam<380?'#b36bff':'#ff5a3c';
+  if(atAn){atAn.t+=dt;const k=Math.min(1,atAn.t/1.4);
+    if(atAn.type==='emit'){er=rn(hi)+(rn(lo)-rn(hi))*Math.min(1,k*2.2);if(k*2.2>=1)atCur=lo;const pd=Math.max(0,k-.3)/.7*(Rm*1.2);if(k>.3){const a=-.6,px=cx+Math.cos(a)*(rn(lo)+pd),py=cy+Math.sin(a)*(rn(lo)+pd);const pts=[];for(let i=0;i<30;i++){const s=i/29*40;pts.push([px-Math.cos(a)*s+Math.sin(a)*Math.sin(s/3+atA*12)*4,py-Math.sin(a)*s-Math.cos(a)*Math.sin(s/3+atA*12)*4])}line(pts,col,2.5);tx('foton',px+6,py-6,{c:col,f:B12})}}
+    else{const pd=(1-Math.min(1,k/.6))*(Rm*1.2);if(k<.6){const a=2.5,px=cx+Math.cos(a)*(rn(lo)+pd),py=cy+Math.sin(a)*(rn(lo)+pd);const pts=[];for(let i=0;i<30;i++){const s=i/29*40;pts.push([px+Math.cos(a)*s+Math.sin(a)*Math.sin(s/3+atA*12)*4,py+Math.sin(a)*s-Math.cos(a)*Math.sin(s/3+atA*12)*4])}line(pts,col,2.5)}else{er=rn(lo)+(rn(hi)-rn(lo))*Math.min(1,(k-.6)/.4*1.5);if(k>=.9)atCur=hi}}
+    if(atAn.t>1.6)atAn=null}
+  const ea=atA*2.2/Math.sqrt(atCur);disc(cx+Math.cos(ea)*er,cy+Math.sin(ea)*er,6,'#4aa3ff');
+  // energiya sathlari
+  const gx=narrow?A.x+50:A.x+ow+30,gy=narrow?cy+Rm+24:A.y+20,gw=narrow?A.w-70:A.w-ow-50,gh=narrow?A.y+A.h-gy-46:A.h-90;
+  if(gh>60){const E=n=>-13.6/(n*n),Y=e=>gy+(-e/13.6)*gh;for(let n=1;n<=6;n++){const y=Y(E(n));line([[gx,y],[gx+gw,y]],n===hi||n===lo?'#ffb547':'rgba(255,255,255,.3)',n===hi||n===lo?2:1);if(n<=3||n===hi||n===lo)tx('n='+n+'  '+nf(E(n),2)+' eV',gx-4,y+4,{a:'right',c:DIM,f:'10px system-ui,sans-serif'})}
+    arrow(gx+gw*.6,Y(E(hi)),gx+gw*.6,Y(E(lo)),col,'',2.5)}
+  // spektr
+  const sy=A.y+A.h-30,sx=A.x+16,sw=A.w-32;for(let i=0;i<sw;i++){lx.fillStyle=wlCol(380+370*i/sw);lx.fillRect(sx+i,sy,1,14)}
+  [656,486,434,410].forEach(l=>{const x=sx+(l-380)/370*sw;line([[x,sy-3],[x,sy+17]],'rgba(255,255,255,.5)',1)});
+  if(lam>=380&&lam<=750){const x=sx+(lam-380)/370*sw;line([[x,sy-6],[x,sy+20]],'#fff',3)}
+  tx('380 nm',sx,sy+28,{c:DIM,f:'10px system-ui,sans-serif'});tx('750 nm',sx+sw,sy+28,{a:'right',c:DIM,f:'10px system-ui,sans-serif'});tx(lam<380?'← ultrabinafsha (ko‘rinmaydi)':lam>750?'infraqizil (ko‘rinmaydi) →':'',sx+sw/2,sy-8,{a:'center',c:col,f:F11});
+},res(){if(LV.amd==='shell'){const Z=+LV.az,[nm,sym,N]=ELEM[Z-1],sh=shells(Z);return dl([['Element',nm+' ('+sym+')','tartib raqami Z = '+Z],['Protonlar',Z+' ta','musbat zaryadli, yadroda'],['Neytronlar',N+' ta','zaryadsiz, yadroda'],['Elektronlar',Z+' ta','manfiy, qobiqlarda: '+sh.join(', ')],['Massa soni','A = Z + N = '+(Z+N)],['Tashqi qobiqda',sh[sh.length-1]+' ta elektron','kimyoviy xossalarni belgilaydi']])}
+  atFix();const hi=+LV.an1,lo=+LV.an2,dE=13.6*(1/(lo*lo)-1/(hi*hi)),lam=atLam(hi,lo);
+  return dl([['O‘tish','n = '+hi+' → n = '+lo],['Foton energiyasi','ΔE = 13,6·(1/'+lo+'² − 1/'+hi+'²) = '+nf(dE,2)+' eV'],['To‘lqin uzunligi','λ = '+fmt(lam)+' nm',lam<380?'ultrabinafsha':lam>750?'infraqizil':'ko‘rinadigan yorug‘lik'],['Seriya',SER[lo]],['Bor postulati','Elektron faqat ruxsat etilgan orbitalarda aylanadi. Yuqori sathdan pastga tushsa — foton chiqaradi, foton yutsa — yuqoriga sakraydi'],['Shuning uchun','har bir element faqat o‘ziga xos ranglarda nur sochadi — spektr orqali yulduzlar tarkibi aniqlanadi']])},
+act(a){atFix();atAn={type:a,t:0};atCur=a==='emit'?+LV.an1:+LV.an2},ch(k){if(k==='an1'||k==='an2'){atFix();atCur=+LV.an2;atAn=null}},fmt:{an1:v=>'n = '+v,an2:v=>'n = '+v,az:v=>v+' · '+ELEM[v-1][1]}};
+
+/* 16. Elektromagnit to‘lqinlar shkalasi */
+const EMB=[['Gamma nurlar',-20,-11,'#c06bff','Radioaktiv yemirilish, kosmik nurlar; saraton kasalligini davolash (radioterapiya)','☢️'],['Rentgen nurlari',-11,-8,'#8f7bff','Rentgen surati, aeroportda yuk tekshiruvi','🩻'],['Ultrabinafsha',-8,-6.42,'#b36bff','Quyoshda qorayish, D vitamini hosil bo‘lishi, zararsizlantirish chiroqlari. Ozon qatlami ko‘p qismini to‘sadi','🧴'],['Ko‘rinadigan yorug‘lik',-6.42,-6.125,null,'Ko‘zimiz faqat shu kichik oraliqni ko‘radi: binafshadan qizilgacha','👁'],['Infraqizil',-6.125,-3,'#ff5a3c','Issiqlik nurlanishi, televizor pulti, tungi ko‘rish kameralari','🔥'],['Mikroto‘lqinlar',-3,-1,'#ffb547','Mikroto‘lqinli pech, Wi-Fi, radar, sun’iy yo‘ldosh aloqasi','📶'],['Radioto‘lqinlar',-1,4,'#7dffa8','Radio, televidenie, mobil aloqa','📻']];
+const emBand=l=>EMB.find(b=>l>=b[1]&&l<b[2])||EMB[EMB.length-1];
+function lenStr(m){return m>=1e3?nf(m/1e3,1)+' km':m>=1?nf(m,1)+' m':m>=1e-2?nf(m*100,1)+' sm':m>=1e-3?nf(m*1e3,1)+' mm':m>=1e-6?nf(m*1e6,1)+' mkm':m>=1e-9?nf(m*1e9,0)+' nm':m>=1e-12?nf(m*1e12,1)+' pm':m.toExponential(1).replace('.',',')+' m'}
+function freqStr(f){const u=[[1e18,'EGs'],[1e15,'PGs'],[1e12,'TGs'],[1e9,'GGs'],[1e6,'MGs'],[1e3,'kGs']];for(const [k,n] of u)if(f>=k)return nf(f/k,f/k<10?2:0)+' '+n;return nf(f,0)+' Gs'}
+let emPh=0;
+LABS.emspec={draw(dt){
+  emPh+=dt;const A=labArea(),L=+LV.ewl,lam=10**L,b=emBand(L),x0=A.x+12,x1=A.x+A.w-12,by=A.y+30,bh=22,X=l=>x0+(l+12)/(3+12)*(x1-x0);
+  EMB.forEach(([n,a,z,c])=>{const xa=X(Math.max(a,-12)),xz=X(Math.min(z,3));if(c){lx.fillStyle=c;lx.globalAlpha=.75;lx.fillRect(xa,by,xz-xa,bh);lx.globalAlpha=1}else for(let x=xa;x<xz;x++){lx.fillStyle=wlCol(750-(x-xa)/(xz-xa)*370);lx.fillRect(x,by,1,bh)}});
+  const mx=X(L);lx.fillStyle='#fff';lx.beginPath();lx.moveTo(mx,by-2);lx.lineTo(mx-7,by-12);lx.lineTo(mx+7,by-12);lx.fill();line([[mx,by],[mx,by+bh]],'#fff',2.5);
+  tx('← qisqa to‘lqin, katta energiya',x0,by+bh+14,{c:DIM,f:'10px system-ui,sans-serif'});tx('uzun to‘lqin →',x1,by+bh+14,{a:'right',c:DIM,f:'10px system-ui,sans-serif'});
+  for(const [n,a,z] of EMB){const xc=X((Math.max(a,-12)+Math.min(z,3))/2);if(A.w>560||n===b[0])tx(n,xc,by-16,{a:'center',c:n===b[0]?'#fff':DIM,f:n===b[0]?B12:'10px system-ui,sans-serif'})}
+  const wy=by+bh+70,wl=Math.max(8,Math.min(A.w*.8,14+(L+12)*22)),col=b[3]||wlCol(lam*1e9),pts=[];for(let x=x0;x<=x1;x+=2)pts.push([x,wy+Math.sin((x-x0)/wl*6.283-emPh*4)*24]);line(pts,col,3);
+  tx('λ',x0+wl/2,wy-34,{a:'center',c:col,f:B13});line([[x0,wy-28],[x0+wl,wy-28]],col,1);
+  const ey=wy+52;tx(b[5],A.x+A.w/2,ey+26,{a:'center',f:'40px system-ui,sans-serif'});tx(b[0],A.x+A.w/2,ey+56,{a:'center',c:'#fff',f:'700 16px system-ui,sans-serif'});
+},res(){const L=+LV.ewl,lam=10**L,f=3e8/lam,E=1240e-9/lam,b=emBand(L);return dl([['Turi',b[0]],['To‘lqin uzunligi','λ = '+lenStr(lam)],['Chastota','ν = c/λ = '+freqStr(f)],['Foton energiyasi',E>=0.01?nf(E,E<10?2:0)+' eV':E.toExponential(1).replace('.',',')+' eV','E = h·c/λ'],['Qayerda uchraydi',b[4]],['Umumiy xossa','Barcha elektromagnit to‘lqinlar vakuumda bir xil tezlikda tarqaladi: c = 3·10⁸ m/s']])},
+fmt:{ewl:v=>lenStr(10**v)}};
+mkPanel('atom','Atom tuzilishi','Bor modeli va elementlar',[{t:'c',id:'amd',v:'bor',o:[['bor','Bor modeli (vodorod)'],['shell','Elementlar (Z = 1–20)']]},{t:'r',id:'an1',l:'Yuqori sath',min:2,max:6,s:1,v:3},{t:'r',id:'an2',l:'Quyi sath',min:1,max:5,s:1,v:2},{t:'b',o:[['emit','Foton chiqarish'],['abs','Foton yutish']]},{t:'r',id:'az',l:'Element (tartib raqami)',min:1,max:20,s:1,v:6}],'Bor modelida sathlar va o‘tishlar ishlaydi, «Elementlar» rejimida esa element surgichi. Rasm masshtabda emas: aslida yadro atomdan 100 000 marta kichik.');
+mkPanel('emspec','Elektromagnit to‘lqinlar shkalasi','Radiodan gamma nurlargacha',[{t:'r',id:'ewl',l:'To‘lqin uzunligi',min:-12,max:3,s:.05,v:-6.3}],'Surgichni suring: to‘lqin uzunligi qisqargan sari chastota va foton energiyasi ortadi.');
+/* ===== Formulalar sahifasi: Masalalar · Jadvallar · Konvertor · Olimlar ===== */
+let fTab='f';
+const FTABS=[['f','ƒ Formulalar'],['m','✏️ Masalalar'],['j','📋 Jadvallar'],['k','🔄 Konvertor'],['o','👨‍🔬 Olimlar']];
+const MQ=[
+ [[7],'Tezlik','Avtobus 2 soatda 120 km yo‘l bosdi. Uning o‘rtacha tezligini km/soat va m/s da toping.','v = s / t. 1 km/soat = 1000 m / 3600 s.',['v = 120 km / 2 soat = 60 km/soat','60 km/soat = 60 · 1000 m / 3600 s ≈ 16,7 m/s'],'60 km/soat ≈ 16,7 m/s','motion'],
+ [[7],'Zichlik','Hajmi 200 sm³ bo‘lgan jismning massasi 540 g. Bu jism qanday moddadan yasalgan?','ρ = m / V ni hisoblab, jadvaldagi zichliklar bilan solishtiring.',['ρ = 540 g / 200 sm³ = 2,7 g/sm³','2,7 g/sm³ = 2700 kg/m³ — bu alyuminiyning zichligi'],'Alyuminiy (2700 kg/m³)','archimedes'],
+ [[7],'Bosim','Massasi 60 kg bo‘lgan odamning ikki oyoq kiyimi tagi yuzasi jami 400 sm². U polga qancha bosim beradi? (g = 10 m/s²)','Avval og‘irlik kuchini toping, yuzani m² ga o‘tkazing.',['F = m·g = 60 · 10 = 600 N','S = 400 sm² = 0,04 m²','p = F / S = 600 / 0,04 = 15 000 Pa'],'15 kPa','press'],
+ [[7],'Suyuqlik bosimi','Suvda 5 m chuqurlikda suv qanday bosim beradi? (g = 10 m/s², atmosfera bosimini hisobga olmang)','p = ρ·g·h, suv zichligi 1000 kg/m³.',['p = 1000 · 10 · 5 = 50 000 Pa'],'50 kPa',''],
+ [[7],'Arximed kuchi','Hajmi 2 dm³ bo‘lgan tosh suvga to‘liq botirildi. Unga ta’sir etuvchi Arximed kuchini toping. (g = 10 m/s²)','2 dm³ = 0,002 m³. F = ρ·g·V.',['V = 2 dm³ = 0,002 m³','F = 1000 · 10 · 0,002 = 20 N'],'20 N','archimedes'],
+ [[7,10],'Guk qonuni','Prujina 50 N kuch ta’sirida 2,5 sm ga cho‘zildi. Prujinaning bikrligini toping.','x ni metrga o‘tkazing: 2,5 sm = 0,025 m.',['k = F / x = 50 / 0,025 = 2000 N/m'],'2000 N/m','spring'],
+ [[7,10],'Ish va quvvat','Kran massasi 500 kg yukni 40 s da 20 m balandlikka ko‘tardi. Bajarilgan ish va kranning quvvatini toping. (g = 10 m/s²)','Ish = og‘irlik kuchi × balandlik. Quvvat = ish / vaqt.',['A = m·g·h = 500 · 10 · 20 = 100 000 J','N = A / t = 100 000 / 40 = 2500 Vt'],'100 kJ; 2,5 kVt',''],
+ [[7,9],'Issiqlik miqdori','2 kg suvni 20 °C dan 100 °C gacha isitish uchun qancha issiqlik kerak?','Q = c·m·Δt, suv uchun c = 4200 J/(kg·°C).',['Δt = 100 − 20 = 80 °C','Q = 4200 · 2 · 80 = 672 000 J'],'672 kJ','heatq'],
+ [[7,8],'Om qonuni','Lampadan 0,5 A tok o‘tmoqda, uning uchlaridagi kuchlanish 220 V. Lampaning qarshiligi qancha?','R = U / I.',['R = 220 / 0,5 = 440 Om'],'440 Om','circuit'],
+ [[7],'Linza','Fokus masofasi 10 sm bo‘lgan yig‘uvchi linzadan 30 sm uzoqda buyum turibdi. Tasvir qayerda hosil bo‘ladi va u qanday?','1/F = 1/d + 1/f dan f ni toping. Γ = f / d.',['1/f = 1/F − 1/d = 1/10 − 1/30 = 2/30','f = 15 sm','Γ = f / d = 15 / 30 = 0,5'],'Linzadan 15 sm da; haqiqiy, teskari, 2 marta kichik','lens'],
+ [[8],'Ketma-ket ulash','R₁ = 4 Om va R₂ = 6 Om rezistorlar ketma-ket ulanib, 12 V manbaga ulandi. Umumiy tok va har bir rezistordagi kuchlanishni toping.','Ketma-ket ulashda qarshiliklar qo‘shiladi, tok hamma joyda bir xil.',['R = 4 + 6 = 10 Om','I = U / R = 12 / 10 = 1,2 A','U₁ = I·R₁ = 1,2 · 4 = 4,8 V','U₂ = I·R₂ = 1,2 · 6 = 7,2 V'],'I = 1,2 A; U₁ = 4,8 V; U₂ = 7,2 V','circuit'],
+ [[8],'Parallel ulash','R₁ = 6 Om va R₂ = 3 Om parallel ulanib, 12 V manbaga ulandi. Umumiy qarshilik va toklarni toping.','Parallel ulashda kuchlanish bir xil, toklar qo‘shiladi.',['1/R = 1/6 + 1/3 = 1/2 → R = 2 Om','I₁ = 12 / 6 = 2 A, I₂ = 12 / 3 = 4 A','I = I₁ + I₂ = 6 A'],'R = 2 Om; I = 6 A (2 A va 4 A)','circuit'],
+ [[8,10],'Kondensator','Sig‘imi 20 μF bo‘lgan kondensator 100 V kuchlanishgacha zaryadlandi. Zaryad va energiyani toping.','20 μF = 20·10⁻⁶ F. q = C·U, W = C·U²/2.',['q = 20·10⁻⁶ · 100 = 2·10⁻³ Kl','W = 20·10⁻⁶ · 100² / 2 = 0,1 J'],'q = 2 mKl; W = 0,1 J','capacitor'],
+ [[8],'Joul–Lens qonuni','Choynak spiralining qarshiligi 44 Om, tarmoq kuchlanishi 220 V. Choynak 5 daqiqada qancha issiqlik chiqaradi?','Avval tok kuchini, keyin quvvatni toping. 5 min = 300 s.',['I = U / R = 220 / 44 = 5 A','P = U·I = 220 · 5 = 1100 Vt','Q = P·t = 1100 · 300 = 330 000 J'],'330 kJ',''],
+ [[8],'Elektr energiyasi','Quvvati 1,5 kVt konditsioner kuniga 8 soat ishlaydi. 30 kunda qancha energiya sarflaydi?','E = P·t, javobni kVt·soat da oling.',['E = 1,5 kVt · 8 soat · 30 = 360 kVt·soat'],'360 kVt·soat',''],
+ [[7,8,10],'Kulon qonuni','Ikki zaryad q₁ = q₂ = 2 μKl bir-biridan 30 sm masofada turibdi. Ularning o‘zaro ta’sir kuchini toping.','F = k·q₁·q₂ / r², k = 9·10⁹ N·m²/Kl².',['F = 9·10⁹ · (2·10⁻⁶)² / 0,3²','F = 9·10⁹ · 4·10⁻¹² / 0,09 = 0,4 N'],'0,4 N (itarishadi)','coulomb'],
+ [[9],'Boyl–Mariott qonuni','3 L hajmdagi gazning bosimi 100 kPa. Harorat o‘zgarmagan holda gaz 1 L gacha siqildi. Yangi bosim qancha?','T = const bo‘lsa, p₁V₁ = p₂V₂.',['p₂ = p₁·V₁ / V₂ = 100 · 3 / 1 = 300 kPa'],'300 kPa','gas'],
+ [[9],'Gey-Lyussak qonuni','27 °C da gazning hajmi 6 L. Bosim o‘zgarmagan holda 127 °C gacha isitilsa, hajmi qancha bo‘ladi?','Haroratni Kelvinga o‘tkazing. V₁/T₁ = V₂/T₂.',['T₁ = 300 K, T₂ = 400 K','V₂ = V₁·T₂ / T₁ = 6 · 400 / 300 = 8 L'],'8 L','gas'],
+ [[9],'Ideal gaz holat tenglamasi','2 mol ideal gaz 300 K haroratda 10 L idishda turibdi. Gaz bosimini toping.','pV = νRT. 10 L = 0,01 m³, R = 8,31 J/(mol·K).',['p = νRT / V = 2 · 8,31 · 300 / 0,01','p = 498 600 Pa'],'≈ 0,5 MPa','gas'],
+ [[7,9],'Erish','0 °C dagi 3 kg muzni eritish uchun qancha issiqlik kerak?','Q = λ·m, muz uchun λ = 3,4·10⁵ J/kg.',['Q = 3,4·10⁵ · 3 = 1,02·10⁶ J'],'1,02 MJ','states'],
+ [[7,9],'Issiqlik balansi','80 °C li 1 kg suvga 20 °C li 2 kg suv qo‘shildi. Aralashmaning harorati qancha bo‘ladi?','Issiq suv bergan issiqlik = sovuq suv olgan issiqlik.',['c·1·(80 − θ) = c·2·(θ − 20)','80 − θ = 2θ − 40 → 3θ = 120','θ = 40 °C'],'40 °C','heatq'],
+ [[9,10],'Termodinamikaning I qonuni','Gazga 500 J issiqlik berildi, gaz 200 J ish bajardi. Ichki energiya qanchaga o‘zgardi?','Q = ΔU + A.',['ΔU = Q − A = 500 − 200 = 300 J'],'300 J ga ortdi',''],
+ [[10],'Tezlanish','Avtomobil joyidan qo‘zg‘alib, 10 s da 20 m/s tezlikka erishdi. Tezlanishni va shu vaqtda bosgan yo‘lini toping.','a = (v − v₀)/t, s = a·t²/2.',['a = 20 / 10 = 2 m/s²','s = 2 · 10² / 2 = 100 m'],'a = 2 m/s²; s = 100 m','motion'],
+ [[10],'Tormozlanish','72 km/soat tezlikda ketayotgan avtomobil tormoz berib, 4 s da to‘xtadi. Tezlanish va tormozlanish yo‘lini toping.','72 km/soat = 20 m/s. To‘xtaganda v = 0.',['a = (0 − 20) / 4 = −5 m/s²','s = v₀·t / 2 = 20 · 4 / 2 = 40 m'],'a = −5 m/s²; s = 40 m','motion'],
+ [[10],'Erkin tushish','Jism 45 m balandlikdan erkin tushmoqda. Qancha vaqtda yerga tushadi va qanday tezlikka erishadi? (g = 10 m/s²)','h = g·t²/2 dan t ni toping, v = g·t.',['t = √(2h/g) = √(2·45/10) = √9 = 3 s','v = g·t = 10 · 3 = 30 m/s'],'t = 3 s; v = 30 m/s','gravity'],
+ [[10],'Burchak ostida otish','To‘p 20 m/s tezlik bilan gorizontga 45° burchak ostida tepildi. Uchish uzoqligi va eng katta balandlikni toping. (g = 10 m/s², havo qarshiligisiz)','L = v₀²·sin2α / g, H = v₀²·sin²α / 2g.',['L = 400 · sin90° / 10 = 40 m','H = 400 · 0,5 / 20 = 10 m'],'L = 40 m; H = 10 m','projectile'],
+ [[10],'Nyutonning II qonuni','Massasi 2 kg jismga 10 N tortish kuchi ta’sir qilmoqda, ishqalanish kuchi 4 N. Jismning tezlanishini toping.','Teng ta’sir etuvchi kuch = tortish − ishqalanish.',['F = 10 − 4 = 6 N','a = F / m = 6 / 2 = 3 m/s²'],'3 m/s²','incline'],
+ [[10],'Impulsning saqlanishi','60 kg odam 2 m/s tezlik bilan yugurib kelib, tinch turgan 40 kg aravaga sakrab chiqdi. Arava qanday tezlik bilan harakatlanadi?','Noelastik to‘qnashuv: m₁v₁ = (m₁ + m₂)·u.',['60 · 2 = (60 + 40) · u','u = 120 / 100 = 1,2 m/s'],'1,2 m/s','collision'],
+ [[10],'Energiyaning saqlanishi','Chana 5 m balandlikdagi tepalikdan ishqalanishsiz sirpanib tushdi. Pastda uning tezligi qancha? (g = 10 m/s²)','mgh = mv²/2 — massa qisqaradi.',['v = √(2gh) = √(2 · 10 · 5) = √100 = 10 m/s'],'10 m/s','energy'],
+ [[10],'Mayatnik','Uzunligi 2,5 m bo‘lgan matematik mayatnikning tebranish davrini toping. (g = 10 m/s²)','T = 2π√(l/g).',['T = 2π · √(2,5 / 10) = 2π · 0,5 = π','T ≈ 3,14 s'],'≈ 3,14 s','pendulum'],
+ [[10,11],'To‘lqin','Havoda tovush tezligi 340 m/s. Chastotasi 170 Gs bo‘lgan tovushning to‘lqin uzunligi qancha?','v = λ·ν.',['λ = v / ν = 340 / 170 = 2 m'],'2 m','sound'],
+ [[10],'Kosmik tezlik','Oy uchun birinchi kosmik tezlikni toping. Oyda g = 1,6 m/s², Oy radiusi 1700 km.','v = √(g·R), R ni metrga o‘tkazing.',['v = √(1,6 · 1,7·10⁶) = √(2,72·10⁶)','v ≈ 1650 m/s'],'≈ 1,65 km/s','launch'],
+ [[11],'Elektromagnit induksiya','200 o‘ramli g‘altakdagi magnit oqimi 0,1 s da 0,05 Vb ga o‘zgardi. Induksiya EYuK ni toping.','ℰ = N·ΔΦ/Δt.',['ΔΦ/Δt = 0,05 / 0,1 = 0,5 Vb/s','ℰ = 200 · 0,5 = 100 V'],'100 V','induction'],
+ [[11],'Transformator','Transformatorning birlamchi chulg‘amida 1100 o‘ram, ikkilamchisida 60 o‘ram bor. Birlamchiga 220 V berilsa, ikkilamchida qancha kuchlanish hosil bo‘ladi?','U₂/U₁ = N₂/N₁.',['U₂ = 220 · 60 / 1100 = 12 V'],'12 V (pasaytiruvchi)','transformer'],
+ [[8,11],'Amper kuchi','Uzunligi 0,5 m, toki 4 A bo‘lgan o‘tkazgich induksiyasi 0,2 Tl bo‘lgan magnit maydonga kuch chiziqlariga tik joylashgan. Unga qanday kuch ta’sir qiladi?','F = B·I·l·sinα, α = 90°.',['F = 0,2 · 4 · 0,5 · 1 = 0,4 N'],'0,4 N','magnet'],
+ [[11],'Fotoeffekt','Natriyga (chiqish ishi 2,3 eV) to‘lqin uzunligi 300 nm bo‘lgan ultrabinafsha nur tushmoqda. Elektronlarning eng katta kinetik energiyasi qancha?','E (eV) ≈ 1240 / λ (nm). Ekin = E − A.',['E = 1240 / 300 ≈ 4,13 eV','Ekin = 4,13 − 2,3 = 1,83 eV'],'≈ 1,83 eV','photo'],
+ [[11],'Foton energiyasi','To‘lqin uzunligi 500 nm bo‘lgan yashil yorug‘lik fotonining energiyasini toping.','E = h·c/λ, h = 6,63·10⁻³⁴ J·s.',['E = 6,63·10⁻³⁴ · 3·10⁸ / 5·10⁻⁷','E ≈ 3,98·10⁻¹⁹ J ≈ 2,49 eV'],'≈ 4·10⁻¹⁹ J (≈ 2,5 eV)','photo'],
+ [[11],'Radioaktiv yemirilish','Yod-131 ning yarim yemirilish davri 8 kun. 100 g yoddan 24 kundan keyin qancha qoladi?','24 kun nechta yarim davrga teng?',['24 / 8 = 3 ta yarim davr','m = 100 / 2³ = 100 / 8 = 12,5 g'],'12,5 g','decay'],
+ [[11],'Bor modeli','Vodorod atomida elektron 3-sathdan 2-sathga o‘tdi. Chiqqan fotonning energiyasi va rangi qanday?','Eₙ = −13,6/n² eV. ΔE = E₃ − E₂.',['E₃ = −13,6/9 ≈ −1,51 eV, E₂ = −13,6/4 = −3,4 eV','ΔE = 1,89 eV','λ ≈ 1240 / 1,89 ≈ 656 nm — qizil'],'≈ 1,89 eV, qizil nur (656 nm)','atom']];
+let mqSeen=null;
+function mqRender(){const L=MQ.map((q,i)=>[q,i]).filter(([q])=>labSinf==='all'||q[0].includes(+labSinf));const topics={};
+  return'<p class="src">'+L.length+' ta masala'+(labSinf==='all'?'':' · '+labSinf+'-sinf')+'. Avval o‘zingiz yeching, keyin «Ishora» yoki «Yechim»ni oching.</p>'+L.map(([q,i],k)=>'<div class="mq" data-mq="'+i+'"><div class="mqh"><span class="mqn">'+(k+1)+'</span><span class="mqt">'+q[1]+'</span>'+(labSinf==='all'?'<em>'+q[0].join(' · ')+'-sinf</em>':'')+'</div><p>'+q[2]+'</p><div class="keys"><button type="button" data-mt="h">💡 Ishora</button><button type="button" data-mt="s" class="hl">✅ Yechim</button>'+(q[6]?'<button type="button" data-mlab="'+q[6]+'">Tajriba →</button>':'')+'</div><div class="mqhint">💡 '+q[3]+'</div><div class="mqsol"><ol>'+q[4].map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="mqans">Javob: <b>'+q[5]+'</b></p></div></div>').join('')}
+
+const TBL=[
+ ['Fizik doimiylar',['Kattalik','Qiymati'],[['Erkin tushish tezlanishi, g','9,81 m/s²'],['Gravitatsiya doimiysi, G','6,67·10⁻¹¹ N·m²/kg²'],['Yorug‘lik tezligi, c','3·10⁸ m/s'],['Elementar zaryad, e','1,6·10⁻¹⁹ Kl'],['Elektron massasi','9,11·10⁻³¹ kg'],['Proton massasi','1,67·10⁻²⁷ kg'],['Avogadro soni, N_A','6,02·10²³ mol⁻¹'],['Universal gaz doimiysi, R','8,31 J/(mol·K)'],['Bolsman doimiysi, k','1,38·10⁻²³ J/K'],['Plank doimiysi, h','6,63·10⁻³⁴ J·s'],['Kulon doimiysi, k','9·10⁹ N·m²/Kl²'],['Elektr doimiy, ε₀','8,85·10⁻¹² F/m'],['Normal atmosfera bosimi','101 325 Pa ≈ 760 mm sim. ust.'],['1 elektronvolt','1,6·10⁻¹⁹ J'],['Yer massasi','5,97·10²⁴ kg'],['Yer radiusi','6,37·10⁶ m'],['Astronomik birlik (Yer–Quyosh)','1,5·10¹¹ m']]],
+ ['Zichlik',['Modda','ρ, kg/m³'],[['Havo','1,29'],['Probka','240'],['Qarag‘ay yog‘ochi','400'],['Benzin','710'],['Spirt, kerosin','800'],['Muz','900'],['Suv','1000'],['Dengiz suvi','1030'],['Beton','2300'],['Shisha','2500'],['Granit','2600'],['Alyuminiy','2700'],['Temir, po‘lat','7800'],['Mis','8900'],['Kumush','10 500'],['Qo‘rg‘oshin','11 300'],['Simob','13 600'],['Oltin','19 300']]],
+ ['Solishtirma issiqlik sig‘imi',['Modda','c, J/(kg·°C)'],[['Suv','4200'],['Spirt','2400'],['Muz','2100'],['O‘simlik yog‘i','1700'],['Havo','1000'],['Alyuminiy','920'],['G‘isht','880'],['Shisha','840'],['Po‘lat','500'],['Temir','460'],['Mis','400'],['Qo‘rg‘oshin','140']]],
+ ['Erish',['Modda','t, °C  ·  λ, J/kg'],[['Simob','−39  ·  0,12·10⁵'],['Muz','0  ·  3,4·10⁵'],['Qalay','232  ·  0,59·10⁵'],['Qo‘rg‘oshin','327  ·  0,25·10⁵'],['Alyuminiy','660  ·  3,9·10⁵'],['Oltin','1064  ·  0,67·10⁵'],['Mis','1085  ·  2,1·10⁵'],['Temir','1539  ·  2,7·10⁵']]],
+ ['Qaynash (normal bosimda)',['Modda','t, °C  ·  r, J/kg'],[['Efir','35  ·  0,4·10⁶'],['Spirt','78  ·  0,9·10⁶'],['Suv','100  ·  2,3·10⁶'],['Simob','357  ·  0,3·10⁶']]],
+ ['Yoqilg‘ining yonish issiqligi',['Yoqilg‘i','q, MJ/kg'],[['Porox','3,8'],['Quruq o‘tin','10'],['Spirt','27'],['Toshko‘mir','27'],['Tabiiy gaz','44'],['Benzin, kerosin','46']]],
+ ['Solishtirma qarshilik (20 °C)',['Modda','ρ, Om·mm²/m'],[['Kumush','0,016'],['Mis','0,017'],['Alyuminiy','0,028'],['Volfram','0,055'],['Temir','0,10'],['Konstantan','0,50'],['Nixrom','1,1']]],
+ ['Sindirish ko‘rsatkichi',['Muhit','n'],[['Havo','1,0003'],['Muz','1,31'],['Suv','1,33'],['Spirt','1,36'],['Shisha','≈ 1,5'],['Olmos','2,42']]],
+ ['Tovush tezligi',['Muhit','v, m/s'],[['Havo (20 °C)','≈ 340'],['Suv','≈ 1480'],['Muz','≈ 3200'],['Po‘lat','≈ 5000']]]];
+let tblOpen=0;
+function tblRender(){return'<p class="src">Qiymatlar maktab masalalari uchun yaxlitlangan.</p>'+TBL.map(([t,hd,rows],i)=>'<div class="tbl'+(tblOpen===i?' open':'')+'"><button type="button" class="tblh" data-tb="'+i+'">'+t+'<span>'+(tblOpen===i?'−':'+')+'</span></button>'+(tblOpen===i?'<table><thead><tr><th>'+hd[0]+'</th><th>'+hd[1]+'</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>':'')+'</div>').join('')}
+
+const CV={
+ 'Uzunlik':[['mm',1e-3],['sm',1e-2],['dm',.1],['m',1],['km',1e3],['dyuym',.0254],['fut',.3048],['mil',1609.344],['astronomik birlik',1.496e11],['yorug‘lik yili',9.461e15]],
+ 'Massa':[['mg',1e-6],['g',1e-3],['kg',1],['sentner',100],['tonna',1e3],['funt',.45359237]],
+ 'Vaqt':[['s',1],['min',60],['soat',3600],['sutka',86400],['hafta',604800],['yil',31557600]],
+ 'Tezlik':[['m/s',1],['km/soat',1/3.6],['km/s',1e3],['mil/soat',.44704],['tugun',.514444]],
+ 'Yuza':[['sm²',1e-4],['m²',1],['sotix (ar)',100],['gektar',1e4],['km²',1e6]],
+ 'Hajm':[['ml = sm³',1e-6],['l = dm³',1e-3],['m³',1]],
+ 'Bosim':[['Pa',1],['kPa',1e3],['MPa',1e6],['bar',1e5],['atm',101325],['mm sim. ust.',133.322]],
+ 'Energiya':[['J',1],['kJ',1e3],['MJ',1e6],['kal',4.1868],['kkal',4186.8],['kVt·soat',3.6e6],['eV',1.602e-19]],
+ 'Quvvat':[['Vt',1],['kVt',1e3],['MVt',1e6],['ot kuchi',735.5]],
+ 'Harorat':[['°C'],['K'],['°F']]};
+let cvCat='Tezlik',cvU=1,cvV='72';
+function cvFmt(x){if(!isFinite(x))return'—';const a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-4))return fNum(x);const p=(+x.toPrecision(6)+'').split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+(p[1]?','+p[1]:'')}
+function cvCalc(){const v=fParse(cvV),list=CV[cvCat];if(v===null||isNaN(v))return list.map(u=>[u[0],'—']);
+  if(cvCat==='Harorat'){const c=[v,v-273.15,(v-32)*5/9][cvU];return[['°C',c],['K',c+273.15],['°F',c*9/5+32]].map(([n,x])=>[n,cvFmt(x)])}
+  const si=v*list[cvU][1];return list.map(u=>[u[0],cvFmt(si/u[1])])}
+function cvRender(){return'<div class="sinfSeg">'+Object.keys(CV).map(c=>'<button type="button" data-cc="'+c+'" aria-pressed="'+(c===cvCat)+'">'+c+'</button>').join('')+'</div><div class="cvbox"><input id="cvin" inputmode="decimal" value="'+cvV+'" aria-label="Qiymat"><select id="cvu" aria-label="Birlik">'+CV[cvCat].map((u,i)=>'<option value="'+i+'"'+(i===cvU?' selected':'')+'>'+u[0]+'</option>').join('')+'</select></div><div id="cvres">'+cvResHTML()+'</div>'}
+function cvResHTML(){return'<dl class="pdl cvdl">'+cvCalc().map(([n,x],i)=>'<dt>'+n+'</dt><dd'+(i===cvU?' class="cvme"':'')+'>'+x+'</dd>').join('')+'</dl>'}
+
+const SCI=[
+ ['Arximed','mil. av. 287–212','Sirakuza (Yunoniston)','Suyuqlikka botgan jismga itarib chiqaruvchi kuch ta’sir qilishini kashf etdi, richag qonunini asosladi.','archimedes','⚖️'],
+ ['Ahmad al-Farg‘oniy','IX asr','Farg‘ona','«Astronomiya asoslari» kitobi Yevropada asrlar davomida darslik bo‘lgan. Nil daryosidagi suv o‘lchagich (Nilometr) qurilishida ishtirok etgan.','solar','🌙'],
+ ['Abu Rayhon Beruniy','973–1048','Xorazm','Yer radiusini tog‘ cho‘qqisidan turib o‘lchadi, ko‘plab moddalarning zichligini aniq topdi, Yer o‘z o‘qi atrofida aylanishi mumkinligini muhokama qildi.','archimedes','🏔'],
+ ['Ibn Sino','980–1037','Buxoro','Jismning harakati haqida «mayl» g‘oyasini ilgari surdi — bu inersiya tushunchasiga yaqin fikr edi. Yorug‘lik va tovush haqida ham yozgan.','motion','📖'],
+ ['Mirzo Ulug‘bek','1394–1449','Samarqand','Ulkan rasadxona qurdi. 1018 ta yulduz katalogini tuzdi, yil uzunligini juda aniq hisobladi.','sky','🔭'],
+ ['Galileo Galiley','1564–1642','Italiya','Teleskopni osmonga qaratdi, jismlarning erkin tushishi va mayatnik tebranishini o‘rgandi.','pendulum','🔭'],
+ ['Blez Paskal','1623–1662','Fransiya','Suyuqlik va gazlarda bosim hamma tomonga bir xil uzatilishini kashf etdi — gidravlik press shunga asoslangan.','press','💧'],
+ ['Robert Guk','1635–1703','Angliya','Elastiklik kuchi deformatsiyaga proporsionalligini (Guk qonuni) aniqladi, mikroskop bilan «hujayra»ni birinchi ko‘rdi.','spring','🌀'],
+ ['Isaak Nyuton','1643–1727','Angliya','Harakatning uchta qonunini va butun olam tortishish qonunini kashf etdi, oq yorug‘lik ranglarga ajralishini ko‘rsatdi.','prism','🍎'],
+ ['Sharl Kulon','1736–1806','Fransiya','Zaryadlar orasidagi o‘zaro ta’sir kuchi qonunini topdi.','coulomb','⚡'],
+ ['Alessandro Volta','1745–1827','Italiya','Birinchi elektr batareyasini («Volta ustuni») yasadi. Kuchlanish birligi — volt.','circuit','🔋'],
+ ['Georg Om','1789–1854','Germaniya','Tok kuchi, kuchlanish va qarshilik bog‘lanishini — Om qonunini kashf etdi.','circuit','🔌'],
+ ['Maykl Faradey','1791–1867','Angliya','Elektromagnit induksiyani kashf etdi — barcha generatorlar va transformatorlar shunga asoslangan.','induction','🧲'],
+ ['Jeyms Joul','1818–1889','Angliya','Mexanik ish issiqlikka aylanishini isbotladi. Energiya birligi — joul.','heatq','🔥'],
+ ['Jeyms Maksvell','1831–1879','Shotlandiya','Elektr va magnetizmni yagona nazariyaga birlashtirdi, yorug‘lik — elektromagnit to‘lqin ekanini ko‘rsatdi.','emspec','🌈'],
+ ['Mariya Kyuri','1867–1934','Polsha–Fransiya','Radioaktivlikni o‘rgandi, poloniy va radiyni kashf etdi. Ikki marta Nobel mukofotini olgan (fizika va kimyo).','decay','☢️'],
+ ['Ernest Rezerford','1871–1937','Yangi Zelandiya–Angliya','Atom markazida juda kichik, og‘ir yadro borligini tajribada isbotladi.','atom','⚛️'],
+ ['Albert Eynshteyn','1879–1955','Germaniya–AQSh','Nisbiylik nazariyasini yaratdi (E = mc²), fotoeffektni tushuntirib, Nobel mukofotini oldi.','photo','💡'],
+ ['Nils Bor','1885–1962','Daniya','Atomning sathlar modelini yaratdi: elektron sathdan sathga o‘tganda yorug‘lik chiqaradi.','atom','🔬']];
+function sciRender(){return SCI.map(([n,y,c,x,lab,ic])=>'<div class="sci"><div class="scih"><span class="scii">'+ic+'</span><div><b>'+n+'</b><span>'+y+' · '+c+'</span></div></div><p>'+x+'</p>'+(lab?'<button type="button" class="hl" data-mlab="'+lab+'">'+(LABTITLE[lab]||({solar:'Quyosh tizimi',sky:'Yulduzli osmon'})[lab]||'Tajriba')+' →</button>':'')+'</div>').join('')}
 pReset();sX=LV.sm*9.81/LV.sk;
 for(const k in LABS)upd(k);
 const LAB2D=['gravity','launch'].concat(Object.keys(LABS));
 const LABTITLE={circuit:'Elektr zanjiri',capacitor:'Kondensator',projectile:'Burchak ostida otish',pendulum:'Mayatnik',spring:'Prujina',archimedes:'Arximed kuchi',incline:'Qiya tekislik',refraction:'Yorug‘lik sinishi',lens:'Linzalar',prism:'Prizma',sound:'Tovush',states:'Modda holatlari'};
 
-Object.assign(LABTITLE,{aweight:'Sayyorada vazningiz',astar:'Yulduzlarning hayot yo‘li',amoon:'Oy taqvimi',ahist:'Kosmos tarixi',formulas:'Fizik formulalar',motion:'Tezlanuvchan harakat',lever:'Richag',press:'Gidravlik press',collision:'Impuls va to‘qnashuv',energy:'Energiyaning saqlanishi',heatq:'Issiqlik miqdori',gas:'Gaz qonunlari',coulomb:'Elektr zaryadlar',induction:'Elektromagnit induksiya',transformer:'Transformator',mirror:'Yassi ko‘zgu',waves:'Interferensiya',photo:'Fotoeffekt',decay:'Radioaktiv yemirilish'});
+Object.assign(LABTITLE,{atom:'Atom tuzilishi',emspec:'Elektromagnit to‘lqinlar',aweight:'Sayyorada vazningiz',astar:'Yulduzlarning hayot yo‘li',amoon:'Oy taqvimi',ahist:'Kosmos tarixi',formulas:'Fizik formulalar',motion:'Tezlanuvchan harakat',lever:'Richag',press:'Gidravlik press',collision:'Impuls va to‘qnashuv',energy:'Energiyaning saqlanishi',heatq:'Issiqlik miqdori',gas:'Gaz qonunlari',coulomb:'Elektr zaryadlar',induction:'Elektromagnit induksiya',transformer:'Transformator',mirror:'Yassi ko‘zgu',waves:'Interferensiya',photo:'Fotoeffekt',decay:'Radioaktiv yemirilish'});
 PHYS.push(...Object.keys(LABS).filter(k=>!ASTRO2.includes(k)));ASTRO.push(...ASTRO2);
 /* barcha tajribalar ro‘yxati */
-const LDESC={motion:'Tezlik, yo‘l va grafiklar',gravity:'Sayyoralarda erkin tushish',projectile:'Burchak ostida otilgan jism',pendulum:'Tebranish davri',spring:'Guk qonuni',incline:'Kuchlar va ishqalanish',lever:'Kuch momentlari muvozanati',collision:'Impulsning saqlanishi',energy:'Eₚ ↔ Eₖ almashinuvi',archimedes:'Suzadimi, cho‘kadimi',press:'Paskal qonuni',launch:'Birinchi va ikkinchi kosmik tezlik',heatq:'Q = c·m·Δt',states:'Muz → suv → bug‘',gas:'p, V va T bog‘lanishi',coulomb:'Zaryadlar va maydon chiziqlari',circuit:'Om qonuni, ulash usullari',capacitor:'Zaryadlash va razryadlash',magnet:'Yerning magnit maydoni',induction:'Magnit va g‘altak',transformer:'Kuchlanishni o‘zgartirish',mirror:'Qaytish qonuni, tasvir',refraction:'Sinish, to‘liq ichki qaytish',lens:'Tasvir yasash',prism:'Yorug‘lik dispersiyasi',sound:'Chastota va amplituda',waves:'Kuchayish va so‘nish',photo:'Eynshteyn tenglamasi',decay:'Yarim yemirilish davri',layers:'Yer qatlamlari kesimi'};
+const LDESC={atom:'Bor modeli, sathlar, elementlar',emspec:'Radiodan gamma nurlargacha',motion:'Tezlik, yo‘l va grafiklar',gravity:'Sayyoralarda erkin tushish',projectile:'Burchak ostida otilgan jism',pendulum:'Tebranish davri',spring:'Guk qonuni',incline:'Kuchlar va ishqalanish',lever:'Kuch momentlari muvozanati',collision:'Impulsning saqlanishi',energy:'Eₚ ↔ Eₖ almashinuvi',archimedes:'Suzadimi, cho‘kadimi',press:'Paskal qonuni',launch:'Birinchi va ikkinchi kosmik tezlik',heatq:'Q = c·m·Δt',states:'Muz → suv → bug‘',gas:'p, V va T bog‘lanishi',coulomb:'Zaryadlar va maydon chiziqlari',circuit:'Om qonuni, ulash usullari',capacitor:'Zaryadlash va razryadlash',magnet:'Yerning magnit maydoni',induction:'Magnit va g‘altak',transformer:'Kuchlanishni o‘zgartirish',mirror:'Qaytish qonuni, tasvir',refraction:'Sinish, to‘liq ichki qaytish',lens:'Tasvir yasash',prism:'Yorug‘lik dispersiyasi',sound:'Chastota va amplituda',waves:'Kuchayish va so‘nish',photo:'Eynshteyn tenglamasi',decay:'Yarim yemirilish davri',layers:'Yer qatlamlari kesimi'};
 /* sinflar bo‘yicha (amaldagi darsliklar mundarijasiga ko‘ra) */
-const SINF={motion:[7,10],gravity:[10],projectile:[10],pendulum:[10],spring:[7,10],incline:[10],lever:[10],collision:[10],energy:[7,10],archimedes:[7],press:[7],launch:[10],heatq:[7,9],states:[7,9],gas:[9],coulomb:[7,8,10],circuit:[7,8,10],capacitor:[8,10],magnet:[8,11],induction:[11],transformer:[11],mirror:[7],refraction:[7],lens:[7],prism:[11],sound:[10],waves:[11],photo:[11],decay:[11],layers:[]};
+const SINF={atom:[11],emspec:[11],motion:[7,10],gravity:[10],projectile:[10],pendulum:[10],spring:[7,10],incline:[10],lever:[10],collision:[10],energy:[7,10],archimedes:[7],press:[7],launch:[10],heatq:[7,9],states:[7,9],gas:[9],coulomb:[7,8,10],circuit:[7,8,10],capacitor:[8,10],magnet:[8,11],induction:[11],transformer:[11],mirror:[7],refraction:[7],lens:[7],prism:[11],sound:[10],waves:[11],photo:[11],decay:[11],layers:[]};
 const SINFX={7:[['eclipse','Quyosh va Oy tutilishi','Astronomiya bo‘limidan']]};
 let labSinf='all';try{const v=localStorage.getItem('koinot-sinf');if(v)labSinf=v}catch(e){}
 function inSinf(k){return k==='formulas'||labSinf==='all'||(SINF[k]||[]).includes(+labSinf)}
