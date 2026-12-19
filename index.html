@@ -53,7 +53,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
     <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Orqaga">‹</button><h1>Yer</h1></div>
     <p class="sub" id="hint">Davlatlar chizilmoqda…</p>
     <nav id="modes" aria-label="Ko‘rinish"><button type="button" data-m="earth" aria-pressed="true">Yer</button><button type="button" data-m="astro" aria-pressed="false">Astronomiya</button><button type="button" data-m="phys" aria-pressed="false">Fizika</button></nav>
-    <nav id="astroNav" hidden aria-label="Astronomiya bo‘limlari"><button type="button" data-a="solar">Quyosh tizimi</button><button type="button" data-a="galaxy">Somon yo‘li</button><button type="button" data-a="sky">Osmon</button><button type="button" data-a="seasons">Fasllar</button><button type="button" data-a="eclipse">Oy va tutilish</button><button type="button" data-a="scale">O‘lchamlar</button></nav>
+    <nav id="astroNav" hidden aria-label="Astronomiya bo‘limlari"><button type="button" data-a="solar">Quyosh tizimi</button><button type="button" data-a="galaxy">Somon yo‘li</button><button type="button" data-a="sky">Osmon</button><button type="button" data-a="seasons">Fasllar</button><button type="button" data-a="eclipse">Oy va tutilish</button><button type="button" data-a="scale">O‘lchamlar</button><button type="button" data-a="aweight">Sayyorada vazningiz</button><button type="button" data-a="astar">Yulduz hayoti</button><button type="button" data-a="amoon">Oy taqvimi</button><button type="button" data-a="ahist">Kosmos tarixi</button></nav>
     <nav id="physNav" hidden aria-label="Fizika tajribalari"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Laboratoriyalar</button><button type="button" data-p="formulas" class="fbtn">ƒ Formulalar</button><i>Mexanika</i><button type="button" data-p="motion">Harakat</button><button type="button" data-p="gravity">Tortishish</button><button type="button" data-p="projectile">Otish</button><button type="button" data-p="pendulum">Mayatnik</button><button type="button" data-p="spring">Prujina</button><button type="button" data-p="incline">Qiya tekislik</button><button type="button" data-p="lever">Richag</button><button type="button" data-p="collision">Impuls</button><button type="button" data-p="energy">Energiya</button><button type="button" data-p="archimedes">Arximed</button><button type="button" data-p="press">Gidravlik press</button><button type="button" data-p="launch">Kosmik tezlik</button><i>Issiqlik</i><button type="button" data-p="heatq">Issiqlik miqdori</button><button type="button" data-p="states">Modda holatlari</button><button type="button" data-p="gas">Gaz qonunlari</button><i>Elektr va magnetizm</i><button type="button" data-p="coulomb">Zaryadlar</button><button type="button" data-p="circuit">Elektr zanjiri</button><button type="button" data-p="capacitor">Kondensator</button><button type="button" data-p="magnet">Magnit maydon</button><button type="button" data-p="induction">Induksiya</button><button type="button" data-p="transformer">Transformator</button><i>Optika va to‘lqinlar</i><button type="button" data-p="mirror">Ko‘zgu</button><button type="button" data-p="refraction">Sinish</button><button type="button" data-p="lens">Linza</button><button type="button" data-p="prism">Prizma</button><button type="button" data-p="sound">Tovush</button><button type="button" data-p="waves">Interferensiya</button><i>Atom fizikasi</i><button type="button" data-p="photo">Fotoeffekt</button><button type="button" data-p="decay">Radioaktivlik</button><i>Yer</i><button type="button" data-p="layers">Yer ichi</button></nav>
   </div>
   <div class="hr"><button id="sopen" type="button" aria-label="Davlat yoki viloyat qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
@@ -162,6 +162,35 @@ body:not([data-mode=earth]) header details,body:not([data-mode=earth]) #tag,body
 #lab2d{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
 #physNav{pointer-events:auto;display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 #physNav[hidden],#astroNav[hidden]{display:none}
+.apage h2{margin:0;font-size:22px}.apage h3{margin:20px 2px 10px}
+.wtop{background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.wtop label{display:block;font-size:15px;margin-bottom:6px}.wtop b{color:var(--sun);font-size:18px}.wtop input{width:100%}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:8px}
+.wcard{display:flex;gap:12px;align-items:center;background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.wcard.me{border-color:#4aa3ff;background:rgba(20,40,70,.9)}
+.wball{flex:none;width:54px;height:54px;border-radius:50%;box-shadow:inset -6px -6px 14px rgba(0,0,0,.45)}
+.wbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wbody b{font-size:15px}
+.wkg{font:700 22px/1.1 "Exo 2",system-ui,sans-serif;color:#fff}.wcmp{color:#ffd28a;font-size:13px}.wmeta{color:var(--dim);font-size:12px}.wnote{color:#8cc6ff;font-size:12px}
+.mtoday{display:flex;gap:16px;align-items:center;background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mtoday svg{flex:none;filter:drop-shadow(0 0 14px rgba(243,236,210,.35))}.mtoday p{margin:4px 0;font-size:14px;color:#cfd6e4}.mtoday .ct{margin:0}
+.mcal{margin-top:10px;background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:16px;padding:10px}
+.mchead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mchead b{font-size:16px}
+.mchead button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:22px;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.mw{color:var(--dim);font-size:11px;padding:2px 0}
+.mday{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 2px;border-radius:10px}
+.mday i{font-style:normal;font-size:11px;color:#cfd6e4;margin-top:2px}.mday em{position:absolute;top:0;right:2px;font-style:normal;font-size:9px}
+.mday.tod{background:rgba(255,181,71,.18);outline:1px solid var(--sun)}
+.mcard{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mcard.next{border-color:var(--sun)}.mcl{display:flex;flex-direction:column;gap:2px;min-width:0}.mcl b{font-size:15px}.mcl span{font-size:13px;color:#cfd6e4}.mcl .mpar{color:var(--dim);font-size:12px}
+.mcr{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:96px;text-align:center}.mcr span{font-size:11px;font-weight:600}.mcr .g{color:#7dffa8}.mcr .m{color:#ffd28a}.mcr .b{color:#ff8a8a}
+.htl{position:relative;margin-top:8px}.htl:before{content:"";position:absolute;left:83px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.12)}
+.hrow{position:relative;display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.hy{flex:none;width:58px;text-align:right;font:700 13px/1.3 "Exo 2",system-ui,sans-serif;color:var(--sun);padding-top:10px}
+.hdot{flex:none;width:32px;height:32px;border-radius:50%;background:#0c111e;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;z-index:1;margin-top:4px}
+.hc{flex:1;min-width:0;background:rgba(12,17,30,.88);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.hc b{font-size:15px}.hc p{margin:3px 0 0;font-size:13px;color:#cfd6e4;line-height:1.45}
+.hrow.uz .hc{border-color:rgba(125,255,168,.5)}.hrow.uz .hdot{border-color:#7dffa8}
+
 .fpage{position:fixed;left:0;right:0;bottom:0;top:170px;z-index:3;overflow:auto;padding:4px 14px 60px;-webkit-overflow-scrolling:touch}
 .fpage[hidden]{display:none}
 .fpage>*{max-width:760px;margin-left:auto;margin-right:auto}
@@ -320,6 +349,9 @@ body:not([data-mode=earth]) #quiz{display:none!important}
   <p id="lerr" class="src"></p>
 </div>
 <div id="P_formulas" class="fpage" hidden></div>
+<div id="P_aweight" class="fpage apage" hidden><div class="wtop"><label for="wm">Sizning massangiz: <b id="wv">50 kg</b></label><input id="wm" type="range" min="10" max="150" step="1" value="50" aria-label="Massa"></div><p class="src">Tarozi aslida og‘irlik kuchini o‘lchaydi, lekin «kg» da ko‘rsatadi. Massangiz hamma joyda bir xil — og‘irligingiz esa sayyoradagi g ga bog‘liq. Sakrash balandligi Yerda 0,5 m deb olingan.</p><div id="wgrid" class="wgrid"></div></div>
+<div id="P_amoon" class="fpage apage" hidden><div id="mcBody"></div></div>
+<div id="P_ahist" class="fpage apage" hidden><div class="sinfSeg"><button type="button" data-hf="all" aria-pressed="true">Hammasi</button><button type="button" data-hf="uz">🇺🇿 O‘zbekiston bilan bog‘liq</button></div><div id="hBody" class="htl"></div></div>
 <div id="labDlg" hidden role="dialog" aria-label="Laboratoriyalar"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h2 style="margin:4px">🔬 Laboratoriyalar</h2></div><button id="labClose" type="button" style="height:44px" aria-label="Yopish">×</button></div><div id="labList"></div></div>
 <div id="card" hidden aria-live="polite"></div>
 <section id="gravP" class="panel" hidden>
@@ -1845,7 +1877,7 @@ function setMode(m){
   if(m==='seasons'){if(!T){T=makeT();sunMesh.material.map=T.sun;sunMesh.material.color.set(0xffffff);sunMesh.material.needsUpdate=true;for(const k in bodies)if(k!=='earth'){const mt=bodies[k].mesh.material;mt.map=T[k];mt.color.set(0xffffff);mt.needsUpdate=true;}}zSun.material.map=T.sun;zSun.material.color.set(0xffffff);zSun.material.needsUpdate=true;if(!zDay)zDay=todayN();zShown=-1;}
   select(null);cardEl.hidden=true;tapRing.visible=false;st.city=false;
   document.querySelector('h1').textContent=({earth:'Yer',solar:'Quyosh tizimi',galaxy:'Somon yo‘li',sky:'Yulduzli osmon',gravity:'Tortishish laboratoriyasi',launch:'Kosmik tezlik',layers:'Yer ichi',magnet:'Magnit maydon',seasons:'Yil fasllari',eclipse:'Oy fazalari va tutilishlar',scale:'O‘lchamlar va masofalar'})[m]||LABTITLE[m];
-  $('hint').textContent=({earth:'Davlat, viloyat yoki okeanga bosing',solar:'Sayyora yoki Quyosh ustiga bosing — maʼlumot chiqadi',galaxy:'Yeng, markaz yoki Quyosh belgisiga bosing — maʼlumot chiqadi',sky:LOC.name+'dan ko‘rinish. Atrofga qarang, yulduzga bosing',gravity:'Balandlik va massani o‘zgartiring',launch:'Tezlikni tanlab, «Uchirish»ni bosing',layers:'Kesimdagi qatlamga bosing',magnet:'Aylantirib ko‘ring',seasons:'Sanani tanlang yoki ▶ bosing. Yerga bossangiz — yaqinlashadi',eclipse:'Oy yoshini tanlang yoki ▶ bosing. Tutilish tugmalarini sinab ko‘ring',scale:'Chapga-o‘ngga suring, sayyoraga bosing'})[m]||'Qiymatlarni o‘zgartirib, natijani kuzating';
+  $('hint').textContent=({earth:'Davlat, viloyat yoki okeanga bosing',solar:'Sayyora yoki Quyosh ustiga bosing — maʼlumot chiqadi',galaxy:'Yeng, markaz yoki Quyosh belgisiga bosing — maʼlumot chiqadi',sky:LOC.name+'dan ko‘rinish. Atrofga qarang, yulduzga bosing',gravity:'Balandlik va massani o‘zgartiring',launch:'Tezlikni tanlab, «Uchirish»ni bosing',layers:'Kesimdagi qatlamga bosing',magnet:'Aylantirib ko‘ring',seasons:'Sanani tanlang yoki ▶ bosing. Yerga bossangiz — yaqinlashadi',eclipse:'Oy yoshini tanlang yoki ▶ bosing. Tutilish tugmalarini sinab ko‘ring',scale:'Chapga-o‘ngga suring, sayyoraga bosing',aweight:'Massangizni kiriting — har bir sayyorada tarozi qancha ko‘rsatishini ko‘ring',astar:'Yulduz turini tanlang — bosqichlar o‘zi almashadi',amoon:'Bugungi Oy, oylik taqvim va meteor yomg‘irlari',ahist:'Qadimgi olimlardan Jeyms Uebb teleskopigacha'})[m]||'Qiymatlarni o‘zgartirib, natijani kuzating';
   labBox.style.display=m==='earth'?'':'none';pLabBox.style.display=m==='solar'?'':'none';gLabBox.style.display=m==='galaxy'?'':'none';zLabBox.style.display=m==='seasons'?'':'none';$('season').hidden=m!=='seasons';eLabBox.style.display=m==='eclipse'?'':'none';$('moonP').hidden=m!=='eclipse';cLabBox.style.display=m==='scale'?'':'none';$('scaleP').hidden=m!=='scale';kLabBox.style.display=m==='sky'?'':'none';$('skyP').hidden=m!=='sky';
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m||(b.dataset.m==='phys'&&PHYS.includes(m))||(b.dataset.m==='astro'&&ASTRO.includes(m))));
   {const isA=ASTRO.includes(m);if(isA)lastAstro=m;$('astroNav').hidden=!isA;document.querySelectorAll('#astroNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===m));if(isA){const ab=document.querySelector('#astroNav [data-a="'+m+'"]');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}
@@ -3557,13 +3589,158 @@ function fQuizNext(){fQ.i++;fQ.ans=null;fQ.cur=fMakeQ(fQ.pool);fQuizRender();$('
 LABS.formulas={draw(){labArea();const P=$('P_formulas'),t=Math.round(hdrEl.getBoundingClientRect().bottom)+4;if(P.style.top!==t+'px')P.style.top=t+'px';if(!P.dataset.built&&!fQ)fRender()}};
 
 $('P_formulas').addEventListener('click',fClick);$('P_formulas').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.fcalc'))fCalc(e.target.closest('.fcard').dataset.f)});
+/* ===== ASTRONOMIYA: qo‘shimcha bo‘limlar ===== */
+const ASTRO2=['aweight','astar','amoon','ahist'];
+const STARS_BG=Array.from({length:160},(_,i)=>{const r=rng(i*7919+13);return[r(),r(),r()*1.3+.3,r()]});
+function starBg(){const A=labArea(),W=innerWidth,H=innerHeight,t=performance.now()/1000;for(const [x,y,s,p] of STARS_BG){lx.globalAlpha=.35+.35*Math.sin(t*1.3+p*20);lx.fillStyle='#fff';lx.beginPath();lx.arc(x*W,y*H,s,0,7);lx.fill()}lx.globalAlpha=1;return A}
+function pageTop(P){const t=Math.round(hdrEl.getBoundingClientRect().bottom)+4;if(P.style.top!==t+'px')P.style.top=t+'px'}
+const nfa=(v,d)=>nf(v,d);
+
+/* --- 1. Sayyorada vazningiz --- */
+const WB=[['Quyosh',274,'#fff6c8','#ffb52e','#e0650f','Qattiq yuzasi yo‘q — yuqori qatlami bo‘yicha'],['Merkuriy',3.70,'#e8e2da','#a39a90','#5e5750',''],['Venera',8.87,'#fff2cf','#e3c27a','#9c7b3c','Tarozi ishlamaydi: harorat +465 °C'],['Yer',9.81,'#cfe9ff','#3d8bd6','#1d4f2a',''],['Oy',1.62,'#f2f2f2','#b9b9b9','#6d6d6d',''],['Mars',3.71,'#ffd2b0','#d0643a','#7a2d16',''],['Yupiter',24.79,'#fbe6cc','#d3a676','#8a5a37','Qattiq yuzasi yo‘q — bulutlar sathida'],['Saturn',10.44,'#fff3d2','#e2c68d','#a88545','Qattiq yuzasi yo‘q — bulutlar sathida'],['Uran',8.69,'#e5fbff','#9be3ee','#4a9aa8','Qattiq yuzasi yo‘q'],['Neptun',11.15,'#d7e6ff','#4f7ae0','#22398e','Qattiq yuzasi yo‘q'],['Pluton',.62,'#fff1e2','#d9b89a','#8d6d55','']];
+let wBuilt=false;
+function wRender(){const m=+$('wm').value;$('wv').textContent=m+' kg';
+  $('wgrid').innerHTML=WB.map(([n,g,c1,c2,c3,note])=>{const kg=m*g/9.81,N=m*g,j=.5*9.81/g,r=g/9.81,cls=n==='Yer'?' me':'';
+    const cmp=n==='Yer'?'Siz shu yerdasiz':r>=1?'Yerdagidan '+nfa(r,r<10?1:0)+' marta og‘ir':'Yerdagidan '+nfa(1/r,1/r<10?1:0)+' marta yengil';
+    return'<div class="wcard'+cls+'"><span class="wball" style="background:radial-gradient(circle at 35% 30%,'+c1+','+c2+' 55%,'+c3+')"></span><div class="wbody"><b>'+n+'</b><span class="wkg">'+(kg>=100?fmt(kg):nfa(kg,1))+' kg</span><span class="wcmp">'+cmp+'</span><span class="wmeta">g = '+nfa(g,2)+' m/s² · '+fmt(N)+' N · sakrash ≈ '+(j>=10?fmt(j):nfa(j,2))+' m</span>'+(note?'<span class="wnote">'+note+'</span>':'')+'</div></div>'}).join('')}
+LABS.aweight={draw(){starBg();const P=$('P_aweight');pageTop(P);if(!wBuilt){wBuilt=true;$('wm').oninput=wRender;wRender()}}};
+
+/* --- 2. Yulduzlarning hayot yo‘li --- */
+const SL={
+ '1':[['neb','Tumanlik','millionlab yil','Gaz va chang buluti (asosan vodorod va geliy) o‘z tortishishi ta’sirida siqila boshlaydi.','Orion tumanligi — yulduzlar «tug‘ruqxonasi»'],
+      ['proto','Protoyulduz','o‘nlab million yil','Bulut markazi siqilib qiziydi, atrofida aylanuvchi disk paydo bo‘ladi. Shu diskdan keyinchalik sayyoralar hosil bo‘ladi.','Quyosh tizimi ham shunday tug‘ilgan'],
+      ['main','Bosh ketma-ketlik','~10 mlrd yil','Markazda vodorod geliyga aylanadi (termoyadro sintezi) va yulduz porlaydi. Bu yulduz hayotining eng uzun bosqichi.','Quyosh hozir shu bosqichda, yoshi ≈ 4,6 mlrd yil'],
+      ['rg','Qizil gigant','~1 mlrd yil','Markazdagi vodorod tugagach, yulduz yuzlab marta kengayib, sovib qizaradi.','Quyosh ≈ 5 mlrd yildan keyin Merkuriy va Venerani yutadi'],
+      ['pn','Planetar tumanlik','o‘n minglab yil','Tashqi qatlamlar koinotga uchib ketadi va rang-barang gaz halqasini hosil qiladi.','Halqa tumanligi (M57)'],
+      ['wd','Oq mitti','milliardlab yil','Qolgan yadro — Yer kattaligidagi, lekin juda zich yulduz. Bir choy qoshiq moddasi bir necha tonna keladi. Asta-sekin soviydi.','Sirius B — Siriusning hamrohi']],
+ '2':[['neb','Tumanlik','millionlab yil','Ulkan gaz-chang buluti siqila boshlaydi.','Orion tumanligi'],
+      ['proto','Protoyulduz','bir necha yuz ming yil','Massa katta bo‘lgani uchun siqilish juda tez kechadi.',''],
+      ['blue','Ko‘k gigant','o‘nlab million yil','Juda issiq (20 000 °C dan ortiq) va yorqin. Yonilg‘isini Quyoshdan minglab marta tez sarflaydi.','Spika'],
+      ['rsg','Qizil supergigant','~1 mln yil','Yulduz ulkan hajmgacha kengayadi: Quyosh o‘rniga qo‘yilsa, deyarli Yupiter orbitasigacha yetadi.','Betelgeyze (Orion), Antares (Chayon)'],
+      ['sn','O‘ta yangi yulduz','portlash — soniyalar, yorug‘lik — oylar','Yadro bir zumda qulab tushadi va ulkan portlash sodir bo‘ladi. Bir necha hafta butun galaktikadek yorug‘ porlashi mumkin. Temir, oltin kabi og‘ir elementlar koinotga sochiladi.','1054-yilgi portlash — Qisqichbaqa tumanligi'],
+      ['ns','Neytron yulduz','milliardlab yil','Diametri ≈ 20 km, lekin massasi Quyoshdan katta. Bir choy qoshiq moddasi milliardlab tonna. Tez aylanib, nur chiqarsa — pulsar deyiladi.','Qisqichbaqa pulsari — sekundiga 30 marta aylanadi']],
+ '3':[['neb','Tumanlik','millionlab yil','Juda katta gaz-chang buluti siqila boshlaydi.',''],
+      ['proto','Protoyulduz','yuz ming yillar','Siqilish juda tez kechadi, kuchli nurlanish atrofdagi gazni itaradi.',''],
+      ['blue','Ko‘k gigant','bir necha million yil','Eng issiq va eng yorqin yulduzlar. Hayoti juda qisqa.','Rigel'],
+      ['rsg','Qizil supergigant','yuz ming yillar','Ulkan hajmgacha kengayadi.','VY Katta It — eng katta yulduzlardan biri'],
+      ['sn','O‘ta yangi yulduz','soniyalar','Yadro qulab, portlash yuz beradi. Ba’zan yulduz portlamasdan to‘g‘ridan-to‘g‘ri qulaydi.',''],
+      ['bh','Qora tuynuk','abadiy (deyarli)','Yadro shunchalik og‘irki, hatto yorug‘lik ham undan chiqolmaydi. Atrofga tushayotgan gaz qizib, nur sochadi.','Cygnus X-1; 2019-yilda M87 qora tuynugining birinchi surati olindi']]};
+let slI=0,slT=0,slAuto=true;
+const slCur=()=>SL[LV.slm||'1'][slI];
+function glow(x,y,r,c0,c1,a){const g=lx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);lx.globalAlpha=a==null?1:a;lx.fillStyle=g;lx.beginPath();lx.arc(x,y,r,0,7);lx.fill();lx.globalAlpha=1}
+function starBall(x,y,r,cIn,cMid,cOut,t){glow(x,y,r*2.6,cMid+'55','#00000000');const g=lx.createRadialGradient(x-r*.25,y-r*.25,r*.1,x,y,r);g.addColorStop(0,cIn);g.addColorStop(.6,cMid);g.addColorStop(1,cOut);lx.fillStyle=g;lx.beginPath();lx.arc(x,y,r*(1+.012*Math.sin(t*3)),0,7);lx.fill()}
+LABS.astar={draw(dt){
+  const A=starBg(),list=SL[LV.slm||'1'];if(slAuto){slT+=dt;if(slT>5){slT=0;slI=(slI+1)%list.length;upd('astar')}}else slT+=dt;
+  const tl=performance.now()/1000,st=list[slI],cx=A.x+A.w/2,cy=A.y+(A.h-56)/2,Rm=Math.min(A.w,A.h-56)*.42,k=Math.min(1,slT/1.2);
+  lx.save();lx.beginPath();lx.rect(A.x,A.y,A.w,A.h-50);lx.clip();
+  const s=st[0];
+  if(s==='neb'){for(let i=0;i<26;i++){const r=rng(i*31+7),a=r()*6.28,d=r()*Rm*.8,x=cx+Math.cos(a+tl*.03)*d,y=cy+Math.sin(a+tl*.03)*d*.7;glow(x,y,Rm*(.25+r()*.3),['#ff6fa833','#6fa8ff30','#b36bff2c','#ffb54726'][i%4],'#00000000')}
+    for(let i=0;i<40;i++){const r=rng(i*97+3);glow(cx+(r()-.5)*Rm*1.6,cy+(r()-.5)*Rm*1.1,1.5+r()*2,'#ffffffcc','#ffffff00')}}
+  else if(s==='proto'){lx.save();lx.translate(cx,cy);lx.scale(1,.32);for(let i=0;i<5;i++){lx.strokeStyle='rgba(255,170,90,'+(.35-i*.06)+')';lx.lineWidth=10-i;lx.beginPath();lx.arc(0,0,Rm*(.35+i*.11),0,7);lx.stroke()}lx.restore();
+    for(let i=0;i<60;i++){const r=rng(i*13+1),a=r()*6.28+tl*(.6+r()*.4),d=Rm*(.2+r()*.6);glow(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.32,2+r()*2,'#ffcf9acc','#ffcf9a00')}
+    starBall(cx,cy,Rm*.12,'#fff3d6','#ff9a3c','#c2410c',tl)}
+  else if(s==='main')starBall(cx,cy,Rm*.28,'#fffbe8','#ffd34d','#f08a12',tl);
+  else if(s==='blue')starBall(cx,cy,Rm*.36,'#ffffff','#a8d0ff','#4a7dff',tl);
+  else if(s==='rg'){const R=Rm*(.2+.5*k);starBall(cx,cy,R,'#ffd9a0','#ff7a3c','#a3260f',tl);
+    ['Merkuriy','Venera','Yer'].forEach((n,i)=>{const o=Rm*[.36,.58,.86][i],inside=o<R;lx.strokeStyle=inside?'rgba(60,10,0,.45)':'rgba(255,255,255,.3)';lx.setLineDash([3,5]);lx.beginPath();lx.arc(cx,cy,o,0,7);lx.stroke();lx.setLineDash([]);const a=tl*(.5-i*.12)+i*2,px=cx+Math.cos(a)*o,py=cy+Math.sin(a)*o;lx.globalAlpha=inside?.45:1;disc(px,py,4,['#bbb','#e3c27a','#4aa3ff'][i]);lx.globalAlpha=1;tx(n,px+7,py-6,{c:inside?'#ffd2b0':'#cfd6e4',f:F11})});
+    if(k>=1)tx('Merkuriy va Venera yulduz ichida qoladi',cx,A.y+A.h-60,{a:'center',c:'#ffb38a',f:B12})}
+  else if(s==='rsg'){const R=Rm*(.36+.6*k);starBall(cx,cy,R,'#ffb07a','#d7351f','#5e0c06',tl);for(let i=0;i<14;i++){const r=rng(i*5+2),a=r()*6.28,d=r()*R*.7;glow(cx+Math.cos(a)*d,cy+Math.sin(a)*d,R*.25,'#ff6a3d40','#00000000')}}
+  else if(s==='pn'){const R=Rm*(.25+.6*Math.min(1,slT/3));for(let i=0;i<3;i++){lx.strokeStyle=['rgba(90,220,255,.55)','rgba(255,110,170,.45)','rgba(180,120,255,.35)'][i];lx.lineWidth=14-i*4;lx.beginPath();lx.ellipse(cx,cy,R*(1-i*.12),R*(.82-i*.1),.4,0,7);lx.stroke()}glow(cx,cy,R*.9,'#5adcff22','#00000000');starBall(cx,cy,5,'#ffffff','#dfe9ff','#a9c4ff',tl)}
+  else if(s==='wd'){starBall(cx,cy,7,'#ffffff','#e6efff','#b5ccff',tl);lx.strokeStyle='rgba(74,163,255,.6)';lx.setLineDash([3,4]);lx.beginPath();lx.arc(cx+70,cy,7,0,7);lx.stroke();lx.setLineDash([]);tx('Yer bilan taqqoslang',cx+70,cy+24,{a:'center',c:'#8cc6ff',f:F11});tx('Oq mitti',cx,cy+24,{a:'center',c:'#e6efff',f:F11})}
+  else if(s==='sn'){const e=Math.min(1,slT/2.5);glow(cx,cy,Rm*(.2+1.1*e),'rgba(255,255,240,'+(1-e*.6)+')','rgba(255,120,40,0)');lx.strokeStyle='rgba(255,170,90,'+(1-e)+')';lx.lineWidth=3;for(let i=0;i<36;i++){const a=i/36*6.28,r1=Rm*.15*e,r2=Rm*(.3+1.1*e)*(.7+.3*rng(i)());lx.beginPath();lx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);lx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);lx.stroke()}
+    lx.strokeStyle='rgba(120,200,255,'+(.8-e*.5)+')';lx.lineWidth=6;lx.beginPath();lx.arc(cx,cy,Rm*1.05*e,0,7);lx.stroke()}
+  else if(s==='ns'){const a=tl*4;for(const sg of[1,-1]){lx.save();lx.translate(cx,cy);lx.rotate(a);const g=lx.createLinearGradient(0,0,0,sg*Rm);g.addColorStop(0,'rgba(140,200,255,.8)');g.addColorStop(1,'rgba(140,200,255,0)');lx.fillStyle=g;lx.beginPath();lx.moveTo(0,0);lx.lineTo(-Rm*.12,sg*Rm);lx.lineTo(Rm*.12,sg*Rm);lx.closePath();lx.fill();lx.restore()}
+    for(let i=1;i<=3;i++){lx.strokeStyle='rgba(180,140,255,.25)';lx.beginPath();lx.ellipse(cx-Rm*.12*i,cy,Rm*.12*i,Rm*.2*i,0,0,7);lx.stroke();lx.beginPath();lx.ellipse(cx+Rm*.12*i,cy,Rm*.12*i,Rm*.2*i,0,0,7);lx.stroke()}
+    starBall(cx,cy,6,'#ffffff','#bfe0ff','#5aa0ff',tl);tx('Pulsar nurlari',cx,cy+Rm*.95,{a:'center',c:'#8cc6ff',f:F11})}
+  else if(s==='bh'){const R=Rm*.3;lx.save();lx.translate(cx,cy);lx.scale(1,.3);for(let i=0;i<6;i++){lx.strokeStyle='rgba(255,'+(150+i*15)+',60,'+(.5-i*.06)+')';lx.lineWidth=12;lx.beginPath();lx.arc(0,0,R*(1.5+i*.35),0,7);lx.stroke()}lx.restore();
+    glow(cx,cy,R*1.5,'rgba(255,200,120,.0)','rgba(255,160,60,.0)');lx.strokeStyle='rgba(255,210,150,.9)';lx.lineWidth=3;lx.beginPath();lx.arc(cx,cy,R*1.08,0,7);lx.stroke();lx.fillStyle='#000';lx.beginPath();lx.arc(cx,cy,R,0,7);lx.fill();
+    lx.save();lx.beginPath();lx.rect(A.x,cy-R*3,A.w,R*3);lx.clip();lx.restore()}
+  lx.restore();
+  // vaqt chizig‘i
+  const ty=A.y+A.h-30,x0=A.x+18,x1=A.x+A.w-18;line([[x0,ty],[x1,ty]],'rgba(255,255,255,.2)',2);
+  list.forEach((p,i)=>{const x=x0+(x1-x0)*i/(list.length-1),on=i===slI;disc(x,ty,on?8:5,on?'#ffb547':i<slI?'#8a93a3':'#3a404c');if(on||A.w>520)tx(p[1],Math.min(x1-4,Math.max(x0+4,x)),ty+22,{a:i===0?'left':i===list.length-1?'right':'center',c:on?'#ffe2b8':DIM,f:on?B12:F11})});
+  tx((slI+1)+' / '+list.length+' · '+st[1],A.x+4,A.y+16,{c:'#fff',f:'700 15px system-ui,sans-serif'});
+},res(){const s=slCur();return dl([['Bosqich',s[1]],['Davomiyligi',s[2]],['Nima bo‘ladi',s[3]]].concat(s[4]?[['Misol',s[4]]]:[]))},
+act(a){const n=SL[LV.slm||'1'].length;if(a==='prev'){slI=(slI-1+n)%n;slAuto=false}else if(a==='next'){slI=(slI+1)%n;slAuto=false}else if(a==='play')slAuto=!slAuto;slT=0;const b=document.querySelector('#P_astar [data-act=play]');if(b)b.textContent=slAuto?'⏸ To‘xtatish':'▶ Avtomatik'},
+ch(){slI=0;slT=0;slAuto=true;const b=document.querySelector('#P_astar [data-act=play]');if(b)b.textContent='⏸ To‘xtatish'}};
+
+/* --- 3. Oy taqvimi va meteor yomg‘irlari --- */
+const MSYN=29.530588853,NM0=Date.UTC(2000,0,6,18,14);
+const moonAge=t=>(((t-NM0)/864e5)%MSYN+MSYN)%MSYN;
+const moonIll=t=>(1-Math.cos(2*Math.PI*moonAge(t)/MSYN))/2;
+function moonName(a){const f=a/MSYN;return f<.0339?'Yangi oy':f<.216?'O‘sayotgan hilol':f<.284?'Birinchi chorak':f<.466?'O‘sayotgan qavariq oy':f<.534?'To‘lin oy':f<.716?'Kamayayotgan qavariq oy':f<.784?'Oxirgi chorak':f<.966?'Kamayayotgan hilol':'Yangi oy'}
+function moonSVG(t,sz){const f=moonAge(t)/MSYN,r=sz/2-1,k=Math.cos(2*Math.PI*f),rx=Math.abs(k)*r,wax=f<.5;let d;
+  if(wax)d='M0,'+(-r)+' A'+r+','+r+' 0 0 1 0,'+r+' A'+rx+','+r+' 0 0 '+(k>0?0:1)+' 0,'+(-r);
+  else d='M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' A'+rx+','+r+' 0 0 '+(k>0?1:0)+' 0,'+(-r);
+  return'<svg width="'+sz+'" height="'+sz+'" viewBox="'+(-sz/2)+' '+(-sz/2)+' '+sz+' '+sz+'" aria-hidden="true"><circle r="'+r+'" fill="#2a2f3c"/><path d="'+d+'" fill="#f3ecd2"/></svg>'}
+const MONTHS=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const METEORS=[['Kvadrantidlar',0,3,110,'Ho‘kizboqar','2003 EH1 asteroidi'],['Liridlar',3,22,18,'Lira','Tetcher kometasi'],['Eta-Akvaridlar',4,6,50,'Dalv (Qovg‘a)','Galley kometasi'],['Perseidlar',7,12,100,'Persey','Svift–Tatl kometasi'],['Drakonidlar',9,8,10,'Ajdar','Jakobini–Tsinner kometasi'],['Orionidlar',9,21,20,'Orion','Galley kometasi'],['Leonidlar',10,17,15,'Arslon (Asad)','Tempel–Tatl kometasi'],['Geminidlar',11,14,150,'Egizaklar (Javzo)','3200 Faeton asteroidi'],['Ursidlar',11,22,10,'Kichik Ayiq','Tatl kometasi']];
+let mcOff=0,mcBuilt=false,mcShown='';
+function locNow(){const o=typeof locOffMin==='function'?locOffMin():300;return{o,d:new Date(Date.now()+o*60000)}}
+const dstr=(t,o)=>{const d=new Date(t+o*60000);return d.getUTCDate()+'-'+MONTHS[d.getUTCMonth()]+', '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+function nextPhase(t,frac){const a=moonAge(t),f=frac*MSYN;let dd=f-a;if(dd<=0)dd+=MSYN;return t+dd*864e5}
+function mcRender(){
+  const {o,d}=locNow(),now=Date.now(),a=moonAge(now),il=moonIll(now);
+  let h='<div class="mtoday">'+moonSVG(now,112)+'<div><p class="ct">Bugun · '+d.getUTCDate()+'-'+MONTHS[d.getUTCMonth()]+'</p><h2>'+moonName(a)+'</h2><p>Yoritilgan: <b>'+Math.round(il*100)+'%</b> · Oy yoshi: <b>'+nf(a,1)+' kun</b></p>'+
+    '<p>🌕 To‘lin oy: <b>'+dstr(nextPhase(now,.5),o)+'</b><br>🌑 Yangi oy: <b>'+dstr(nextPhase(now,0)<nextPhase(now,1)?nextPhase(now,0):nextPhase(now,1),o)+'</b><br>🌓 Birinchi chorak: <b>'+dstr(nextPhase(now,.25),o)+'</b><br>🌗 Oxirgi chorak: <b>'+dstr(nextPhase(now,.75),o)+'</b></p></div></div>';
+  // oylik taqvim
+  const y0=d.getUTCFullYear(),m0=d.getUTCMonth()+mcOff,first=new Date(Date.UTC(y0,m0,1)),Y=first.getUTCFullYear(),M=first.getUTCMonth(),nd=new Date(Date.UTC(Y,M+1,0)).getUTCDate(),dow=(first.getUTCDay()+6)%7;
+  h+='<div class="mcal"><div class="mchead"><button type="button" data-mc="-1" aria-label="Oldingi oy">‹</button><b>'+MONTHS[M][0].toUpperCase()+MONTHS[M].slice(1)+' '+Y+'</b><button type="button" data-mc="1" aria-label="Keyingi oy">›</button></div><div class="mgrid">'+['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(w=>'<span class="mw">'+w+'</span>').join('')+'<span></span>'.repeat(dow);
+  for(let i=1;i<=nd;i++){const t=Date.UTC(Y,M,i,21)-o*60000,ag=moonAge(t)/MSYN,today=mcOff===0&&i===d.getUTCDate();let tag='';
+    for(const [fq,lb] of [[0,'🌑'],[.25,'🌓'],[.5,'🌕'],[.75,'🌗']]){const df=Math.abs(((ag-fq+1.5)%1)-.5)*MSYN;if(df<.5)tag=lb}
+    h+='<span class="mday'+(today?' tod':'')+'">'+moonSVG(t,26)+'<i>'+i+'</i>'+(tag?'<em>'+tag+'</em>':'')+'</span>'}
+  h+='</div><p class="src">Oy ko‘rinishi har kuni kechki soat 21:00 uchun. Shimoliy yarimshardan qaraganda.</p></div>';
+  // meteorlar
+  const yy=d.getUTCFullYear(),list=METEORS.map(m=>{let t=Date.UTC(yy,m[1],m[2],22)-o*60000;if(t<now-2*864e5)t=Date.UTC(yy+1,m[1],m[2],22)-o*60000;return[m,t]}).sort((p,q)=>p[1]-q[1]);
+  h+='<h3>☄️ Meteor yomg‘irlari</h3>'+list.map(([m,t],i)=>{const il2=moonIll(t),days=Math.ceil((t-now)/864e5),good=il2<.35,mid=il2<.7;
+    return'<div class="mcard'+(i===0?' next':'')+'"><div class="mcl"><b>'+m[0]+'</b><span>Cho‘qqisi: '+m[2]+'-'+MONTHS[m[1]]+(days>0?' · '+days+' kundan keyin':' · hozir!')+'</span><span>Soatiga ≈ '+m[3]+' ta meteor · '+m[4]+' turkumi tomonidan</span><span class="mpar">Manbasi: '+m[5]+'</span></div><div class="mcr">'+moonSVG(t,30)+'<span class="'+(good?'g':mid?'m':'b')+'">'+(good?'Kuzatish uchun qulay':mid?'Oy biroz xalaqit beradi':'Oy yorug‘ — qiyin')+'</span></div></div>'}).join('')+
+    '<p class="src">Eng yaxshi vaqt — tun yarmidan tonggacha, shahar chiroqlaridan uzoqda. Teleskop shart emas — oddiy ko‘z bilan kuzatiladi. Sanalar va soni taxminiy, har yili biroz farq qiladi. Oy fazasi o‘rtacha formula bo‘yicha hisoblangan (±1 kun).</p>';
+  $('mcBody').innerHTML=h}
+LABS.amoon={draw(){starBg();const P=$('P_amoon');pageTop(P);const k=mcOff+'|'+new Date().getUTCDate()+'|'+(typeof LOC!=='undefined'?LOC.name:'');if(k!==mcShown){mcShown=k;mcRender()}if(!mcBuilt){mcBuilt=true;P.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(b){mcOff+= +b.dataset.mc;mcShown=''}})}}};
+
+/* --- 4. Kosmos tarixi --- */
+const HIST=[
+ ['IX asr','📜','Ahmad al-Farg‘oniy','Farg‘onalik olim «Astronomiya asoslari» kitobini yozdi. U Yevropada asrlar davomida darslik bo‘lgan, Oydagi krater uning nomi bilan atalgan.',1],
+ ['XI asr','🏔','Abu Rayhon Beruniy','Tog‘ cho‘qqisidan ufqqa qarab, Yer radiusini ≈ 6 340 km deb hisobladi — bugungi qiymatga juda yaqin.',1],
+ ['1420-yillar','🔭','Ulug‘bek rasadxonasi','Samarqandda ulkan rasadxona qurildi. «Ziji jadidi Ko‘ragoniy»da 1018 ta yulduz o‘rni berilgan.',1],
+ ['1543','☀️','Kopernik','Yer emas, Quyosh markazda turadi, degan geliotsentrik tizimni e’lon qildi.',0],
+ ['1609','🔭','Galiley teleskopi','Teleskop bilan Oydagi kraterlarni, Yupiterning 4 ta yo‘ldoshini, Venera fazalarini ko‘rdi.',0],
+ ['1687','🍎','Nyuton','Butun olam tortishish qonunini e’lon qildi: sayyoralar harakati shu qonun bilan tushuntirildi.',0],
+ ['1781','🪐','Uran kashf etildi','Uilyam Gershel teleskop bilan topgan birinchi sayyora.',0],
+ ['1846','🔵','Neptun kashf etildi','Avval hisob-kitob bilan «bashorat qilinib», keyin teleskopda topilgan.',0],
+ ['1930','❄️','Pluton kashf etildi','Klayd Tombo topdi. 2006-yildan beri mitti sayyora hisoblanadi.',0],
+ ['1957','🛰','Sputnik-1','SSSR birinchi sun’iy yo‘ldoshni uchirdi — kosmik asr boshlandi. Shu yili Layka iti orbitaga chiqdi.',0],
+ ['1961','👨‍🚀','Yuriy Gagarin','Birinchi odam kosmosda: «Vostok-1» kemasida 108 daqiqada Yer atrofini bir marta aylanib chiqdi.',0],
+ ['1963','👩‍🚀','Valentina Tereshkova','Kosmosga uchgan birinchi ayol.',0],
+ ['1965','🧑‍🚀','Ochiq kosmos','Aleksey Leonov birinchi bo‘lib kemadan ochiq kosmosga chiqdi.',0],
+ ['1969','🌕','Apollon-11','Nil Armstrong va Bazz Oldrin Oyga qo‘ndi — inson birinchi marta boshqa osmon jismiga qadam qo‘ydi.',0],
+ ['1971','🏠','Salyut-1','Birinchi orbital stansiya.',0],
+ ['1977','📡','Voyajer-1 va 2','Ikki zond uchirildi. Voyajer-1 2012-yilda Quyosh tizimi chegarasidan chiqib, yulduzlararo fazoga yetdi.',0],
+ ['1978–1985','🇺🇿','Vladimir Jonibekov','Toshkent viloyatida tug‘ilgan kosmonavt 5 marta kosmosga uchgan, ikki marta Qahramon unvoniga sazovor bo‘lgan.',1],
+ ['1981','🚀','Space Shuttle','Qayta ishlatiladigan birinchi kosmik kema — «Kolumbiya» uchdi.',0],
+ ['1986','🛰','«Mir» stansiyasi','15 yil orbitada ishlagan stansiya qurila boshladi.',0],
+ ['1990','🔭','Xabbl teleskopi','Orbitaga chiqarildi: koinotning eng mashhur suratlari shu teleskopdan.',0],
+ ['1995','🌍','Birinchi ekzoplaneta','Quyoshga o‘xshash yulduz atrofida aylanuvchi birinchi sayyora topildi (51 Pegas b).',0],
+ ['1998','🛰','XKS qurila boshladi','Xalqaro kosmik stansiyaning birinchi moduli uchirildi. 2000-yildan beri unda doimo odamlar yashaydi.',0],
+ ['2012','🤖','Curiosity','Avtomobil kattaligidagi rover Marsga qo‘ndi.',0],
+ ['2015','❄️','Pluton yaqindan','New Horizons zondi Pluton yonidan uchib o‘tib, uning birinchi aniq suratlarini yubordi.',0],
+ ['2015','〰️','Gravitatsion to‘lqinlar','Ikki qora tuynuk qo‘shilishidan kelgan to‘lqinlar birinchi marta qayd etildi (2016-yilda e’lon qilindi).',0],
+ ['2019','🌑','Oyning orqa tomoni','Xitoyning «Chang‘e-4» apparati Oyning orqa tomoniga birinchi bo‘lib qo‘ndi.',0],
+ ['2019','⚫','Qora tuynuk surati','M87 galaktikasi markazidagi qora tuynukning birinchi surati olindi.',0],
+ ['2021','✨','Jeyms Uebb teleskopi','Eng katta kosmik teleskop uchirildi: koinotning ilk galaktikalarini ko‘ra oladi.',0]];
+let hFilter='all',hBuilt=false;
+function hRender(){$('hBody').innerHTML=HIST.filter(h=>hFilter==='all'||h[4]).map(([y,ic,t,x,u])=>'<div class="hrow'+(u?' uz':'')+'"><div class="hy">'+y+'</div><div class="hdot">'+ic+'</div><div class="hc"><b>'+t+'</b><p>'+x+'</p></div></div>').join('');
+  document.querySelectorAll('#P_ahist [data-hf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hf===hFilter))}
+LABS.ahist={draw(){starBg();const P=$('P_ahist');pageTop(P);if(!hBuilt){hBuilt=true;hRender();P.addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(b){hFilter=b.dataset.hf;hRender()}})}}};
+
+mkPanel('astar','Yulduzlarning hayot yo‘li','Tumanlikdan oxirigacha',[{t:'c',id:'slm',v:'1',o:[['1','Quyoshdek yulduz'],['2','Massiv (8–20 M☉)'],['3','O‘ta massiv (25+ M☉)']]},{t:'b',o:[['prev','‹ Oldingi'],['play','⏸ To‘xtatish'],['next','Keyingi ›']]}],'Yulduz qanday tugashini uning massasi hal qiladi. Rasmlar masshtabda emas. M☉ — Quyosh massasi.');
 pReset();sX=LV.sm*9.81/LV.sk;
 for(const k in LABS)upd(k);
 const LAB2D=['gravity','launch'].concat(Object.keys(LABS));
 const LABTITLE={circuit:'Elektr zanjiri',capacitor:'Kondensator',projectile:'Burchak ostida otish',pendulum:'Mayatnik',spring:'Prujina',archimedes:'Arximed kuchi',incline:'Qiya tekislik',refraction:'Yorug‘lik sinishi',lens:'Linzalar',prism:'Prizma',sound:'Tovush',states:'Modda holatlari'};
 
-Object.assign(LABTITLE,{formulas:'Fizik formulalar',motion:'Tezlanuvchan harakat',lever:'Richag',press:'Gidravlik press',collision:'Impuls va to‘qnashuv',energy:'Energiyaning saqlanishi',heatq:'Issiqlik miqdori',gas:'Gaz qonunlari',coulomb:'Elektr zaryadlar',induction:'Elektromagnit induksiya',transformer:'Transformator',mirror:'Yassi ko‘zgu',waves:'Interferensiya',photo:'Fotoeffekt',decay:'Radioaktiv yemirilish'});
-PHYS.push(...Object.keys(LABS));
+Object.assign(LABTITLE,{aweight:'Sayyorada vazningiz',astar:'Yulduzlarning hayot yo‘li',amoon:'Oy taqvimi',ahist:'Kosmos tarixi',formulas:'Fizik formulalar',motion:'Tezlanuvchan harakat',lever:'Richag',press:'Gidravlik press',collision:'Impuls va to‘qnashuv',energy:'Energiyaning saqlanishi',heatq:'Issiqlik miqdori',gas:'Gaz qonunlari',coulomb:'Elektr zaryadlar',induction:'Elektromagnit induksiya',transformer:'Transformator',mirror:'Yassi ko‘zgu',waves:'Interferensiya',photo:'Fotoeffekt',decay:'Radioaktiv yemirilish'});
+PHYS.push(...Object.keys(LABS).filter(k=>!ASTRO2.includes(k)));ASTRO.push(...ASTRO2);
 /* barcha tajribalar ro‘yxati */
 const LDESC={motion:'Tezlik, yo‘l va grafiklar',gravity:'Sayyoralarda erkin tushish',projectile:'Burchak ostida otilgan jism',pendulum:'Tebranish davri',spring:'Guk qonuni',incline:'Kuchlar va ishqalanish',lever:'Kuch momentlari muvozanati',collision:'Impulsning saqlanishi',energy:'Eₚ ↔ Eₖ almashinuvi',archimedes:'Suzadimi, cho‘kadimi',press:'Paskal qonuni',launch:'Birinchi va ikkinchi kosmik tezlik',heatq:'Q = c·m·Δt',states:'Muz → suv → bug‘',gas:'p, V va T bog‘lanishi',coulomb:'Zaryadlar va maydon chiziqlari',circuit:'Om qonuni, ulash usullari',capacitor:'Zaryadlash va razryadlash',magnet:'Yerning magnit maydoni',induction:'Magnit va g‘altak',transformer:'Kuchlanishni o‘zgartirish',mirror:'Qaytish qonuni, tasvir',refraction:'Sinish, to‘liq ichki qaytish',lens:'Tasvir yasash',prism:'Yorug‘lik dispersiyasi',sound:'Chastota va amplituda',waves:'Kuchayish va so‘nish',photo:'Eynshteyn tenglamasi',decay:'Yarim yemirilish davri',layers:'Yer qatlamlari kesimi'};
 /* sinflar bo‘yicha (amaldagi darsliklar mundarijasiga ko‘ra) */
