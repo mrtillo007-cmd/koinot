@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<script>try{var KT=localStorage.getItem("koinot-til"),KR=document.documentElement.lang==="ru";if(KT==="ru"&&!KR)location.replace("ru.html"+location.hash);else if(KT==="uz"&&KR)location.replace("index.html"+location.hash)}catch(e){}</script>
+<script>try{var KT=localStorage.getItem("koinot-til"),KR=document.documentElement.lang==="ru";if(KT==="ru"&&!KR)location.replace("ru.html"+location.search+location.hash);else if(KT==="uz"&&KR)location.replace("index.html"+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yer sayyorasi 3D</title>
 <meta name="claude:search" content="Koinot va fizika bo‘yicha interaktiv dars qo‘llanmasi: Yer globusi, Quyosh tizimi, Somon yo‘li, yulduzli osmon, fasllar, Oy fazalari va tutilishlar. Fizika laboratoriyasi: erkin tushish, burchak ostida otish, mayatnik, prujina (Guk qonuni), Arximed kuchi, qiya tekislik va ishqalanish, kosmik tezlik, elektr zanjiri (Om qonuni, ketma-ket va parallel ulash), kondensator, yorug‘lik sinishi, linzalar, prizma, tovush to‘lqinlari, modda holatlari, Yer qatlamlari va magnit maydon. Virtual laboratoriya, fizika darsligi.">
@@ -3963,7 +3963,7 @@ applySinf();
  lb.textContent=isRu?'UZ':'RU';
  lb.onclick=()=>{try{localStorage.setItem('koinot-til',isRu?'uz':'ru')}catch(e){}
    location.href=(isRu?'index.html':'ru.html')+'#'+mode};
- const h0=decodeURIComponent(location.hash.slice(1));
+ let h0=decodeURIComponent(location.hash.slice(1));if(!/^[a-z0-9]+$/.test(h0)){try{h0=new URLSearchParams(location.search).get('m')||''}catch(e){h0=''}}
  if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
 /* ---------- Orqaga tugmasi ---------- */
 const TGW=null;try{window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton&&window.Telegram.WebApp.BackButton.hide()}catch(e){}

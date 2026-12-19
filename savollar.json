@@ -1,0 +1,1302 @@
+[
+{
+"s": 7,
+"l": "spring",
+"q": "Prujina 100 N kuch ta’sirida 5 sm cho‘zildi. Uning bikrligi qancha?",
+"o": [
+"20 N/m",
+"2000 N/m",
+"500 N/m",
+"5000 N/m"
+],
+"a": 1,
+"e": "5 sm = 0,05 m. k = F / x = 100 / 0,05 = 2000 N/m."
+},
+{
+"s": 8,
+"l": "coulomb",
+"q": "Ikki musbat zaryad bir-biriga qanday ta’sir qiladi?",
+"o": [
+"Aylana bo‘ylab harakatlanadi",
+"Tortishadi",
+"Ta’sir qilmaydi",
+"Itarishadi"
+],
+"a": 3,
+"e": "Bir xil ishorali zaryadlar itarishadi, har xil ishoralilar tortishadi."
+},
+{
+"s": 9,
+"l": "sound",
+"q": "Havoda tovush tezligi taxminan qancha?",
+"o": [
+"3 400 m/s",
+"300 000 km/s",
+"34 m/s",
+"340 m/s"
+],
+"a": 3,
+"e": "≈ 340 m/s. Chaqmoqdan 3 s keyin momaqaldiroq eshitilsa, u ≈ 1 km uzoqda."
+},
+{
+"s": 0,
+"l": "galaxy",
+"q": "Bizning galaktikamiz qanday ataladi?",
+"o": [
+"Andromeda",
+"Magellan buluti",
+"Somon yo‘li",
+"Orion"
+],
+"a": 2,
+"e": "Somon yo‘li — spiral galaktika, unda 100–400 mlrd yulduz bor. Quyosh uning Orion yengida joylashgan."
+},
+{
+"s": 7,
+"l": null,
+"q": "Zichlikning SI dagi birligi qaysi?",
+"o": [
+"kg/m³",
+"kg/m²",
+"g/sm³",
+"N/m³"
+],
+"a": 0,
+"e": "ρ = m / V: massa kg da, hajm m³ da — demak kg/m³."
+},
+{
+"s": 0,
+"l": "layers",
+"q": "Yerning eng chuqurdagi qatlami qaysi?",
+"o": [
+"Ichki yadro",
+"Tashqi yadro",
+"Mantiya",
+"Po‘st"
+],
+"a": 0,
+"e": "Ichki yadro — qattiq temir-nikel, ≈ 5 200 °C. Ulkan bosim tufayli u erimaydi."
+},
+{
+"s": 8,
+"l": "heatq",
+"q": "Qaysi modda issiqlikni eng yaxshi o‘tkazadi?",
+"o": [
+"Havo",
+"Yog‘och",
+"Plastmassa",
+"Mis"
+],
+"a": 3,
+"e": "Metallar, ayniqsa mis, issiqlikni yaxshi o‘tkazadi. Havo esa yomon o‘tkazgich — shuning uchun qo‘sh oyna issiqni saqlaydi."
+},
+{
+"s": 11,
+"l": "photo",
+"q": "Fotoeffektni tushuntirgani uchun Nobel mukofotini olgan olim kim?",
+"o": [
+"Rezerford",
+"Eynshteyn",
+"Bor",
+"Nyuton"
+],
+"a": 1,
+"e": "Albert Eynshteyn, 1921-yil. U yorug‘lik ulushlar — fotonlar bilan yutilishini ko‘rsatdi."
+},
+{
+"s": 10,
+"l": "gas",
+"q": "27 °C necha kelvinga teng?",
+"o": [
+"27 K",
+"327 K",
+"246 K",
+"300 K"
+],
+"a": 3,
+"e": "T = t + 273 = 27 + 273 = 300 K."
+},
+{
+"s": 9,
+"l": "motion",
+"q": "Erkin tushayotgan jism 2 s da qancha tezlik oladi? (g = 10 m/s²)",
+"o": [
+"20 m/s",
+"10 m/s",
+"40 m/s",
+"5 m/s"
+],
+"a": 0,
+"e": "v = g·t = 10 · 2 = 20 m/s."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "«Qizil sayyora» deb qaysi sayyorani aytishadi?",
+"o": [
+"Mars",
+"Yupiter",
+"Venera",
+"Merkuriy"
+],
+"a": 0,
+"e": "Mars tuprog‘idagi temir oksidi (zang) unga qizil rang beradi."
+},
+{
+"s": 11,
+"l": "emspec",
+"q": "Televizor pulti qanday nurlardan foydalanadi?",
+"o": [
+"Infraqizil",
+"Ultrabinafsha",
+"Gamma",
+"Rentgen"
+],
+"a": 0,
+"e": "Pult ko‘zga ko‘rinmas infraqizil nur chaqnatadi. Telefon kamerasi orqali qarasangiz, uni ko‘rishingiz mumkin."
+},
+{
+"s": 9,
+"l": "energy",
+"q": "Tezlik 2 marta oshsa, kinetik energiya necha marta oshadi?",
+"o": [
+"8",
+"4",
+"3",
+"2"
+],
+"a": 1,
+"e": "Eₖ = m·v² / 2 — tezlik kvadratda: 2² = 4. Shuning uchun tez yurganda tormoz yo‘li keskin uzayadi."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "Quyosh nuri Yergacha taxminan qancha vaqtda yetib keladi?",
+"o": [
+"1 soniyada",
+"8 daqiqada",
+"1 soatda",
+"1 kunda"
+],
+"a": 1,
+"e": "≈ 8 daqiqa 20 soniya: 150 mln km ÷ 300 000 km/s ≈ 500 s."
+},
+{
+"s": 8,
+"l": "states",
+"q": "Qaynayotgan suvga issiqlik berilsa ham uning harorati nega oshmaydi?",
+"o": [
+"Issiqlik havoga chiqib ketadi",
+"Energiya molekulalar orasidagi bog‘lanishlarni uzishga sarflanadi",
+"Suv o‘zini o‘zi sovitadi",
+"Termometr noto‘g‘ri ko‘rsatadi"
+],
+"a": 1,
+"e": "Qaynash va erish paytida energiya modda holatini o‘zgartirishga ketadi, shuning uchun harorat o‘zgarmaydi."
+},
+{
+"s": 11,
+"l": "emspec",
+"q": "Elektromagnit to‘lqinlar vakuumda qanday tezlikda tarqaladi?",
+"o": [
+"11,2 km/s",
+"Chastotasiga qarab turlicha",
+"≈ 300 000 km/s",
+"340 m/s"
+],
+"a": 2,
+"e": "Barcha EM to‘lqinlar — radio ham, yorug‘lik ham, rentgen ham — vakuumda c ≈ 3·10⁸ m/s tezlikda tarqaladi."
+},
+{
+"s": 9,
+"l": "motion",
+"q": "Avtomobil joyidan qo‘zg‘alib, 5 s da 10 m/s tezlikka erishdi. Uning tezlanishi qancha?",
+"o": [
+"5 m/s²",
+"50 m/s²",
+"2 m/s²",
+"0,5 m/s²"
+],
+"a": 2,
+"e": "a = (v − v₀) / t = (10 − 0) / 5 = 2 m/s²."
+},
+{
+"s": 8,
+"l": "circuit",
+"q": "Lampadan 2 A tok o‘tmoqda, kuchlanish 12 V. Lampaning qarshiligi qancha?",
+"o": [
+"6 Om",
+"10 Om",
+"14 Om",
+"24 Om"
+],
+"a": 0,
+"e": "Om qonuni: R = U / I = 12 / 2 = 6 Om."
+},
+{
+"s": 9,
+"l": "energy",
+"q": "5 kg yuk 4 m balandlikka ko‘tarildi. Uning potensial energiyasi qanchaga ortdi? (g = 10 m/s²)",
+"o": [
+"200 J",
+"45 J",
+"2000 J",
+"20 J"
+],
+"a": 0,
+"e": "Eₚ = m·g·h = 5 · 10 · 4 = 200 J."
+},
+{
+"s": 0,
+"l": "amoon",
+"q": "Nega biz Oyning doim bir tomonini ko‘ramiz?",
+"o": [
+"Oy umuman aylanmaydi",
+"Oy o‘z o‘qi atrofida va Yer atrofida bir xil vaqtda aylanadi",
+"Yer uni to‘sib turadi",
+"Orqa tomoni doim qorong‘i"
+],
+"a": 1,
+"e": "Ikkala aylanish ham 27,3 kun davom etadi — shuning uchun Oy Yerga doim bir tomoni bilan qaraydi."
+},
+{
+"s": 9,
+"l": "motion",
+"q": "Jism 3 s davomida erkin tushdi. U qancha balandlikdan tushgan? (g = 10 m/s²)",
+"o": [
+"15 m",
+"30 m",
+"45 m",
+"90 m"
+],
+"a": 2,
+"e": "h = g·t² / 2 = 10 · 9 / 2 = 45 m."
+},
+{
+"s": 0,
+"l": "ahist",
+"q": "Samarqanddagi mashhur rasadxonani kim qurdirgan?",
+"o": [
+"Abu Rayhon Beruniy",
+"Mirzo Ulug‘bek",
+"Amir Temur",
+"Ahmad al-Farg‘oniy"
+],
+"a": 1,
+"e": "Mirzo Ulug‘bek, 1420-yillarda. «Ziji jadidi Ko‘ragoniy»da 1018 ta yulduz o‘rni berilgan."
+},
+{
+"s": 9,
+"l": null,
+"q": "Massasi 2 kg bo‘lgan jismga 10 N kuch ta’sir qilmoqda. Uning tezlanishi qancha?",
+"o": [
+"5 m/s²",
+"20 m/s²",
+"12 m/s²",
+"0,2 m/s²"
+],
+"a": 0,
+"e": "Nyutonning II qonuni: a = F / m = 10 / 2 = 5 m/s²."
+},
+{
+"s": 7,
+"l": "press",
+"q": "Bosimning SI dagi birligi qaysi?",
+"o": [
+"Joul",
+"Vatt",
+"Nyuton",
+"Paskal"
+],
+"a": 3,
+"e": "p = F / S, 1 Pa = 1 N/m². Blez Paskal sharafiga nomlangan."
+},
+{
+"s": 10,
+"l": "launch",
+"q": "Yer uchun birinchi kosmik tezlik taxminan qancha?",
+"o": [
+"7,9 km/s",
+"11,2 km/s",
+"3,6 km/s",
+"16,7 km/s"
+],
+"a": 0,
+"e": "v₁ = √(g·R) ≈ 7,9 km/s — Yer atrofida aylana orbitada uchish tezligi."
+},
+{
+"s": 8,
+"l": "prism",
+"q": "Oq yorug‘lik prizmadan o‘tib nechta asosiy rangga ajraladi?",
+"o": [
+"5",
+"7",
+"12",
+"3"
+],
+"a": 1,
+"e": "Qizil, to‘q sariq, sariq, yashil, havorang, ko‘k, binafsha. Bu hodisa dispersiya deyiladi."
+},
+{
+"s": 7,
+"l": "energy",
+"q": "Quyidagilardan qaysi biri kinetik energiyaga ega?",
+"o": [
+"Tog‘ cho‘qqisidagi tosh",
+"Stol ustida yotgan kitob",
+"Uchayotgan to‘p",
+"Siqilgan prujina"
+],
+"a": 2,
+"e": "Kinetik energiya — harakat energiyasi: Eₖ = m·v²/2. U faqat harakatlanayotgan jismda bo‘ladi."
+},
+{
+"s": 10,
+"l": null,
+"q": "Issiqlik dvigatelining FIK 100% bo‘lishi mumkinmi?",
+"o": [
+"Yo‘q, hech qachon",
+"Ha, sovuq havoda",
+"Faqat yangi dvigatelda",
+"Ha, yaxshi dvigatelda"
+],
+"a": 0,
+"e": "Issiqlikning bir qismi albatta sovitgichga beriladi. Hatto ideal Karno siklida ham η = (T₁ − T₂) / T₁ < 100%."
+},
+{
+"s": 11,
+"l": null,
+"q": "Uydagi tarmoq kuchlanishi 220 V. Bu qanday qiymat?",
+"o": [
+"Amplituda qiymat",
+"Effektiv qiymat",
+"Eng kichik qiymat",
+"Bir lahzalik qiymat"
+],
+"a": 1,
+"e": "220 V — effektiv qiymat. Amplitudasi ≈ 220 · √2 ≈ 311 V."
+},
+{
+"s": 0,
+"l": "seasons",
+"q": "Yil fasllari nima sababdan almashadi?",
+"o": [
+"Oy ta’sirida",
+"Yer Quyoshga goh yaqinlashib, goh uzoqlashadi",
+"Quyosh yorqinligi o‘zgaradi",
+"Yer o‘qi og‘gan"
+],
+"a": 3,
+"e": "Yer o‘qi 23,4° og‘gan. Yanvarda Yer Quyoshga eng yaqin keladi, ammo bizda qish!"
+},
+{
+"s": 11,
+"l": "transformer",
+"q": "Elektr energiyasi uzoqqa nega yuqori kuchlanishda uzatiladi?",
+"o": [
+"Simlar arzon bo‘lishi uchun",
+"Chaqmoqdan himoya uchun",
+"Tok kichik bo‘lib, simlarda kam energiya yo‘qoladi",
+"Tezroq yetib borishi uchun"
+],
+"a": 2,
+"e": "Q = I²·R·t: tok kichik bo‘lsa, simlarning isishiga ketadigan yo‘qotish keskin kamayadi."
+},
+{
+"s": 10,
+"l": "heatq",
+"q": "Joul–Lens qonuni nimani ifodalaydi?",
+"o": [
+"Gaz bosimini",
+"Yorug‘lik sinishini",
+"Tok ajratgan issiqlik miqdorini",
+"Magnit maydon kuchini"
+],
+"a": 2,
+"e": "Q = I²·R·t. Dazmol, choynak va saqlagich shu qonun asosida ishlaydi."
+},
+{
+"s": 9,
+"l": "collision",
+"q": "60 kg li odam 2 m/s tezlikda yugurmoqda. Uning impulsi qancha?",
+"o": [
+"62 kg·m/s",
+"30 kg·m/s",
+"120 kg·m/s",
+"240 kg·m/s"
+],
+"a": 2,
+"e": "p = m·v = 60 · 2 = 120 kg·m/s."
+},
+{
+"s": 8,
+"l": "circuit",
+"q": "Elektr quvvati qaysi formula bilan hisoblanadi?",
+"o": [
+"P = U·I",
+"P = U / I",
+"P = I / U",
+"P = U + I"
+],
+"a": 0,
+"e": "P = U·I. Masalan, 220 V da 5 A tok olgan choynak quvvati 1100 Vt."
+},
+{
+"s": 7,
+"l": "motion",
+"q": "Avtobus 3 soatda 180 km yo‘l bosdi. Uning o‘rtacha tezligi qancha?",
+"o": [
+"60 km/soat",
+"40 km/soat",
+"90 km/soat",
+"540 km/soat"
+],
+"a": 0,
+"e": "v = s / t = 180 / 3 = 60 km/soat."
+},
+{
+"s": 9,
+"l": "induction",
+"q": "Elektromagnit induksiyani kim kashf etgan?",
+"o": [
+"Eynshteyn",
+"Om",
+"Faradey",
+"Nyuton"
+],
+"a": 2,
+"e": "Maykl Faradey, 1831-yil. Barcha generatorlar va transformatorlar shu hodisaga asoslangan."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "Pluton 2006-yildan beri qanday jism hisoblanadi?",
+"o": [
+"Kometa",
+"Asteroid",
+"Sayyora",
+"Mitti sayyora"
+],
+"a": 3,
+"e": "2006-yilda Xalqaro astronomiya ittifoqi Plutonni mitti sayyoralar qatoriga o‘tkazdi."
+},
+{
+"s": 7,
+"l": "motion",
+"q": "36 km/soat necha m/s ga teng?",
+"o": [
+"10 m/s",
+"36 m/s",
+"100 m/s",
+"3,6 m/s"
+],
+"a": 0,
+"e": "km/soat ni m/s ga o‘tkazish uchun 3,6 ga bo‘lamiz: 36 / 3,6 = 10 m/s."
+},
+{
+"s": 0,
+"l": "magnet",
+"q": "Qutb yog‘dusini nima hosil qiladi?",
+"o": [
+"Vulqon kuli",
+"Quyosh shamoli zarralari",
+"Bulutlardagi chaqmoq",
+"Oy nuri"
+],
+"a": 1,
+"e": "Quyosh zarralari Yer magnit maydoni bo‘ylab qutblarga tushib, havoni porlatadi: kislorod — yashil, azot — ko‘k-binafsha."
+},
+{
+"s": 7,
+"l": "archimedes",
+"q": "Suvda 10 m chuqurlikda suv bosimi taxminan qancha? (g = 10 m/s², atmosfera bosimisiz)",
+"o": [
+"100 kPa",
+"1 kPa",
+"10 kPa",
+"1000 kPa"
+],
+"a": 0,
+"e": "p = ρ·g·h = 1000 · 10 · 10 = 100 000 Pa = 100 kPa — taxminan 1 atmosfera."
+},
+{
+"s": 9,
+"l": "sound",
+"q": "Ovozning ingichka yoki yo‘g‘on bo‘lishi nimaga bog‘liq?",
+"o": [
+"Amplitudaga",
+"Havo haroratiga",
+"Chastotaga",
+"Tovush tezligiga"
+],
+"a": 2,
+"e": "Chastota katta bo‘lsa ovoz ingichka, kichik bo‘lsa yo‘g‘on. Ovozning qattiqligi esa amplitudaga bog‘liq."
+},
+{
+"s": 8,
+"l": "refraction",
+"q": "Suv solingan stakandagi qoshiq nega «singan» ko‘rinadi?",
+"o": [
+"Suv qoshiqni egadi",
+"Yorug‘lik suv va havo chegarasida sinadi",
+"Ko‘z charchaydi",
+"Suv qoshiqni eritadi"
+],
+"a": 1,
+"e": "Yorug‘lik bir muhitdan boshqasiga o‘tganda yo‘nalishini o‘zgartiradi — bu sinish."
+},
+{
+"s": 11,
+"l": "transformer",
+"q": "Transformator o‘zgarmas tokda ishlaydimi?",
+"o": [
+"Faqat past kuchlanishda",
+"Ha",
+"Faqat kuchli tokda",
+"Yo‘q"
+],
+"a": 3,
+"e": "Induksiya uchun magnit oqimi o‘zgarishi kerak. O‘zgarmas tok o‘zgarmas oqim beradi — EYuK hosil bo‘lmaydi."
+},
+{
+"s": 10,
+"l": "capacitor",
+"q": "Elektr sig‘imining birligi qaysi?",
+"o": [
+"Genri",
+"Tesla",
+"Veber",
+"Farad"
+],
+"a": 3,
+"e": "C = q / U, 1 F = 1 Kl/V. Amalda mikrofarad (μF) ishlatiladi."
+},
+{
+"s": 9,
+"l": "atom",
+"q": "Atom yadrosi nimalardan tashkil topgan?",
+"o": [
+"Elektron va protonlardan",
+"Proton va neytronlardan",
+"Faqat neytronlardan",
+"Elektron va neytronlardan"
+],
+"a": 1,
+"e": "Yadroda proton va neytronlar bor, elektronlar esa yadro atrofidagi qobiqlarda."
+},
+{
+"s": 7,
+"l": "lever",
+"q": "Richagning chap yelkasi 0,2 m, unga 30 N kuch qo‘yilgan. O‘ng yelka 0,6 m bo‘lsa, muvozanat uchun o‘ngga qancha kuch kerak?",
+"o": [
+"60 N",
+"90 N",
+"10 N",
+"30 N"
+],
+"a": 2,
+"e": "F₁·l₁ = F₂·l₂: 30 · 0,2 = F₂ · 0,6, demak F₂ = 10 N."
+},
+{
+"s": 0,
+"l": "sky",
+"q": "Tungi osmondagi eng yorqin yulduz qaysi?",
+"o": [
+"Polluks",
+"Sirius",
+"Vega",
+"Qutb yulduzi"
+],
+"a": 1,
+"e": "Sirius (Katta It turkumi) — bizdan atigi 8,6 yorug‘lik yili uzoqda."
+},
+{
+"s": 11,
+"l": "atom",
+"q": "Bor modeliga ko‘ra atom qachon foton chiqaradi?",
+"o": [
+"Yadro aylanganda",
+"Elektron yuqori sathga o‘tganda",
+"Elektron quyi sathga o‘tganda",
+"Hech qachon"
+],
+"a": 2,
+"e": "Elektron yuqori sathdan quyisiga tushganda ortiqcha energiya foton bo‘lib chiqadi: h·ν = E₂ − E₁."
+},
+{
+"s": 0,
+"l": "sky",
+"q": "Qaysi yulduz doim shimolni ko‘rsatadi?",
+"o": [
+"Sirius",
+"Vega",
+"Betelgeyze",
+"Qutb yulduzi"
+],
+"a": 3,
+"e": "Qutb yulduzi (Temirqoziq) osmon qutbiga juda yaqin, shuning uchun deyarli harakatlanmaydi."
+},
+{
+"s": 10,
+"l": "projectile",
+"q": "Jismni qanday burchak ostida otsak, u eng uzoqqa uchadi? (havo qarshiligisiz)",
+"o": [
+"90°",
+"30°",
+"45°",
+"60°"
+],
+"a": 2,
+"e": "L = v₀²·sin2α / g. sin2α eng katta qiymatga 2α = 90° da, ya’ni α = 45° da erishadi."
+},
+{
+"s": 9,
+"l": "sound",
+"q": "Tovush qayerda tarqala olmaydi?",
+"o": [
+"Vakuumda",
+"Havoda",
+"Suvda",
+"Temirda"
+],
+"a": 0,
+"e": "Tovush — muhit zarralarining tebranishi. Vakuumda zarralar yo‘q, shuning uchun koinotda portlash eshitilmaydi."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "Quyosh tizimidagi eng katta sayyora qaysi?",
+"o": [
+"Neptun",
+"Yupiter",
+"Yer",
+"Saturn"
+],
+"a": 1,
+"e": "Yupiter — ichiga 1 300 dan ortiq Yer sig‘adi. Uning Katta Qizil Dog‘i Yerdan ham katta bo‘ron."
+},
+{
+"s": 11,
+"l": "magnet",
+"q": "Magnit maydonda harakatlanayotgan zaryadga ta’sir etuvchi kuch qanday ataladi?",
+"o": [
+"Kulon kuchi",
+"Arximed kuchi",
+"Amper kuchi",
+"Lorens kuchi"
+],
+"a": 3,
+"e": "F = q·v·B·sinα. Bu kuch Quyosh zarralarini burib, qutb yog‘dusini hosil qiladi."
+},
+{
+"s": 10,
+"l": null,
+"q": "Lift yuqoriga tezlanib harakatlanganda vazningiz qanday o‘zgaradi?",
+"o": [
+"Ortadi",
+"Nolga teng bo‘ladi",
+"O‘zgarmaydi",
+"Kamayadi"
+],
+"a": 0,
+"e": "P = m·(g + a): tezlanish yuqoriga bo‘lsa vazn ortadi, pastga bo‘lsa kamayadi."
+},
+{
+"s": 11,
+"l": "lens",
+"q": "Yig‘uvchi linzaning fokusida turgan buyumning tasviri qayerda hosil bo‘ladi?",
+"o": [
+"2F da",
+"Fokusda",
+"Linza ichida",
+"Tasvir hosil bo‘lmaydi (cheksizlikda)"
+],
+"a": 3,
+"e": "Fokusdan chiqqan nurlar linzadan keyin parallel ketadi — tasvir cheksizlikda. Fonar shu tarzda ishlaydi."
+},
+{
+"s": 9,
+"l": "pendulum",
+"q": "Mayatnik ipi 4 marta uzaytirilsa, tebranish davri qanday o‘zgaradi?",
+"o": [
+"2 marta kamayadi",
+"O‘zgarmaydi",
+"4 marta ortadi",
+"2 marta ortadi"
+],
+"a": 3,
+"e": "T = 2π√(l / g): uzunlik ildiz ostida, √4 = 2."
+},
+{
+"s": 10,
+"l": "gas",
+"q": "Qizdirilganda gaz bosimi nega ortadi?",
+"o": [
+"Molekulalar soni ortadi",
+"Molekulalar tezroq harakatlanib, devorga kuchliroq uriladi",
+"Gaz og‘irlashadi",
+"Molekulalar kattalashadi"
+],
+"a": 1,
+"e": "Harorat — molekulalar o‘rtacha kinetik energiyasining o‘lchovi: E = 3/2 · k·T."
+},
+{
+"s": 9,
+"l": "pendulum",
+"q": "Matematik mayatnikning tebranish davri nimaga bog‘liq EMAS?",
+"o": [
+"Erkin tushish tezlanishiga",
+"Qaysi sayyorada turganiga",
+"Ip uzunligiga",
+"Yuk massasiga"
+],
+"a": 3,
+"e": "T = 2π√(l / g) — massa formulaga kirmaydi."
+},
+{
+"s": 10,
+"l": "motion",
+"q": "Aylana bo‘ylab tekis harakatlanayotgan jism tezlanishga egami?",
+"o": [
+"Faqat to‘xtaganda",
+"Yo‘q, tezligi o‘zgarmaydi",
+"Ha, markazga yo‘nalgan",
+"Ha, tashqariga yo‘nalgan"
+],
+"a": 2,
+"e": "Tezlik kattaligi o‘zgarmasa ham yo‘nalishi o‘zgaradi. Markazga intilma tezlanish a = v² / R."
+},
+{
+"s": 8,
+"l": "heatq",
+"q": "1 kg suvni 1 °C ga isitish uchun qancha issiqlik kerak?",
+"o": [
+"42 000 J",
+"4200 J",
+"1000 J",
+"420 J"
+],
+"a": 1,
+"e": "Suvning solishtirma issiqlik sig‘imi c = 4200 J/(kg·°C)."
+},
+{
+"s": 0,
+"l": "amoon",
+"q": "Oy Yer atrofini taxminan necha kunda aylanib chiqadi?",
+"o": [
+"365 kunda",
+"7 kunda",
+"27,3 kunda",
+"1 kunda"
+],
+"a": 2,
+"e": "27,3 kunda. Fazalar esa 29,5 kunda takrorlanadi, chunki bu vaqtda Yer ham Quyosh atrofida siljiydi."
+},
+{
+"s": 8,
+"l": "magnet",
+"q": "Kompas strelkasining shimoliy uchi qayerni ko‘rsatadi?",
+"o": [
+"Eng yaqin temir buyumni",
+"Janubni",
+"Yerning shimoldagi magnit qutbini",
+"Quyoshni"
+],
+"a": 2,
+"e": "Yer — ulkan magnit. Strelka shimoldagi magnit qutb tomonga buriladi."
+},
+{
+"s": 7,
+"l": "gravity",
+"q": "Havo bo‘lmasa, pat va bolg‘a bir xil balandlikdan tashlansa nima bo‘ladi?",
+"o": [
+"Ikkalasi bir vaqtda tushadi",
+"Bolg‘a oldin tushadi",
+"Pat oldin tushadi",
+"Pat umuman tushmaydi"
+],
+"a": 0,
+"e": "Havo qarshiligisiz hamma jismlar bir xil tezlanish bilan tushadi. Buni 1971-yilda «Apollon-15» astronavti Oyda ko‘rsatgan."
+},
+{
+"s": 11,
+"l": null,
+"q": "E = m·c² formulasi kimga tegishli?",
+"o": [
+"Eynshteyn",
+"Plank",
+"Nyuton",
+"Maksvell"
+],
+"a": 0,
+"e": "Albert Eynshteyn, 1905-yil: massa va energiya o‘zaro bog‘liq. Quyosh va yadro reaktorlari shu asosda energiya beradi."
+},
+{
+"s": 7,
+"l": "gravity",
+"q": "Massasi 5 kg bo‘lgan jismning og‘irlik kuchi qancha? (g = 10 m/s²)",
+"o": [
+"5 N",
+"50 N",
+"0,5 N",
+"500 N"
+],
+"a": 1,
+"e": "F = m·g = 5 · 10 = 50 N."
+},
+{
+"s": 11,
+"l": "emspec",
+"q": "Quyidagilardan qaysi birining to‘lqin uzunligi eng qisqa?",
+"o": [
+"Rentgen nurlari",
+"Radioto‘lqin",
+"Ko‘rinadigan yorug‘lik",
+"Infraqizil nurlar"
+],
+"a": 0,
+"e": "Shkala: radio → mikroto‘lqin → infraqizil → ko‘rinadigan → ultrabinafsha → rentgen → gamma. To‘lqin qisqa — energiya katta."
+},
+{
+"s": 10,
+"l": "gas",
+"q": "Harorat o‘zgarmaganda gaz hajmi 2 marta kamaysa, uning bosimi qanday o‘zgaradi?",
+"o": [
+"4 marta ortadi",
+"2 marta kamayadi",
+"2 marta ortadi",
+"O‘zgarmaydi"
+],
+"a": 2,
+"e": "Boyl–Mariott qonuni: p·V = const."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "Quyosh tizimidagi eng issiq sayyora qaysi?",
+"o": [
+"Mars",
+"Venera",
+"Yupiter",
+"Merkuriy"
+],
+"a": 1,
+"e": "Venera, ≈ +464 °C. Qalin karbonat angidrid atmosferasi tufayli u Quyoshga yaqinroq Merkuriydan ham issiq."
+},
+{
+"s": 9,
+"l": "decay",
+"q": "Alfa zarra nima?",
+"o": [
+"Foton",
+"Proton",
+"Geliy atomining yadrosi",
+"Elektron"
+],
+"a": 2,
+"e": "Alfa zarra — 2 proton va 2 neytrondan iborat geliy yadrosi. Uni hatto qog‘oz varag‘i to‘xtatadi."
+},
+{
+"s": 7,
+"l": "energy",
+"q": "Quvvatning birligi qaysi?",
+"o": [
+"Paskal",
+"Joul",
+"Vatt",
+"Nyuton"
+],
+"a": 2,
+"e": "N = A / t, 1 Vt = 1 J/s. Jeyms Uatt sharafiga nomlangan."
+},
+{
+"s": 8,
+"l": "circuit",
+"q": "Uydagi rozetkalar qanday ulangan?",
+"o": [
+"Tasodifiy",
+"Umuman ulanmagan",
+"Parallel",
+"Ketma-ket"
+],
+"a": 2,
+"e": "Parallel ulashda har bir asbob 220 V oladi va biri o‘chsa, qolganlari ishlayveradi."
+},
+{
+"s": 10,
+"l": "gas",
+"q": "Absolyut nol Selsiy shkalasida qancha?",
+"o": [
+"−100 °C",
+"−373 °C",
+"−273 °C",
+"0 °C"
+],
+"a": 2,
+"e": "0 K ≈ −273 °C. Bundan past harorat bo‘lmaydi."
+},
+{
+"s": 0,
+"l": "galaxy",
+"q": "1 yorug‘lik yili nima?",
+"o": [
+"Yorug‘lik bir yilda bosib o‘tadigan masofa",
+"Vaqt birligi",
+"Bir yildagi quyoshli kunlar soni",
+"Yulduz yorqinligi"
+],
+"a": 0,
+"e": "≈ 9,46 trillion km. Bu masofa birligi, vaqt emas!"
+},
+{
+"s": 11,
+"l": "photo",
+"q": "Fotoeffektda yorug‘lik kuchaytirilsa nima o‘zgaradi?",
+"o": [
+"Chiqayotgan elektronlar soni ortadi",
+"Elektronlar tezligi ortadi",
+"Hech narsa o‘zgarmaydi",
+"Qizil chegara siljiydi"
+],
+"a": 0,
+"e": "Elektron energiyasi faqat foton chastotasiga bog‘liq: h·ν = A + m·v²/2. Yorug‘lik kuchaysa, fotonlar soni ortadi."
+},
+{
+"s": 0,
+"l": "solar",
+"q": "Eng yorqin va mashhur halqalarga ega sayyora qaysi?",
+"o": [
+"Mars",
+"Uran",
+"Yupiter",
+"Saturn"
+],
+"a": 3,
+"e": "Saturn halqalari muz va tosh bo‘laklaridan iborat. Saturn zichligi suvnikidan kam — ulkan hovuzda suzardi!"
+},
+{
+"s": 8,
+"l": "coulomb",
+"q": "Zaryadlar orasidagi masofa 2 marta oshsa, Kulon kuchi qanday o‘zgaradi?",
+"o": [
+"2 marta kamayadi",
+"2 marta ortadi",
+"O‘zgarmaydi",
+"4 marta kamayadi"
+],
+"a": 3,
+"e": "F = k·q₁·q₂ / r²: masofa kvadratda, 2² = 4."
+},
+{
+"s": 7,
+"l": "press",
+"q": "O‘tkir pichoq nega yaxshi kesadi?",
+"o": [
+"Tig‘ yuzasi kichik — bosim katta",
+"Po‘latdan yasalgani uchun",
+"Ishqalanish kam bo‘lgani uchun",
+"Og‘irroq bo‘lgani uchun"
+],
+"a": 0,
+"e": "p = F / S: bir xil kuchda yuza qanchalik kichik bo‘lsa, bosim shunchalik katta."
+},
+{
+"s": 11,
+"l": "refraction",
+"q": "Olmos nega juda yaltiraydi?",
+"o": [
+"To‘liq ichki qaytish tufayli",
+"U o‘zi nur chiqaradi",
+"Ichida yorug‘lik manbai bor",
+"Qattiqligi tufayli"
+],
+"a": 0,
+"e": "Olmosning sindirish ko‘rsatkichi katta (2,42), chegaraviy burchagi kichik — nur ichida ko‘p marta qaytib, yaltiraydi."
+},
+{
+"s": 0,
+"l": "ahist",
+"q": "Yer radiusini tog‘ cho‘qqisidan turib o‘lchagan buyuk vatandoshimiz kim?",
+"o": [
+"Mirzo Ulug‘bek",
+"Abu Rayhon Beruniy",
+"Ibn Sino",
+"Al-Xorazmiy"
+],
+"a": 1,
+"e": "Beruniy Yer radiusini ≈ 6 340 km deb hisoblagan — bugungi 6 371 km ga juda yaqin."
+},
+{
+"s": 8,
+"l": "mirror",
+"q": "Yassi ko‘zgudagi tasvir qanday bo‘ladi?",
+"o": [
+"Kichraygan",
+"Kattalashgan",
+"Haqiqiy, teskari",
+"Mavhum, to‘g‘ri, buyumga teng"
+],
+"a": 3,
+"e": "Yassi ko‘zgu mavhum, to‘g‘ri, buyumga teng tasvir beradi. Tasvir ko‘zgu ortida buyum qancha uzoqda bo‘lsa, shuncha uzoqda."
+},
+{
+"s": 9,
+"l": "decay",
+"q": "Moddaning yarim yemirilish davri 5 kun. 80 g moddadan 15 kundan keyin qancha qoladi?",
+"o": [
+"40 g",
+"10 g",
+"5 g",
+"20 g"
+],
+"a": 1,
+"e": "15 / 5 = 3 ta yarim davr: 80 → 40 → 20 → 10 g."
+},
+{
+"s": 7,
+"l": "incline",
+"q": "Ishqalanish kuchini kamaytirish uchun nima qilinadi?",
+"o": [
+"Yuk og‘irlashtiriladi",
+"Moylanadi",
+"Qum sepiladi",
+"Sirtni g‘adir-budur qilinadi"
+],
+"a": 1,
+"e": "Moy sirtlar orasida yupqa qatlam hosil qilib, ishqalanishni kamaytiradi. Qum sepish esa ishqalanishni oshiradi."
+},
+{
+"s": 0,
+"l": "aweight",
+"q": "Yerda massangiz 60 kg. Oyda massangiz qancha bo‘ladi?",
+"o": [
+"10 kg",
+"60 kg",
+"0 kg",
+"360 kg"
+],
+"a": 1,
+"e": "Massa hamma joyda bir xil! O‘zgaradigani og‘irlik: Oyda g ≈ 1,62 m/s², og‘irlik 6 marta kam."
+},
+{
+"s": 10,
+"l": "circuit",
+"q": "4 Om va 6 Om li rezistorlar ketma-ket ulangan. Umumiy qarshilik qancha?",
+"o": [
+"5 Om",
+"2,4 Om",
+"24 Om",
+"10 Om"
+],
+"a": 3,
+"e": "Ketma-ket ulashda qarshiliklar qo‘shiladi: R = 4 + 6 = 10 Om."
+},
+{
+"s": 11,
+"l": "lens",
+"q": "Optik kuchi +2 dioptriya bo‘lgan linzaning fokus masofasi qancha?",
+"o": [
+"0,2 m",
+"2 m",
+"0,5 m",
+"20 m"
+],
+"a": 2,
+"e": "D = 1 / F, demak F = 1 / 2 = 0,5 m."
+},
+{
+"s": 0,
+"l": "ahist",
+"q": "Kosmosga uchgan birinchi inson kim?",
+"o": [
+"Nil Armstrong",
+"German Titov",
+"Yuriy Gagarin",
+"Aleksey Leonov"
+],
+"a": 2,
+"e": "Yuriy Gagarin, 1961-yil 12-aprel, «Vostok-1» kemasida 108 daqiqa."
+},
+{
+"s": 8,
+"l": "states",
+"q": "Normal atmosfera bosimida suv necha gradusda qaynaydi?",
+"o": [
+"80 °C",
+"90 °C",
+"100 °C",
+"120 °C"
+],
+"a": 2,
+"e": "Normal bosimda 100 °C. Tog‘da bosim past — u yerda suv pastroq haroratda qaynaydi."
+},
+{
+"s": 9,
+"l": null,
+"q": "Qayiqdan qirg‘oqqa sakraganda qayiq orqaga ketadi. Bu qaysi qonun?",
+"o": [
+"Arximed qonuni",
+"Nyutonning III qonuni",
+"Nyutonning I qonuni",
+"Paskal qonuni"
+],
+"a": 1,
+"e": "Ta’sir aks ta’sirga teng va qarama-qarshi: siz qayiqni itarasiz, qayiq esa sizni."
+},
+{
+"s": 0,
+"l": "earth",
+"q": "Yer o‘z o‘qi atrofida yulduzlarga nisbatan qancha vaqtda to‘liq aylanadi?",
+"o": [
+"Aniq 24 soatda",
+"12 soatda",
+"365 kunda",
+"23 soat 56 daqiqada"
+],
+"a": 3,
+"e": "23 soat 56 daqiqa. Quyosh sutkasi 24 soat, chunki Yer bu vaqtda orbita bo‘ylab ham siljiydi."
+},
+{
+"s": 8,
+"l": "circuit",
+"q": "Ampermetr zanjirga qanday ulanadi?",
+"o": [
+"Istalgancha",
+"Ketma-ket",
+"Faqat manbaning o‘ziga",
+"Parallel"
+],
+"a": 1,
+"e": "Ampermetr undan o‘tayotgan tokni o‘lchaydi, shuning uchun ketma-ket ulanadi. Voltmetr esa parallel ulanadi."
+},
+{
+"s": 0,
+"l": "eclipse",
+"q": "Quyosh tutilishi qachon bo‘ladi?",
+"o": [
+"Birinchi chorakda",
+"To‘lin oyda",
+"Yangi oyda",
+"Har oy oxirida"
+],
+"a": 2,
+"e": "Oy Quyosh bilan Yer orasidan o‘tishi kerak — bu faqat yangi oy paytida. Oy tutilishi esa to‘lin oyda bo‘ladi."
+},
+{
+"s": 11,
+"l": "magnet",
+"q": "Magnit induksiyaning birligi qaysi?",
+"o": [
+"Genri",
+"Tesla",
+"Farad",
+"Veber"
+],
+"a": 1,
+"e": "1 Tl. Nikola Tesla sharafiga nomlangan. Yer magnit maydoni ≈ 0,00005 Tl."
+},
+{
+"s": 0,
+"l": "galaxy",
+"q": "Oddiy ko‘z bilan ko‘rinadigan eng uzoq obyekt qaysi?",
+"o": [
+"Andromeda galaktikasi",
+"Pluton",
+"Sirius",
+"Galley kometasi"
+],
+"a": 0,
+"e": "Andromeda galaktikasi ≈ 2,5 mln yorug‘lik yili uzoqda. Kuzda Andromeda turkumida xira dog‘ bo‘lib ko‘rinadi."
+},
+{
+"s": 7,
+"l": null,
+"q": "1 litr necha kubometrga teng?",
+"o": [
+"0,01 m³",
+"1000 m³",
+"0,1 m³",
+"0,001 m³"
+],
+"a": 3,
+"e": "1 l = 1 dm³ = 0,001 m³."
+},
+{
+"s": 10,
+"l": "launch",
+"q": "Yer tortishishini butunlay yengib chiqib ketish uchun qancha tezlik kerak?",
+"o": [
+"7,9 km/s",
+"11,2 km/s",
+"300 000 km/s",
+"16,7 km/s"
+],
+"a": 1,
+"e": "Ikkinchi kosmik tezlik: v₂ = √2 · v₁ ≈ 11,2 km/s."
+},
+{
+"s": 7,
+"l": "archimedes",
+"q": "Muz suvda suzadi. Buning sababi nima?",
+"o": [
+"Muz suvdan sovuqroq",
+"Muzning zichligi suvnikidan kichik",
+"Muz qattiq jism",
+"Suv muzni yuqoriga tortadi"
+],
+"a": 1,
+"e": "Muz zichligi ≈ 900 kg/m³, suvniki 1000 kg/m³. Zichligi suyuqlikdan kichik jism suzadi."
+},
+{
+"s": 0,
+"l": "astar",
+"q": "Quyosh hayoti oxirida qanday jismga aylanadi?",
+"o": [
+"Qora tuynukka",
+"Oq mittiga",
+"Neytron yulduzga",
+"Ko‘k gigantga"
+],
+"a": 1,
+"e": "Quyoshdek yulduz avval qizil gigantga aylanadi, so‘ng tashqi qatlamlarini to‘kib, oq mitti bo‘lib qoladi."
+},
+{
+"s": 9,
+"l": null,
+"q": "Nyutonning birinchi qonuni nima haqida?",
+"o": [
+"Kuch massa va tezlanish ko‘paytmasiga teng",
+"Jismlar bir-biriga tortiladi",
+"Kuch ta’sir qilmasa, jism tinch turadi yoki tekis harakatlanadi",
+"Ta’sir aks ta’sirga teng"
+],
+"a": 2,
+"e": "Bu inersiya qonuni: tashqi kuch bo‘lmasa, jism o‘z holatini saqlaydi."
+},
+{
+"s": 10,
+"l": "circuit",
+"q": "Ikkita 10 Om li rezistor parallel ulangan. Umumiy qarshilik qancha?",
+"o": [
+"10 Om",
+"20 Om",
+"100 Om",
+"5 Om"
+],
+"a": 3,
+"e": "1/R = 1/10 + 1/10 = 2/10, demak R = 5 Om. Parallel ulashda umumiy qarshilik eng kichigidan ham kichik."
+},
+{
+"s": 8,
+"l": "mirror",
+"q": "Nur ko‘zguga normalga nisbatan 30° burchak ostida tushdi. Qaytish burchagi qancha?",
+"o": [
+"90°",
+"60°",
+"30°",
+"15°"
+],
+"a": 2,
+"e": "Qaytish qonuni: tushish burchagi qaytish burchagiga teng."
+}
+]
