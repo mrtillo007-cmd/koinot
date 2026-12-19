@@ -3764,7 +3764,7 @@ $('labAll').onclick=openLabDlg;$('labClose').onclick=()=>{$('labDlg').hidden=tru
 $('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;const was=mode;setMode(b.dataset.p);if(mode!==was)navStack.push('#labDlg')});
 applySinf();
 /* ---------- Orqaga tugmasi ---------- */
-const TGW=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton?window.Telegram.WebApp:null;
+const TGW=null;try{window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton&&window.Telegram.WebApp.BackButton.hide()}catch(e){}
 function backTargets(){return !$('labDlg').hidden||!$('locDlg').hidden||!$('search').hidden||!$('cmap').hidden||!cardEl.hidden||!!fQ||navStack.length>0||mode!=='earth'}
 function goBack(){
   if(!$('labDlg').hidden){$('labDlg').hidden=true;return updBack()}
