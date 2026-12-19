@@ -57,8 +57,9 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
     <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Назад">‹</button><h1>Земля</h1><button id="langb" type="button" aria-label="Язык: русский / oʻzbekcha">UZ</button></div>
     <p class="sub" id="hint">Рисуются страны…</p>
     <nav id="modes" aria-label="Вид"><button type="button" data-m="earth" aria-pressed="true">Земля</button><button type="button" data-m="astro" aria-pressed="false">Астрономия</button><button type="button" data-m="phys" aria-pressed="false">Физика</button></nav>
-    <nav id="astroNav" hidden aria-label="Разделы астрономии"><button type="button" data-a="solar">Солнечная система</button><button type="button" data-a="galaxy">Млечный Путь</button><button type="button" data-a="sky">Небо</button><button type="button" data-a="seasons">Времена года</button><button type="button" data-a="eclipse">Луна и затмения</button><button type="button" data-a="scale">Размеры</button><button type="button" data-a="aweight">Ваш вес на планетах</button><button type="button" data-a="astar">Жизнь звезды</button><button type="button" data-a="amoon">Лунный календарь</button><button type="button" data-a="ahist">История космоса</button></nav>
-    <nav id="physNav" hidden aria-label="Опыты по физике"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Лаборатории</button><button type="button" data-p="formulas" class="fbtn">ƒ Формулы</button><i>Механика</i><button type="button" data-p="motion">Движение</button><button type="button" data-p="gravity">Тяготение</button><button type="button" data-p="projectile">Бросок</button><button type="button" data-p="pendulum">Маятник</button><button type="button" data-p="spring">Пружина</button><button type="button" data-p="incline">Наклонная плоскость</button><button type="button" data-p="lever">Рычаг</button><button type="button" data-p="collision">Импульс</button><button type="button" data-p="energy">Энергия</button><button type="button" data-p="archimedes">Архимед</button><button type="button" data-p="press">Гидравлический пресс</button><button type="button" data-p="launch">Космическая скорость</button><i>Теплота</i><button type="button" data-p="heatq">Количество теплоты</button><button type="button" data-p="states">Агрегатные состояния</button><button type="button" data-p="gas">Газовые законы</button><i>Электричество и магнетизм</i><button type="button" data-p="coulomb">Заряды</button><button type="button" data-p="circuit">Электрическая цепь</button><button type="button" data-p="capacitor">Конденсатор</button><button type="button" data-p="magnet">Магнитное поле</button><button type="button" data-p="induction">Индукция</button><button type="button" data-p="transformer">Трансформатор</button><i>Оптика и волны</i><button type="button" data-p="mirror">Зеркало</button><button type="button" data-p="refraction">Преломление</button><button type="button" data-p="lens">Линза</button><button type="button" data-p="prism">Призма</button><button type="button" data-p="sound">Звук</button><button type="button" data-p="waves">Интерференция</button><button type="button" data-p="emspec">Шкала ЭМ-волн</button><i>Атомная физика</i><button type="button" data-p="photo">Фотоэффект</button><button type="button" data-p="decay">Радиоактивность</button><button type="button" data-p="atom">Строение атома</button><i>Земля</i><button type="button" data-p="layers">Недра Земли</button></nav>
+    <nav id="earthNav" aria-label="Разделы о Земле"><button type="button" data-e="earth" aria-pressed="true">🌍 Глобус</button><button type="button" data-e="erec">🏔 Рекорды</button><button type="button" data-e="evolc">🌋 Вулканы и землетрясения</button><button type="button" data-e="eclim">🌡 Климат</button><button type="button" data-e="euz">🇺🇿 Узбекистан</button><button type="button" data-e="eflag">🏳️ Тест по флагам</button></nav>
+    <nav id="astroNav" hidden aria-label="Разделы астрономии"><button type="button" data-a="solar">Солнечная система</button><button type="button" data-a="galaxy">Млечный Путь</button><button type="button" data-a="sky">Небо</button><button type="button" data-a="seasons">Времена года</button><button type="button" data-a="eclipse">Луна и затмения</button><button type="button" data-a="scale">Размеры</button><button type="button" data-a="aweight">Ваш вес на планетах</button><button type="button" data-a="astar">Жизнь звезды</button><button type="button" data-a="amoon">Лунный календарь</button><button type="button" data-a="ahist">История космоса</button><button type="button" data-a="acal">📅 Небо 2027 года</button><button type="button" data-a="amars">🔴 Марс</button><button type="button" data-a="aexo">🪐 Экзопланеты</button><button type="button" data-a="arock">🚀 Ракеты</button><button type="button" data-a="amyth">✨ Легенды</button></nav>
+    <nav id="physNav" hidden aria-label="Опыты по физике"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Лаборатории</button><button type="button" data-p="formulas" class="fbtn">ƒ Формулы</button><button type="button" data-p="pbilim" class="fbtn">📖 Знания</button><i>Механика</i><button type="button" data-p="motion">Движение</button><button type="button" data-p="gravity">Тяготение</button><button type="button" data-p="projectile">Бросок</button><button type="button" data-p="pendulum">Маятник</button><button type="button" data-p="spring">Пружина</button><button type="button" data-p="incline">Наклонная плоскость</button><button type="button" data-p="lever">Рычаг</button><button type="button" data-p="collision">Импульс</button><button type="button" data-p="energy">Энергия</button><button type="button" data-p="archimedes">Архимед</button><button type="button" data-p="press">Гидравлический пресс</button><button type="button" data-p="launch">Космическая скорость</button><i>Теплота</i><button type="button" data-p="heatq">Количество теплоты</button><button type="button" data-p="states">Агрегатные состояния</button><button type="button" data-p="gas">Газовые законы</button><i>Электричество и магнетизм</i><button type="button" data-p="coulomb">Заряды</button><button type="button" data-p="circuit">Электрическая цепь</button><button type="button" data-p="capacitor">Конденсатор</button><button type="button" data-p="magnet">Магнитное поле</button><button type="button" data-p="induction">Индукция</button><button type="button" data-p="transformer">Трансформатор</button><i>Оптика и волны</i><button type="button" data-p="mirror">Зеркало</button><button type="button" data-p="refraction">Преломление</button><button type="button" data-p="lens">Линза</button><button type="button" data-p="prism">Призма</button><button type="button" data-p="sound">Звук</button><button type="button" data-p="waves">Интерференция</button><button type="button" data-p="emspec">Шкала ЭМ-волн</button><i>Атомная физика</i><button type="button" data-p="photo">Фотоэффект</button><button type="button" data-p="decay">Радиоактивность</button><button type="button" data-p="atom">Строение атома</button><i>Земля</i><button type="button" data-p="layers">Недра Земли</button></nav>
   </div>
   <div class="hr"><button id="sopen" type="button" aria-label="Поиск страны или области"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <details>
@@ -359,6 +360,49 @@ body[data-mode=scale] #bar{display:none!important}
 body:not([data-mode=earth]) #quiz{display:none!important}
 @media(min-width:900px){#season,.panel{left:18px;transform:none;bottom:auto;top:150px;width:360px;max-height:calc(100vh - 260px)}}
 @media(min-width:900px){#card{left:18px;transform:none;bottom:auto;top:130px;width:340px}}
+#earthNav{pointer-events:auto;display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+#earthNav[hidden]{display:none}
+#earthNav button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(125,220,160,.5);background:rgba(125,220,160,.1);color:#d4f5e0;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#earthNav button[aria-pressed=true]{background:#7ddca0;border-color:#7ddca0;color:#04170b}
+#physNav button.all,#physNav button.fbtn{flex:1 1 auto}
+.ipage .itabs{position:sticky;top:-4px;z-index:2;background:linear-gradient(#04060cf2 70%,#04060c00);padding-bottom:8px;margin-bottom:2px}
+.ic{background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.ich{display:flex;gap:10px;align-items:center}
+.ici{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,181,71,.12);display:grid;place-items:center;font-size:22px}
+.ici b{font-size:17px}
+.ich b{display:block;font-size:16px;line-height:1.25}
+.ich>div>span{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.ic p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#cfd6e4}
+.icdl{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:6px 12px;margin:10px 0 0;font-size:13.5px}
+.icdl dt{color:var(--dim);text-align:left}.icdl dd{margin:0;color:#e9eef7;text-align:left}
+.icb{margin-top:10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(125,220,160,.5);background:rgba(125,220,160,.12);color:#d4f5e0;font-weight:600;cursor:pointer;margin-right:6px}
+.icb.lab{border-color:rgba(74,163,255,.5);background:rgba(74,163,255,.12);color:#cfe4ff}
+.icb.big{display:block;width:100%;min-height:48px;font-size:16px;background:var(--sun);border-color:var(--sun);color:#1d1200}
+.cband{display:flex;flex-direction:column;height:340px;border-radius:14px;overflow:hidden;margin-bottom:8px;border:1px solid var(--line)}
+.cband div{display:flex;align-items:center;justify-content:space-between;padding:0 12px;min-height:16px;color:#0b1220;font-size:12px;font-weight:700}
+.cband i{font-style:normal;font-weight:500;opacity:.75}
+.obar{display:flex;align-items:flex-end;gap:8px;height:190px;padding:10px 12px 8px;background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.obar div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.obar i{display:block;width:100%;background:linear-gradient(#4aa3ff,#1d5fa8);border-radius:6px 6px 2px 2px}
+.obar .v{font-size:10.5px;color:#cfe4ff;margin-bottom:3px}.obar b{font-size:11px;color:var(--dim);margin-top:4px;font-weight:600}
+.fqh{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;font-weight:600}
+.fqflag{font-size:84px;line-height:1.1;text-align:center;margin:10px 0 4px}
+.fqq{text-align:center;font-size:16px!important;color:#fff!important}
+.fqo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fqb{min-height:52px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e9eef7;font-size:14px;font-weight:600;cursor:pointer}
+.fqb.ok{background:#1f8f4e;border-color:#2fbf6a;color:#fff}.fqb.no{background:#8f2a2a;border-color:#c94a4a;color:#fff}
+.fqfb{text-align:center}
+.fqres{text-align:center}.fqres>b{font-size:30px}.fqbig{font-size:56px}
+.ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-bottom:4px}
+.ptg{display:grid;grid-template-columns:repeat(18,34px);grid-template-rows:repeat(7,40px) 10px 40px 40px;gap:3px;width:max-content}
+.pte{position:relative;border:0;border-radius:6px;padding:12px 0 0;font-size:13px;font-weight:700;color:#0b1220;cursor:pointer}
+.pte i{position:absolute;top:2px;left:3px;font-style:normal;font-size:8.5px;font-weight:600;opacity:.8}
+.pte.sel{outline:2px solid #fff;outline-offset:1px}
+.ptlbl{display:flex;align-items:center;font-size:10px;color:var(--dim)}
+.ptleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#cfd6e4;margin:6px 2px}
+.ptleg span{display:flex;align-items:center;gap:5px}.ptleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#physNav button.all,#physNav button.fbtn{padding:0 10px}
+#earthNav,#physNav,#astroNav{-webkit-overflow-scrolling:touch}
 </style>
 <div id="search" hidden role="dialog" aria-label="Поиск"><div class="sbar"><input id="sq" type="search" placeholder="Страна, столица, область или океан…" autocomplete="off" aria-label="Поисковый запрос"><button id="sclose" type="button" aria-label="Закрыть">×</button></div><div id="sres"></div></div>
 <div id="cmap" hidden role="dialog" aria-label="Карта страны">
@@ -1623,6 +1667,7 @@ $('play').onclick=()=>{st.playing=!st.playing;target=null;if(st.playing&&sel)sel
 $('speed').oninput=e=>{st.speed=+e.target.value;syncUI()};
 document.querySelectorAll('#physNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.p));
 document.querySelectorAll('#astroNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.a));
+document.querySelectorAll('#earthNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.e));
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m==='phys'?(inSinf(lastPhys)?lastPhys:(document.querySelector('#physNav button[data-p]:not([hidden])')||{dataset:{p:lastPhys}}).dataset.p):b.dataset.m==='astro'?lastAstro:b.dataset.m);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const p=b.closest('section');p.classList.toggle('min');b.setAttribute('aria-expanded',!p.classList.contains('min'));voT=0});
 $('earthMore').onclick=()=>{document.querySelector('header details').open=false;select(null);st.playing=false;syncUI();planetCard('earth')};
@@ -1681,7 +1726,7 @@ const hdrEl=document.querySelector('header');let voT=0,voKey='';
 function viewOffset(now){
   if(now-voT<250)return;voT=now;
   const W=stage.clientWidth,H=stage.clientHeight;
-  let top=0;for(const e of [hdrEl.querySelector('h1'),$('hint'),$('modes'),$('physNav'),$('astroNav')]){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.left<W/2&&r.bottom>top)top=r.bottom}
+  let top=0;for(const e of [hdrEl.querySelector('h1'),$('hint'),$('modes'),$('earthNav'),$('physNav'),$('astroNav')]){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.left<W/2&&r.bottom>top)top=r.bottom}
   hdrBottom=top;
   const br=$('bar').getBoundingClientRect();let bot=br.height?br.top:H;
   for(const id of ['card','season','moonP','scaleP','skyP','layP','magP']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(r.height&&r.left<W/2&&r.right>W/2&&r.top<bot)bot=r.top}
@@ -1903,11 +1948,12 @@ function setMode(m){
   if(m==='seasons'){if(!T){T=makeT();sunMesh.material.map=T.sun;sunMesh.material.color.set(0xffffff);sunMesh.material.needsUpdate=true;for(const k in bodies)if(k!=='earth'){const mt=bodies[k].mesh.material;mt.map=T[k];mt.color.set(0xffffff);mt.needsUpdate=true;}}zSun.material.map=T.sun;zSun.material.color.set(0xffffff);zSun.material.needsUpdate=true;if(!zDay)zDay=todayN();zShown=-1;}
   select(null);cardEl.hidden=true;tapRing.visible=false;st.city=false;
   document.querySelector('h1').textContent=({earth:'Земля',solar:'Солнечная система',galaxy:'Млечный Путь',sky:'Звёздное небо',gravity:'Лаборатория тяготения',launch:'Космическая скорость',layers:'Недра Земли',magnet:'Магнитное поле',seasons:'Времена года',eclipse:'Фазы Луны и затмения',scale:'Размеры и расстояния'})[m]||LABTITLE[m];
-  $('hint').textContent=({earth:'Нажмите на страну, область или океан',solar:'Нажмите на планету или Солнце — появятся сведения',galaxy:'Нажмите на рукав, центр или значок Солнца — появятся сведения',sky:'Вид из места «'+LOC.name+'». Осматривайтесь, нажмите на звезду',gravity:'Измените высоту и массу',launch:'Выберите скорость и нажмите «Запуск»',layers:'Нажмите на слой в разрезе',magnet:'Покрутите',seasons:'Выберите дату или нажмите ▶. Нажмите на Землю — она приблизится',eclipse:'Выберите возраст Луны или нажмите ▶. Попробуйте кнопки затмений',scale:'Листайте влево-вправо, нажмите на планету',aweight:'Введите свою массу — узнайте, что покажут весы на каждой планете',astar:'Выберите тип звезды — стадии сменяются сами',amoon:'Сегодняшняя Луна, месячный календарь и метеорные потоки',ahist:'От древних учёных до телескопа «Джеймс Уэбб»'})[m]||'Меняйте значения и наблюдайте результат';
+  $('hint').textContent=({earth:'Нажмите на страну, область или океан',solar:'Нажмите на планету или Солнце — появятся сведения',galaxy:'Нажмите на рукав, центр или значок Солнца — появятся сведения',sky:'Вид из места «'+LOC.name+'». Осматривайтесь, нажмите на звезду',gravity:'Измените высоту и массу',launch:'Выберите скорость и нажмите «Запуск»',layers:'Нажмите на слой в разрезе',magnet:'Покрутите',seasons:'Выберите дату или нажмите ▶. Нажмите на Землю — она приблизится',eclipse:'Выберите возраст Луны или нажмите ▶. Попробуйте кнопки затмений',scale:'Листайте влево-вправо, нажмите на планету',aweight:'Введите свою массу — узнайте, что покажут весы на каждой планете',astar:'Выберите тип звезды — стадии сменяются сами',amoon:'Сегодняшняя Луна, месячный календарь и метеорные потоки',ahist:'От древних учёных до телескопа «Джеймс Уэбб»'})[m]||(window.HINTX||{})[m]||'Меняйте значения и наблюдайте результат';
   labBox.style.display=m==='earth'?'':'none';pLabBox.style.display=m==='solar'?'':'none';gLabBox.style.display=m==='galaxy'?'':'none';zLabBox.style.display=m==='seasons'?'':'none';$('season').hidden=m!=='seasons';eLabBox.style.display=m==='eclipse'?'':'none';$('moonP').hidden=m!=='eclipse';cLabBox.style.display=m==='scale'?'':'none';$('scaleP').hidden=m!=='scale';kLabBox.style.display=m==='sky'?'':'none';$('skyP').hidden=m!=='sky';
-  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m||(b.dataset.m==='phys'&&PHYS.includes(m))||(b.dataset.m==='astro'&&ASTRO.includes(m))));
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m||(b.dataset.m==='earth'&&(window.EARTH2||[]).includes(m))||(b.dataset.m==='phys'&&PHYS.includes(m))||(b.dataset.m==='astro'&&ASTRO.includes(m))));
+  {const isE=m==='earth'||(window.EARTH2||[]).includes(m);$('earthNav').hidden=!isE;document.querySelectorAll('#earthNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===m));if(isE){const eb=document.querySelector('#earthNav [data-e="'+m+'"]');if(eb)eb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}
   {const isA=ASTRO.includes(m);if(isA)lastAstro=m;$('astroNav').hidden=!isA;document.querySelectorAll('#astroNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===m));if(isA){const ab=document.querySelector('#astroNav [data-a="'+m+'"]');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}
-  const isP=PHYS.includes(m);if(isP)lastPhys=m;$('physNav').hidden=!isP;document.querySelectorAll('#physNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===m));$('labAll').setAttribute('aria-pressed',String(isP&&m!=='formulas'));
+  const isP=PHYS.includes(m);if(isP)lastPhys=m;$('physNav').hidden=!isP;document.querySelectorAll('#physNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===m));$('labAll').setAttribute('aria-pressed',String(isP&&m!=='formulas'&&m!=='pbilim'));
   lab.style.display=LAB2D.includes(m)?'block':'none';document.body.dataset.l2=LAB2D.includes(m)?'1':'0';
   for(const k in LABS)$('P_'+k).hidden=m!==k;if(m!=='sound'&&snd){sndStop();const sb=document.querySelector('[data-act=snd]');if(sb)sb.textContent='Включить звук'}
   if(isP){const pb=document.querySelector('#physNav [data-p="'+m+'"]');if(pb)pb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}lyLabBox.style.display=m==='layers'?'':'none';mgLabBox.style.display=m==='magnet'?'':'none';
@@ -3936,13 +3982,343 @@ const LABTITLE={circuit:'Электрическая цепь',capacitor:'Кон�
 
 Object.assign(LABTITLE,{atom:'Строение атома',emspec:'Электромагнитные волны',aweight:'Ваш вес на планетах',astar:'Жизненный путь звёзд',amoon:'Лунный календарь',ahist:'История космоса',formulas:'Физические формулы',motion:'Равноускоренное движение',lever:'Рычаг',press:'Гидравлический пресс',collision:'Импульс и столкновение',energy:'Закон сохранения энергии',heatq:'Количество теплоты',gas:'Газовые законы',coulomb:'Электрические заряды',induction:'Электромагнитная индукция',transformer:'Трансформатор',mirror:'Плоское зеркало',waves:'Интерференция',photo:'Фотоэффект',decay:'Радиоактивный распад'});
 PHYS.push(...Object.keys(LABS).filter(k=>!ASTRO2.includes(k)));ASTRO.push(...ASTRO2);
+/* ===== MA’LUMOT SAHIFALARI: umumiy qism ===== */
+var EARTH2=['erec','evolc','eclim','euz','eflag'];
+const INFO={},infoTab={};
+var HINTX={};
+const ic=(icon,title,sub,body,rows,btns)=>'<div class="ic"><div class="ich"><span class="ici">'+icon+'</span><div><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></div>'+(body?'<p>'+body+'</p>':'')+(rows&&rows.length?'<dl class="icdl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>':'')+(btns||'')+'</div>';
+const gbtn=(lat,lon,name)=>'<button type="button" class="icb" data-gl="'+lat+','+lon+'" data-gn="'+name+'">🌍 Показать на глобусе</button>';
+const lbtn=(k)=>'<button type="button" class="icb lab" data-gol="'+k+'">🔬 Открыть опыт</button>';
+const ih3=t=>'<h3>'+t+'</h3>';
+const inote=t=>'<p class="src">'+t+'</p>';
+function infoRender(k){
+  const P=$('P_'+k),d=INFO[k],ti=infoTab[k]||0;
+  let h='';
+  if(d.tabs.length>1)h+='<div class="sinfSeg itabs">'+d.tabs.map((t,i)=>'<button type="button" data-it="'+i+'" aria-pressed="'+(i===ti)+'">'+t[0]+'</button>').join('')+'</div>';
+  h+='<div class="ibody">'+d.tabs[ti][1]()+'</div>';
+  P.innerHTML=h;P.scrollTop=0;
+  const a=P.querySelector('.itabs [aria-pressed=true]');if(a)a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-a.parentNode.clientWidth/2+a.clientWidth/2);
+}
+function showOnGlobe(lat,lon,name){
+  setMode('earth');
+  const p=ll2v(lat,lon,1.004);tapRing.position.copy(p);tapRing.lookAt(p.clone().multiplyScalar(2));tapRing.visible=true;
+  lookAtLL(lat,lon);$('hint').textContent='📍 '+name;
+}
+function openAtomZ(Z){
+  setMode('atom');
+  const c=document.querySelector('#P_atom [data-lv="amd"] [data-val="shell"]');if(c)c.click();
+  const i=$('L_az');if(i){i.value=Z;i.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+function infoPage(k,title,hint,tabs){
+  INFO[k]={tabs};LABTITLE[k]=title;HINTX[k]=hint;
+  const P=document.createElement('div');P.id='P_'+k;P.className='fpage apage ipage';P.hidden=true;document.body.appendChild(P);
+  LABS[k]={draw(){starBg();pageTop(P);if(!P.dataset.b){P.dataset.b='1';infoRender(k)}}};
+  P.addEventListener('click',e=>{
+    const t=e.target.closest('[data-it]');if(t){infoTab[k]=+t.dataset.it;infoRender(k);return}
+    const g=e.target.closest('[data-gl]');if(g){const [la,lo]=g.dataset.gl.split(',').map(Number);showOnGlobe(la,lo,g.dataset.gn);return}
+    const l=e.target.closest('[data-gol]');if(l){setMode(l.dataset.gol);return}
+    if(INFO[k].click)INFO[k].click(e,P);
+  });
+}
+
+/* --- Yer: Tabiiy rekordlar --- */
+const REC={
+ m:[['🏔','Эверест (Джомолунгма)','8 849 м','Азия · на границе Непала и Китая','Высочайшая вершина Земли. Впервые на неё поднялись Эдмунд Хиллари и Тенцинг Норгей в 1953 году.',27.988,86.925],
+    ['⛰️','K2 (Чогори)','8 611 м','Азия · Пакистан и Китай','Вторая по высоте и одна из самых опасных вершин.',35.88,76.51],
+    ['⛰️','Аконкагуа','6 961 м','Южная Америка · Аргентина','Высшая точка Америки и Южного полушария.',-32.65,-70.01],
+    ['⛰️','Денали','6 190 м','Северная Америка · Аляска','Высочайшая вершина Северной Америки.',63.07,-151.01],
+    ['🌋','Килиманджаро','5 895 м','Африка · Танзания','Высшая точка Африки — потухший вулкан; хотя он близко к экватору, на вершине лежит снег.',-3.07,37.35],
+    ['⛰️','Эльбрус','5 642 м','Европа · Кавказ','Высочайшая вершина Европы.',43.35,42.44],
+    ['🏔','Хазрет Султан','4 643 м','Узбекистан · Гиссарский хребет','Высшая точка Узбекистана (Сурхандарьинская область).',38.95,68.07]],
+ r:[['🌊','Нил','≈ 6 650 км','Африка → Средиземное море','Считается самой длинной рекой в мире. На её берегах возникла цивилизация Древнего Египта.',30.1,31.2],
+    ['🌊','Амазонка','≈ 6 400 км','Южная Америка → Атлантика','Самая полноводная река: ≈ 20% всей воды, которую реки мира несут в океан.',-0.5,-50],
+    ['🌊','Янцзы','≈ 6 300 км','Китай → Восточно-Китайское море','Самая длинная река Азии. На ней построена крупнейшая ГЭС мира — «Три ущелья».',30.82,111.0],
+    ['🌊','Миссисипи–Миссури','≈ 6 275 км','США → Мексиканский залив','Самая длинная речная система Северной Америки.',29.15,-89.25],
+    ['🌊','Амударья','≈ 2 540 км','Памир → Аральское море','Самая полноводная река Средней Азии. В древности — Джейхун и Окс.',41.5,60.6],
+    ['🌊','Сырдарья','≈ 2 210 км','Ферганская долина → Аральское море','Вместе с Нарыном ≈ 3 000 км — самая длинная река Средней Азии. Древнее название — Сейхун.',40.9,68.7]],
+ l:[['💧','Каспийское море','≈ 371 000 км²','на границе Европы и Азии','Самое большое озеро в мире. Из-за солёной воды его называют морем.',42,50.5],
+    ['💧','Верхнее озеро (Superior)','≈ 82 100 км²','США и Канада','Самое большое по площади пресное озеро.',47.7,-87.5],
+    ['💧','Байкал','глубина 1 642 м','Россия · Сибирь','Самое глубокое и древнее озеро (≈ 25 млн лет). Здесь ≈ 20% пресной воды всех озёр мира.',53.5,108.2],
+    ['💧','Титикака','на высоте 3 812 м','Перу и Боливия','Самое высокогорное судоходное озеро.',-15.9,-69.3],
+    ['💧','Айдаркуль','≈ 3 000 км²','Узбекистан · Джизак и Навои','Самое большое озеро Узбекистана, образовалось после 1969 года из избыточной воды Сырдарьи.',40.9,66.8]],
+ d:[['🏜','Сахара','≈ 9,2 млн км²','Северная Африка','Самая большая жаркая пустыня — по площади почти как США.',23,13],
+    ['🧊','Антарктида','≈ 14 млн км²','Южный полюс','Самая большая пустыня: осадков очень мало, поэтому она тоже считается пустыней.',-80,0],
+    ['🏜','Атакама','осадков меньше 1 мм в год','Чили','Самая сухая пустыня на Земле. В некоторых местах дождя не бывает годами.',-24,-69.5],
+    ['🏜','Гоби','≈ 1,3 млн км²','Монголия и Китай','Холодная пустыня: зимой до −40 °C. Здесь нашли яйца динозавров.',43,105],
+    ['🏜','Кызылкум','≈ 300 тыс. км²','Узбекистан, Казахстан, Туркменистан','Пустыня между Амударьёй и Сырдарьёй. Здесь находится золотое месторождение Мурунтау.',42,64]],
+ o:[['🌊','Марианская впадина','≈ 10 900 м','Тихий океан','Самое глубокое место океана — если поставить туда Эверест, над ним останется ещё 2 км воды.',11.35,142.2],
+    ['💦','Водопад Анхель','979 м','Венесуэла','Самый высокий водопад в мире.',5.97,-62.54],
+    ['🧂','Мёртвое море','−430 м ниже уровня моря','Израиль и Иордания','Самое низкое место на суше. Вода настолько солёная, что человек не тонет.',31.5,35.5],
+    ['🥶','Станция «Восток»','−89,2 °C','Антарктида, 1983 год','Самая низкая температура, измеренная на Земле.',-78.46,106.84],
+    ['🔥','Долина Смерти','+56,7 °C','США, 1913 год','Самая высокая официально зарегистрированная температура воздуха (некоторые учёные сомневаются в этом измерении).',36.46,-116.87],
+    ['🏝','Гренландия','≈ 2,17 млн км²','Северная Атлантика','Самый большой остров в мире.',72,-40]]
+};
+const recCards=a=>a.map(([i,n,v,w,f,la,lo])=>ic(i,n,v+' · '+w,f,null,gbtn(la,lo,n))).join('');
+infoPage('erec','Природные рекорды','Выберите рекорд — его можно показать на глобусе',[
+ ['🏔 Горы',()=>recCards(REC.m)],['🌊 Реки',()=>recCards(REC.r)],['💧 Озёра',()=>recCards(REC.l)],['🏜 Пустыни',()=>recCards(REC.d)],['⭐ Другое',()=>recCards(REC.o)]]);
+
+/* --- Yer: Vulqonlar va zilzilalar --- */
+const VOLC=[['Везувий','Италия','В 79 году н. э. засыпал пеплом город Помпеи. Активен и сейчас.',40.82,14.43],
+ ['Этна','Италия · Сицилия','Крупнейший действующий вулкан Европы, извергается почти каждый год.',37.75,14.99],
+ ['Фудзияма','Япония','Высочайшая гора Японии (3 776 м), последний раз извергалась в 1707 году.',35.36,138.73],
+ ['Кракатау','Индонезия','Грохот извержения 1883 года был слышен за 4 800 км.',-6.10,105.42],
+ ['Тамбора','Индонезия','Извержение 1815 года — сильнейшее в истории. Из-за пепла 1816 год стал «годом без лета».',-8.25,118.0],
+ ['Мауна-Лоа','США · Гавайи','Самый большой по объёму вулкан на Земле.',19.48,-155.6],
+ ['Ключевская Сопка','Россия · Камчатка','Самый высокий действующий вулкан Евразии (≈ 4 750 м).',56.06,160.64],
+ ['Эйяфьядлайёкюдль','Исландия','Извержение 2010 года: из-за пепла в Европе почти неделю не летали самолёты.',63.63,-19.62]];
+const QUAKE=[['Чили','1960','M 9,5','Сильнейшее землетрясение, зарегистрированное приборами.',-38.2,-73.0],
+ ['Аляска','1964','M 9,2','Сильнейшее землетрясение в Северной Америке.',61.0,-147.7],
+ ['Индийский океан (Суматра)','2004','M 9,1','Огромное цунами достигло берегов 14 стран.',3.3,95.9],
+ ['Япония (Тохоку)','2011','M 9,0','Цунами вызвало аварию на АЭС «Фукусима».',38.3,142.4],
+ ['Турция и Сирия','2023','M 7,8','За один день произошло два сильных землетрясения.',37.2,37.0]];
+const UZQ=[['Ташкент','26 апреля 1966 года','M 5,2','Сила была невелика, но очаг находился неглубоко под городом, поэтому старый город сильно разрушен. Город восстанавливала вся страна.',41.3,69.25],
+ ['Газли (Бухарская область)','8 апреля и 17 мая 1976 года','M 7,0 (дважды)','Дважды за месяц произошло сильное землетрясение. Раньше этот район считался почти несейсмичным.',40.3,63.6],
+ ['Газли','20 марта 1984 года','M 7,0','Третье сильное землетрясение. Газли стал одним из самых активных «новых» очагов землетрясений в мире.',40.26,63.35]];
+infoPage('evolc','Вулканы и землетрясения','Почему движется земная кора?',[
+ ['🧩 Плиты',()=>ic('🧩','Тектонические плиты','Земная кора не цельная','Земная кора разделена на 7 крупных и десятки мелких плит. Они сдвигаются по мантии на несколько сантиметров в год — со скоростью роста ногтя.',[['Крупные плиты','Тихоокеанская, Северо-Американская, Евразийская, Африканская, Антарктическая, Индо-Австралийская, Южно-Американская']],'')
+  +ic('↔️','Что происходит на границах плит?','','',[['Расходятся','На дне океана образуется новая кора (Срединно-Атлантический хребет)'],['Сталкиваются','Растут горы (Гималаи — Индийская плита врезается в Азию)'],['Одна уходит под другую','Образуются глубокие желоба и цепи вулканов'],['Скользят вдоль друг друга','Сильные землетрясения (разлом Сан-Андреас)']],'')
+  +ic('🔥','«Огненное кольцо»','вокруг Тихого океана','≈ 75% действующих вулканов и ≈ 90% сильных землетрясений мира приходятся на границы плит вокруг Тихого океана.','',gbtn(35,140,'Огненное кольцо'))
+  +ic('🔬','Недра Земли','','Чтобы увидеть кору, мантию и ядро в разрезе, откройте опыт «Недра Земли».','',lbtn('layers'))],
+ ['🌋 Вулканы',()=>ic('🌋','Что такое вулкан?','','Расплавленная порода мантии — магма — выходит через трещину в земной коре. Магма на поверхности называется лавой. На суше ≈ 1 350 действующих вулканов.','','')+VOLC.map(([n,w,f,la,lo])=>ic('🌋',n,w,f,'',gbtn(la,lo,n))).join('')],
+ ['📈 Землетрясения',()=>ic('📈','Как измеряют силу землетрясения?','Магнитуда (M)','При увеличении магнитуды на единицу выделяемая энергия растёт ≈ в 32 раза: землетрясение M 7 сильнее M 6 в 32 раза, а M 5 — ≈ в 1 000 раз. Сейсмические волны записывает сейсмограф.','','')+ih3('Сильнейшие землетрясения')+QUAKE.map(([n,y,m,f,la,lo])=>ic('📈',n,y+' · '+m,f,'',gbtn(la,lo,n))).join('')],
+ ['🇺🇿 В Узбекистане',()=>ic('🇺🇿','Узбекистан — сейсмически активный район','','Наша страна расположена рядом с Памиром и Тянь-Шанем, там, где Индийская плита давит на Евразию. Поэтому в Ташкенте, Ферганской долине и горных районах часто бывают землетрясения. Новые здания строят сейсмостойкими.','','')+UZQ.map(([n,y,m,f,la,lo])=>ic('🏚',n,y+' · '+m,f,'',gbtn(la,lo,n))).join('')],
+ ['🛟 Безопасность',()=>ic('🛟','Что делать при землетрясении?','И в классе, и дома','',[['1','Не паникуйте. Залезьте под крепкий стол, защитите голову руками'],['2','Держитесь подальше от окон, шкафов и подвесных светильников'],['3','Не спешите к лифту и лестнице — оставайтесь на месте, пока не прекратятся толчки'],['4','Если вы на улице — отойдите от зданий, проводов и деревьев на открытое место'],['5','Когда толчки прекратятся, отключите газ и электричество и осторожно выйдите из здания']],'')+inote('Узнайте у учителя план эвакуации вашей школы.')]]);
+
+/* --- Yer: Iqlim mintaqalari --- */
+const CLIM=[['❄️','Арктика и Антарктика','#cfe6ff','от 66° до полюса','Холодно круглый год, зима очень длинная. Бывают полярный день и полярная ночь.','Летом ≈ 0 °C, зимой до −40 °C','Гренландия, Антарктида',72,-40],
+ ['🌲','Субарктический','#9fd0c4','≈ 55–66°','Зима долгая и холодная, лето короткое и прохладное. Леса тайги.','Январь −20…−40 °C, июль +10…+18 °C','Сибирь, север Канады',62,100],
+ ['🍂','Умеренный','#8fd17b','≈ 40–55°','Четыре сезона чётко различаются. Вдали от моря — континентальный, на побережье — мягкий.','Январь −10…+5 °C, июль +18…+25 °C','Европа, Казахстан, север Китая',50,10],
+ ['🍇','Субтропический','#f1d36b','≈ 30–40°','Лето жаркое и сухое, зима мягкая. Во внутренних районах — резко континентальный.','Январь 0…+10 °C, июль +25…+30 °C','Средиземноморье, Узбекистан, юг Японии',38,15],
+ ['🏜','Тропический','#f3a55c','≈ 20–30°','Очень жарко и сухо — здесь крупнейшие пустыни.','Круглый год +20…+35 °C, летом выше +45 °C','Сахара, Аравия',23,13],
+ ['🌦','Субэкваториальный','#c9a2e8','≈ 5–20°','Два сезона: летний дождливый (муссон) и зимний сухой.','Круглый год +20…+30 °C','Индия, Бразилия',20,78],
+ ['🌴','Экваториальный','#4fbf8f','≈ 0–5°','Круглый год жарко и влажно, дожди почти каждый день. Тропические леса.','Круглый год +24…+28 °C','Амазонка, Конго, Индонезия',-1,-62]];
+function climBands(){const B=[[90,66,0],[66,55,1],[55,40,2],[40,30,3],[30,20,4],[20,5,5],[5,-5,6],[-5,-20,5],[-20,-30,4],[-30,-40,3],[-40,-55,2],[-55,-66,1],[-66,-90,0]];
+ return'<div class="cband">'+B.map(([a,b,i])=>'<div style="flex:'+(a-b)+';background:'+CLIM[i][2]+'"><span>'+CLIM[i][1]+'</span><i>'+(a>0?a+'° с. ш.':a<0?(-a)+'° ю. ш.':'0°')+'</i></div>').join('')+'</div>'}
+infoPage('eclim','Климатические пояса','От экватора к полюсам: от жары к холоду',[
+ ['🗺 Пояса',()=>ic('🌡','От чего зависит климат?','','Главная причина — угол падения солнечных лучей. На экваторе Солнце светит отвесно и сильно нагревает землю, а у полюсов лучи падают косо и дают мало тепла. На климат влияют также удалённость от моря, горы и океанские течения.','',lbtn('seasons'))+climBands()+CLIM.map(([i,n,c,lat,f,t,ex,la,lo])=>ic(i,n,lat,f,[['Температура',t],['Примеры',ex]],gbtn(la,lo,n))).join('')],
+ ['🇺🇿 Климат Узбекистана',()=>ic('🇺🇿','Резко континентальный климат','','Узбекистан находится очень далеко от океанов, в центре материка. Поэтому лето здесь очень жаркое и сухое, а зима сравнительно холодная. Велика разница температур дня и ночи, лета и зимы.',[['Летом','На юге до +40…+45 °C (Термез — самый жаркий город)'],['Зимой','На севере до −20 °C, в горах ещё ниже'],['Осадки','На равнинах 100–200 мм в год, в горах 600–900 мм'],['Солнечные дни','Около 300 в году']],gbtn(41.3,69.25,'Ташкент'))
+  +ic('💧','Почему мало осадков?','','Пока влажный воздух с океанов дойдёт сюда, он по пути проливается дождями. Высокие горы на юге и востоке тоже задерживают влажный воздух. Поэтому земледелие держится на воде рек и каналов.','','')
+  +ic('🌍','Изменение климата','','За последние 100 лет средняя температура Земли выросла ≈ на 1,2 °C. В Средней Азии сокращаются ледники — это влияет на количество воды в реках.','','')]]);
+
+/* --- Yer: O‘zbekiston batafsil --- */
+const ORAL=[[1960,68000],[1971,60200],[1989,39700],[1998,28700],[2004,17200],[2010,14300]];
+function oralChart(){const mx=68000;return'<div class="obar">'+ORAL.map(([y,a])=>'<div><span class="v">'+fmt(a)+'</span><i style="height:'+Math.round(a/mx*100)+'%"></i><b>'+y+'</b></div>').join('')+'</div>'}
+infoPage('euz','Природа Узбекистана','Реки, горы, озёра и трагедия Арала',[
+ ['🇺🇿 Общее',()=>ic('🇺🇿','Узбекистан','в сердце Центральной Азии','Более трёх четвертей территории страны — равнины и пустыни, остальное — горы и предгорные долины.',[['Площадь','448 978 км²'],['Население','≈ 38,2 млн (начало 2026 года)'],['С запада на восток','≈ 1 425 км'],['С севера на юг','≈ 930 км'],['Соседи','Казахстан, Кыргызстан, Таджикистан, Афганистан, Туркменистан'],['Самая высокая точка','Пик Хазрет Султан — 4 643 м'],['Самая низкая точка','озеро Сарыкамыш — −12 м ниже уровня моря']],gbtn(41.3,64.5,'Узбекистан'))
+  +ic('🌐','Страна, дважды отрезанная от моря','','Чтобы из Узбекистана выйти к океану, нужно пересечь границы минимум двух стран. Таких стран в мире всего две: Узбекистан и Лихтенштейн в Европе.','',gbtn(47.14,9.55,'Лихтенштейн'))],
+ ['🌊 Реки',()=>[['Амударья','начинается от слияния Пянджа и Вахша','Самая полноводная река Средней Азии. В древности называлась Джейхун. Её воду много забирают на орошение, поэтому во многие годы она не доходит до Арала.',[['Длина','≈ 1 415 км (с Пянджем ≈ 2 540 км)']],41.2,61.4],
+  ['Сырдарья','Нарын и Карадарья сливаются в Ферганской долине','Древнее название — Сейхун. Течёт через Ферганскую долину, Мирзачуль и Казахстан и впадает в северную часть Арала.',[['Длина','≈ 2 210 км (с Нарыном ≈ 3 000 км)']],40.9,71.0],
+  ['Зарафшан','начинается от Зеравшанского ледника','Название означает «рассыпающий золото». Снабжает водой оазисы Самарканда и Бухары, до Амударьи не доходит.',[['Длина','≈ 877 км']],39.65,66.9],
+  ['Чирчик','начинается от Чарвакского водохранилища','Главная река Ташкентской области, на ней построено несколько ГЭС.',[['Длина','≈ 155 км']],41.47,69.58],
+  ['Кашкадарья','начинается в Гиссарских горах','Орошает оазисы Шахрисабза и Карши.',[['Длина','≈ 378 км']],38.86,65.79],
+  ['Сурхандарья','начинается в Гиссарских горах','Впадает в Амударью около Термеза.',[['Длина','≈ 175 км']],37.5,67.4]].map(([n,s,f,r,la,lo])=>ic('🌊',n,s,f,r,gbtn(la,lo,n))).join('')],
+ ['🏔 Горы',()=>ic('⛰️','Тянь-Шань','На северо-востоке: Чаткальский, Кураминский, Угамский хребты','Горы Ташкентской области. Здесь зоны отдыха Чимган и Бельдерсай, Чаткальский биосферный заповедник.',[['Бештор','4 299 м — высшая точка Ташкентской области'],['Большой Чимган','3 309 м']],gbtn(41.55,70.0,'Чимган'))
+  +ic('🏔','Памиро-Алай','На юго-востоке: Туркестанский, Зеравшанский, Гиссарский хребты','Самые высокие горы страны. На Гиссарском хребте находится высшая точка Узбекистана — пик Хазрет Султан.',[['Хазрет Султан','4 643 м'],['Зааминский национальный парк','На Туркестанском хребте, известен арчовыми лесами']],gbtn(38.95,68.07,'Хазрет Султан'))
+  +ic('🗻','Нуратинские горы','в центре страны','Невысокие горы, вдающиеся в пустыню Кызылкум. В Нуратинском заповеднике обитает редкий баран Северцова (архар).',[['Пик Хаётбоши','≈ 2 169 м']],gbtn(40.6,66.2,'Нуратинские горы'))],
+ ['💧 Озёра и пустыни',()=>ic('💧','Айдар-Арнасайские озёра','Джизакская и Навоийская области','Во время большого паводка 1969 года вода Сырдарьи ушла в пустыню и образовала эти озёра. Сейчас здесь живут рыбы и птицы.',[['Площадь','≈ 3 000 км²']],gbtn(40.9,66.8,'Айдаркуль'))
+  +ic('🏞','Чарвакское водохранилище','Ташкентская область','Искусственное водохранилище на реке Чирчик — источник чистой воды и известное место отдыха.','',gbtn(41.62,70.03,'Чарвак'))
+  +ic('🏜','Пустыня Кызылкум','между Амударьёй и Сырдарьёй','Одна из крупнейших пустынь мира. Здесь золотое месторождение Мурунтау и множество полезных ископаемых.',[['Площадь','≈ 300 тыс. км²']],gbtn(42,64,'Кызылкум'))
+  +ic('🪨','Плато Устюрт','запад Каракалпакстана','Широкое плато, отделённое от окружающей равнины крутыми обрывами («чинками») высотой 150–200 м.','',gbtn(43.5,57.0,'Устюрт'))],
+ ['🐟 Трагедия Арала',()=>ic('🐟','Как высохло Аральское море?','','До 1960-х годов Арал был четвёртым по величине озером мира. Когда большую часть воды Амударьи и Сырдарьи стали забирать на орошение хлопковых полей, море начало быстро мелеть. В 2014 году его восточная часть полностью высохла.','',gbtn(45,59.5,'Аральское море'))
+  +ih3('Площадь Арала, км²')+oralChart()
+  +ic('⚠️','Последствия','','',[['Солевые бури','Соль и пыль с высохшего дна разносятся на сотни километров'],['Рыболовство','Прекратилось; отсюда «кладбище кораблей» в Муйнаке'],['Климат','Лето стало жарче, зима холоднее']],gbtn(43.77,59.02,'Муйнак'))
+  +ic('🌱','Что делается?','','На высохшем дне сажают саксаул и другие пустынные растения — они удерживают соль и пыль. В Казахстане построили Кокаральскую плотину, и уровень Северного Арала частично восстановился.','','')
+  +inote('Площади приблизительные, в разных источниках немного различаются.')]]);
+
+/* --- Yer: Bayroqlar va poytaxtlar testi --- */
+let fq=null,fqMode='flag',fqCont='all';
+const FQ_CONT=['all','Азия','Европа','Африка','Северная Америка','Южная Америка','Океания'];
+function fqPool(){return Object.values(BYID).filter(r=>r.i2&&r.cap&&r.cap!=='—'&&r.pop>=200000&&(fqCont==='all'||r.cont===fqCont))}
+function fqStart(){const pool=shuffle(fqPool().slice(),Math.random);const n=Math.min(10,pool.length);
+  fq={i:0,ok:0,ans:null,qs:pool.slice(0,n).map(r=>{const others=shuffle(fqPool().filter(x=>x!==r),Math.random).slice(0,3);return{r,o:shuffle([r,...others],Math.random)}})}}
+function fqHTML(){
+  if(!fq)return ic('🏳️','Флаги и столицы','Проверьте свои знания','Выберите тип теста и континент, затем нажмите «Начать». В каждом тесте 10 вопросов.','','')
+    +ih3('Тип теста')+'<div class="sinfSeg">'+[['flag','🏳️ Флаг → страна'],['cap','🏛 Страна → столица'],['capr','📍 Столица → страна']].map(([k,t])=>'<button type="button" data-fm="'+k+'" aria-pressed="'+(k===fqMode)+'">'+t+'</button>').join('')+'</div>'
+    +ih3('Континент')+'<div class="sinfSeg">'+FQ_CONT.map(c=>'<button type="button" data-fc="'+c+'" aria-pressed="'+(c===fqCont)+'">'+(c==='all'?'Все':c)+'</button>').join('')+'</div>'
+    +'<button type="button" class="icb big" data-fgo="1">▶ Начать</button>';
+  if(fq.i>=fq.qs.length){const p=Math.round(fq.ok/fq.qs.length*100);
+    return'<div class="ic fqres"><div class="fqbig">'+(p>=90?'🏆':p>=60?'👍':'📚')+'</div><b>'+fq.ok+' / '+fq.qs.length+'</b><p>'+(p>=90?'Отлично! Вы настоящий географ.':p>=60?'Хороший результат!':'Потренируйтесь ещё — посмотрите страны на глобусе.')+'</p><button type="button" class="icb big" data-fgo="1">🔄 Ещё 10 вопросов</button><button type="button" class="icb" data-fback="1">Сменить тип теста</button></div>';}
+  const q=fq.qs[fq.i],r=q.r;
+  const ask=fqMode==='flag'?'<div class="fqflag">'+flag(r.i2)+'</div><p class="fqq">Флаг какой страны?</p>':fqMode==='cap'?'<div class="fqflag">'+flag(r.i2)+'</div><p class="fqq"><b>'+r.uz+'</b> — какой город её столица?</p>':'<div class="fqflag">📍</div><p class="fqq"><b>'+r.cap+'</b> — столица какой страны?</p>';
+  const lab=x=>fqMode==='cap'?x.cap:x.uz;
+  return'<div class="ic"><div class="fqh"><span>Вопрос '+(fq.i+1)+' / '+fq.qs.length+'</span><span>✅ '+fq.ok+'</span></div>'+ask
+    +'<div class="fqo">'+q.o.map((x,j)=>{const cls=fq.ans===null?'':x===r?' ok':j===fq.ans?' no':'';return'<button type="button" class="fqb'+cls+'" data-fa="'+j+'"'+(fq.ans!==null?' disabled':'')+'>'+lab(x)+'</button>'}).join('')+'</div>'
+    +(fq.ans!==null?'<p class="fqfb">'+(q.o[fq.ans]===r?'✅ Верно!':'❌ Правильный ответ: <b>'+lab(r)+'</b>')+'</p><button type="button" class="icb big" data-fn="1">Далее →</button>':'')+'</div>';
+}
+infoPage('eflag','Флаги и столицы','Насколько хорошо вы знаете страны?',[['🏳️ Тест',fqHTML]]);
+INFO.eflag.click=(e,P)=>{
+  const t=e.target.closest('[data-fm],[data-fc],[data-fgo],[data-fa],[data-fn],[data-fback]');if(!t)return;
+  if(t.dataset.fm)fqMode=t.dataset.fm;
+  else if(t.dataset.fc)fqCont=t.dataset.fc;
+  else if(t.dataset.fgo)fqStart();
+  else if(t.dataset.fback)fq=null;
+  else if(t.dataset.fa!==undefined&&fq&&fq.ans===null){fq.ans=+t.dataset.fa;if(fq.qs[fq.i].o[fq.ans]===fq.qs[fq.i].r)fq.ok++}
+  else if(t.dataset.fn){fq.i++;fq.ans=null}
+  infoRender('eflag');
+};
+
+/* --- Astronomiya: 2027-yil osmoni --- */
+const SKY27=[['3 января','🌅','Венера — утренняя звезда','Венера дальше всего от Солнца (западная элонгация) — на рассвете очень ярко видна на востоке.','',''],
+ ['3–4 января','☄️','Квадрантиды','Первый сильный метеорный поток года. Наблюдайте ближе к рассвету.','','amoon'],
+ ['6 февраля','🌑','Кольцеобразное солнечное затмение','Видно в Южной Америке: Луна не закрывает Солнце полностью, вокруг остаётся «огненное кольцо». Из Узбекистана не видно.','no','eclipse'],
+ ['11 февраля','🪐','Противостояние Юпитера','Юпитер ближе всего к Земле и ярче всего: всю ночь виден в созвездии Льва. В бинокль можно увидеть 4 его спутника.','yes','solar'],
+ ['19 февраля','🔴','Противостояние Марса','Марс виден всю ночь. На этот раз противостояние самое дальнее в XXI веке — в телескоп он будет казаться маленьким.','yes','amars'],
+ ['21 февраля','🌕','Полутеневое лунное затмение','Ближе к рассвету, когда Луна заходит. Луна лишь немного тускнеет — заметить трудно.','yes','eclipse'],
+ ['22–23 апреля','☄️','Лириды','≈ 18 метеоров в час, со стороны созвездия Лиры.','','amoon'],
+ ['5–6 мая','☄️','Эта-Аквариды','Остатки кометы Галлея. Наблюдайте ближе к рассвету.','','amoon'],
+ ['18 июля','🌕','Полутеневое лунное затмение','Очень слабый, почти незаметный.','',''],
+ ['2 августа','🌞','Полное солнечное затмение','Одно из самых длинных затмений века: в Египте (Луксор) полная фаза длится ≈ 6 минут. Полностью видно на юге Испании, в Северной Африке, Саудовской Аравии и Йемене. Из Ташкента — частное затмение.','yes','eclipse'],
+ ['12–13 августа','☄️','Персеиды','Самый известный метеорный поток года — до 100 в час. Тёплая летняя ночь — лучшее время для наблюдений.','yes','amoon'],
+ ['17 августа','🌕','Полутеневое лунное затмение','Луна слегка тускнеет, заметить трудно.','',''],
+ ['18 октября','🪐','Противостояние Сатурна','Сатурн виден всю ночь. Кольца видны даже в небольшой телескоп.','yes','solar'],
+ ['21 октября','☄️','Ориониды','Остатки кометы Галлея.','','amoon'],
+ ['17 ноября','☄️','Леониды','В отдельные годы превращается в «звёздный дождь».','','amoon'],
+ ['13–14 декабря','☄️','Геминиды','Самый богатый метеорный поток года — до 150 в час. Можно наблюдать с вечера.','yes','amoon']];
+infoPage('acal','Небо 2027 года','Затмения, планеты и метеорные потоки',[
+ ['📅 Календарь',()=>ic('📅','Что можно увидеть в 2027 году?','','Ниже — главные небесные события года. Зелёная метка — хорошо видно из Узбекистана.','','')
+   +SKY27.map(([d,i,n,f,v,l])=>ic(i,n,d+(v==='yes'?' · 🟢 Видно из Узбекистана':v==='no'?' · Из Узбекистана не видно':''),f,'',l?'<button type="button" class="icb" data-gol="'+l+'">🔭 Смотреть в приложении</button>':'')).join('')
+   +inote('Даты по ташкентскому времени, приблизительные. Источники: NASA, Royal Astronomical Society of Canada.')],
+ ['🔭 Советы по наблюдению',()=>ic('👀','Наблюдения без телескопа','','',[['Место','Выберите открытое место подальше от городских огней'],['Глаз','Глаза привыкают к темноте за 15–20 минут — не смотрите в телефон'],['Бинокль','Кратеры Луны и спутники Юпитера видны даже в обычный бинокль'],['Приложение','Заранее изучите созвездия в разделе «Небо»']],'<button type="button" class="icb" data-gol="sky">🌌 Открыть карту неба</button>')
+   +ic('⚠️','Смотреть на Солнце опасно!','','Даже во время затмения не смотрите на Солнце глазами, через солнечные очки, бинокль или телескоп — сетчатка может обжечься за несколько секунд. Наблюдайте только через специальные очки для затмений или через картон с отверстием (по изображению на стене).','','')]]);
+
+/* --- Astronomiya: Mars --- */
+infoPage('amars','Марс — Красная планета','Следующая цель человечества',[
+ ['🔴 Планета',()=>ic('🔴','Главное о Марсе','Четвёртая планета от Солнца','Марс вдвое меньше Земли. Красный цвет — от оксида железа в грунте, то есть от ржавчины.',[['Диаметр','6 779 км (≈ половина Земли)'],['Сутки (сол)','24 часа 39 минут'],['Год','687 земных суток'],['Тяготение','3,71 м/с² — 38% земного'],['Средняя температура','≈ −63 °C'],['Атмосфера','Очень разреженная, 95% углекислый газ'],['Спутники','Фобос и Деймос']],'<button type="button" class="icb" data-gol="solar">🪐 Увидеть в Солнечной системе</button>')
+   +ic('🌅','Какое небо на Марсе?','','Днём небо желтовато-рыжее, а на закате наоборот — голубоватое! Это из-за рассеяния света мелкой пылью в воздухе.','','')
+   +ic('🌪','Глобальные пылевые бури','','Иногда пылевая буря на несколько месяцев покрывает всю планету. Буря 2018 года закрыла солнечные панели ровера «Оппортьюнити» и остановила его.','','')],
+ ['🏔 Достопримечательности',()=>ic('🌋','Гора Олимп','Самый высокий вулкан Солнечной системы','Высота ≈ 22 км — почти в три раза выше Эвереста. Его основание — примерно с половину Узбекистана.','','')
+   +ic('🏞','Долины Маринер','Гигантский каньон','Длина ≈ 4 000 км, глубина до 7 км. На Земле она протянулась бы через США от одного побережья до другого.','','')
+   +ic('🧊','Полярные шапки','Водяной лёд и сухой лёд (CO₂)','Зимой растут, летом уменьшаются. В них есть лёд — важный запас для будущих экспедиций.','','')
+   +ic('🌊','Древние русла рек','','На снимках видны высохшие русла рек и днища озёр. Значит, миллиарды лет назад на Марсе текла жидкая вода.','','')],
+ ['🤖 Роверы',()=>[['Sojourner','1997 · NASA','Первый ровер на Марсе — размером с микроволновку.'],['Spirit и Opportunity','2004 · NASA','Роверы-близнецы. «Оппортьюнити» рассчитывали на 90 дней, а он проработал более 14 лет.'],['Кьюриосити','2012 · NASA','Лаборатория размером с автомобиль. В кратере Гейл нашла следы древнего озера.'],['Perseverance и Ingenuity','2021 · NASA','Собирает образцы пород в кратере Езеро. Ingenuity — первый вертолёт, летавший на другой планете (72 полёта).'],['Zhurong (Чжужун)','2021 · Китай','Первый китайский ровер на Марсе.']].map(([n,y,f])=>ic('🤖',n,y,f,'','')).join('')],
+ ['🚀 Полёт на Марс',()=>ic('🚀','Как добраться до Марса?','','Земля и Марс удобно располагаются раз в 26 месяцев — в это «стартовое окно» запускают ракеты. Полёт длится ≈ 7 месяцев.',[['Расстояние','от 55 до 400 млн км'],['Радиосигнал','Идёт от Земли до Марса 3–22 минуты'],['Трудности','Космическая радиация, разреженный воздух, холод, еда и вода']],'<button type="button" class="icb" data-gol="aweight">⚖️ Узнать свой вес на Марсе</button>')]]);
+
+/* --- Astronomiya: Ekzoplanetalar va qora tuynuklar --- */
+infoPage('aexo','Экзопланеты и чёрные дыры','Планеты других звёзд и самые загадочные объекты Вселенной',[
+ ['🪐 Экзопланеты',()=>ic('🪐','Что такое экзопланета?','Планета за пределами Солнечной системы','Планеты, вращающиеся вокруг других звёзд. Первая у звезды, похожей на Солнце, — 51 Пегаса b — открыта в 1995 году. Первооткрыватели получили Нобелевскую премию в 2019 году.',[['Подтверждённых','более 6 000 (сентябрь 2025 года)'],['Оценка','В Млечном Пути планет может быть больше, чем звёзд']],'')
+   +ic('🔎','Как их находят?','','',[['Транзитный метод','Когда планета проходит перед звездой, звезда немного тускнеет (телескопы Kepler, TESS)'],['Метод колебаний','Притяжение планеты слегка раскачивает звезду — это видно по смещению цвета её света'],['Прямой снимок','Изредка — когда закрывается свет яркой звезды'],['Микролинзирование','Когда близкая звезда усиливает свет далёкой']],'')
+   +ic('🌍','«Зона жизни»','','Такое расстояние от звезды, при котором вода не лёд и не пар, а может быть жидкой. Учёные ищут следы жизни прежде всего на планетах этой зоны.','','')
+   +ih3('Известные экзопланеты')+[['Проксима Центавра b','4,2 светового года','Планета у ближайшей к нам звезды, находится в зоне жизни.'],['Система TRAPPIST-1','≈ 40 световых лет','У одной маленькой звезды 7 планет размером с Землю, 3 из них — в зоне жизни.'],['Kepler-452b','≈ 1 800 световых лет','«Двоюродная сестра Земли»: у звезды, похожей на Солнце, в зоне жизни.'],['55 Рака e','≈ 41 световой год','Очень близко к звезде — поверхность может быть океаном расплавленной лавы.']].map(([n,d,f])=>ic('🪐',n,d,f,'','')).join('')],
+ ['🕳 Чёрные дыры',()=>ic('🕳','Что такое чёрная дыра?','','Настолько плотное тело, что его притяжение не выпускает даже свет. Его граница называется «горизонтом событий» — ничто, попавшее внутрь, не возвращается.','','<button type="button" class="icb" data-gol="astar">⭐ Как звезда становится чёрной дырой</button>')
+   +ic('📏','Виды','','',[['Звёздной массы','В 3–100 раз тяжелее Солнца. Образуются при коллапсе взорвавшейся гигантской звезды'],['Сверхмассивные','В миллионы–миллиарды раз тяжелее Солнца. Есть в центре почти каждой крупной галактики']],'')
+   +ic('📷','Первые снимки','Сеть телескопов Event Horizon','В 2019 году сфотографировали чёрную дыру в центре галактики M87 (в 6,5 млрд раз тяжелее Солнца), а в 2022 году — Стрелец A* в центре Млечного Пути (в 4,3 млн раз тяжелее).','','<button type="button" class="icb" data-gol="galaxy">🌌 Увидеть центр Галактики</button>')
+   +ic('〰️','Гравитационные волны','','В 2015 году детекторы LIGO впервые зарегистрировали «рябь» пространства от слияния двух чёрных дыр. Эйнштейн предсказал это ещё 100 лет назад.','','')
+   +ic('🤔','Интересные факты','','',[['Опасность для Земли','Нет: ближайшая известная чёрная дыра — в ≈ 1 500 световых лет'],['«Спагеттификация»','Тело, приблизившееся к чёрной дыре, из-за разницы притяжения вытягивается в длинную нить'],['Время','Рядом с чёрной дырой время идёт медленнее']],'')]]);
+
+/* --- Astronomiya: Raketalar va sun’iy yo‘ldoshlar --- */
+infoPage('arock','Ракеты и искусственные спутники','Как попадают в космос и что делают спутники',[
+ ['🚀 Ракета',()=>ic('🚀','Как летит ракета?','Третий закон Ньютона','Ракета сжигает топливо и с огромной скоростью выбрасывает горячий газ вниз. Газ толкает ракету в обратную сторону — вверх. Воздух не нужен: это работает и в космосе.','',lbtn('collision'))
+   +ic('📐','Формула Циолковского','От чего зависит скорость ракеты','Δv = u · ln(m₀ / m₁). Здесь u — скорость истечения газа, m₀ — масса с топливом, m₁ — масса без топлива. То есть чем больше топлива берёт ракета и чем быстрее выбрасывает газ, тем сильнее она разгоняется.','','')
+   +ic('🧩','Почему ракета многоступенчатая?','','Таскать пустой бак без топлива бесполезно. Поэтому ракета состоит из 2–3 ступеней: опустевшая ступень сбрасывается, и ракета становится легче.','','')
+   +ic('♻️','Многоразовые ракеты','','С 2015 года первая ступень ракеты возвращается на Землю и садится вертикально. Это в несколько раз удешевило полёты в космос.','','')
+   +ic('🌍','Чтобы выйти на орбиту','','Ракета должна набрать ≈ 7,9 км/с — первую космическую скорость. Попробуйте это в опыте «Космическая скорость».','',lbtn('launch'))],
+ ['🛰 Орбиты',()=>[['Низкая орбита','160–2 000 км','МКС (≈ 400 км), спутники съёмки Земли и интернет-спутники. Один оборот ≈ 1,5 часа.'],['Средняя орбита','≈ 20 000 км','Навигационные спутники GPS, ГЛОНАСС. Один оборот ≈ 12 часов.'],['Геостационарная орбита','35 786 км','Спутник вращается вместе с Землёй и «висит» на одном месте неба. Телевизионные и метеоспутники.']].map(([n,h,f])=>ic('🛰',n,h,f,'','')).join('')
+   +'<button type="button" class="icb" data-gol="earth">🛰 Следить за МКС на глобусе</button>'],
+ ['📍 GPS',()=>ic('📍','Как работает GPS?','','В небе ≈ 30 спутников GPS, и каждый постоянно передаёт сигнал «где я и который час». Телефон принимает сигналы минимум 4 спутников, по времени их прихода вычисляет расстояния и определяет ваше место с точностью до нескольких метров.',[['Часы','На спутниках стоят очень точные атомные часы'],['Ошибка','Если часы ошибутся на 1 микросекунду, место сместится на 300 м'],['Эйнштейн','Без поправок теории относительности GPS ошибался бы на ≈ 10 км в сутки']],'')],
+ ['🧑‍🚀 Космонавты',()=>ic('🧑‍🚀','Жизнь в космосе','','',[['Невесомость','Станция «падает» вокруг Земли, поэтому всё плавает'],['Мышцы','Космонавты ≈ 2 часа в день занимаются спортом, иначе слабеют кости и мышцы'],['Вода','На МКС ≈ 98% воды, даже пот, очищается заново'],['Рост','В невесомости человек вытягивается на несколько сантиметров']],'')
+   +ic('🇺🇿','Владимир Джанибеков','Космонавт, родившийся в Ташкентской области','Пять раз летал в космос, дважды Герой. Открытый им «эффект Джанибекова» — вращающееся тело в невесомости время от времени переворачивается — вошёл в учебники физики.','','<button type="button" class="icb" data-gol="ahist">📜 Открыть историю космонавтики</button>')]]);
+
+/* --- Astronomiya: Yulduzlar afsonalari --- */
+infoPage('amyth','Звёздные легенды','Народные предания и древнегреческие мифы',[
+ ['🇺🇿 Народные предания',()=>ic('🐎','Темиркозык и два коня','Полярная звезда и Малая Медведица','Древние тюрки называли Полярную звезду железным колом, вбитым в небо, — Темиркозык. К нему привязаны два коня — Акбозат и Кокбозат, и они ходят вокруг кола. И правда: небо каждую ночь вращается вокруг Полярной звезды.','','<button type="button" class="icb" data-gol="sky">🌌 Увидеть на небе</button>')
+   +ic('🗡','Семь разбойников','Большая Медведица','По преданию, семь разбойников (Большая Медведица) хотят украсть коней, привязанных к Темиркозыку, и каждую ночь кружат вокруг них, но никак не могут догнать. Поэтому ковш Большой Медведицы всю ночь вращается вокруг Полярной звезды.','','')
+   +ic('✨','Хулкар и коза','Хулкар (Плеяды)','Бабушки рассказывают: зимой Хулкар (Плеяды) уходит под землю. Чем дольше она там, тем длиннее будет лето. Однажды коза увидела, что Хулкар выходит, и прижала дыру копытом, а Хулкар пробила копыто и ушла на небо. Отсюда поговорка: «не будь козы, лето было бы вечным». Появление Хулкар по вечерам означало приближение зимы.','','')
+   +ic('🌾','Млечный Путь','Наша Галактика','По преданию, человек ночью вёз солому и всю дорогу ронял её — светлая полоса на небе и есть тот след. Персидское название «Кахкашон» тоже значит «волочащий солому».','','<button type="button" class="icb" data-gol="galaxy">🌌 Увидеть Млечный Путь</button>')
+   +ic('🌟','Чолпон (Венера)','Венера','Самую яркую «звезду», сверкающую на востоке на рассвете, в народе называют Чолпон. На самом деле это не звезда, а планета — Венера. Чолпон возвещал рассвет, и караваны выходили в путь, ориентируясь на неё.','','<button type="button" class="icb" data-gol="solar">🪐 Увидеть Венеру</button>')
+   +inote('В разных краях предания рассказывают по-разному.')],
+ ['🏛 Греческие мифы',()=>ic('🏹','Орион и Скорпион','Зимнее и летнее небо','Охотник Орион хвастался, что перебьёт всех зверей на земле. Богиня Земли Гея послала к нему скорпиона, и тот ужалил Ориона. Обоих перенесли на небо, но на противоположные стороны: когда восходит Скорпион, Орион заходит — их никогда не видно вместе.','','')
+   +ic('👑','Кассиопея и Андромеда','Осеннее небо','Царица Кассиопея хвасталась, что её дочь Андромеда прекраснее морских нимф. В наказание Андромеду хотели отдать морскому чудовищу, но её спас герой Персей. Все они превратились в созвездия, расположенные рядом на небе.','','')
+   +ic('🐻','Большая Медведица','Миф о Каллисто','По греческому мифу, красавицу Каллисто превратили в медведицу и перенесли на небо. Её сын — Малая Медведица — рядом с ней.','','')
+   +ic('👯','Близнецы','Кастор и Поллукс','Два брата не хотели расставаться. Когда один погиб, второй попросил разделить с ним бессмертие. Две яркие звезды — головы близнецов.','','')]]);
+
+/* --- Fizika: Bilim sahifasi --- */
+const HOW=[['🧊','Холодильник','Испарение охлаждает','По трубкам циркулирует особая жидкость (хладагент). Внутри холодильника она испаряется и поглощает тепло — внутри становится холодно. Компрессор сжимает пар, на решётке сзади он снова становится жидкостью, и тепло уходит в комнату. Поэтому задняя стенка холодильника тёплая.','states'],
+ ['📡','Микроволновая печь','Раскачивает молекулы воды','Печь излучает микроволны частотой 2,45 ГГц. Они миллиарды раз в секунду поворачивают молекулы воды в пище, и от трения пища нагревается. Металлическая посуда отражает волны и может искрить — не ставьте её в печь!','emspec'],
+ ['📱','Сенсорный экран телефона','Электрическая ёмкость','Под экраном — невидимая прозрачная сетка из проводника. Палец — проводник: в месте касания меняется электрическая ёмкость сетки, и телефон определяет, куда вы нажали. Поэтому экран не работает в перчатках.','capacitor'],
+ ['🍳','Индукционная плита','Электромагнитная индукция','Через катушку внутри плиты идёт переменный ток и создаёт быстро меняющееся магнитное поле. Оно наводит вихревые токи в дне железной посуды, и нагревается сама посуда, а плита остаётся почти холодной. Поэтому алюминиевая или стеклянная посуда не греется.','induction'],
+ ['🩻','Рентген','Короткие электромагнитные волны','Рентгеновские лучи легко проходят через мягкие ткани, а кальций в костях поглощает их сильнее. На снимке кости белые, остальное тёмное. Облучение вредно, поэтому снимки делают редко.','emspec'],
+ ['🔆','Солнечная панель','Фотоэффект','Панель сделана из кремниевого полупроводника. Фотоны света выбивают электроны в кремнии, и внутреннее электрическое поле гонит их в одну сторону — возникает ток. Хорошая панель превращает в электричество ≈ 20% падающего света.','photo'],
+ ['💡','Светодиодная (LED) лампа','Свет полупроводника','Лампа накаливания светит, нагревая нить до 2 500 °C, — ≈ 95% энергии уходит в тепло. В светодиоде электроны излучают свет прямо в полупроводнике. Поэтому он потребляет в 5–8 раз меньше электричества и служит много лет.','circuit'],
+ ['🔴','Лазер','Поток одинаковых фотонов','Атомы лазера благодаря «вынужденному излучению» испускают фотоны одного цвета, направления и фазы. Поэтому луч лазера не расходится и идёт далеко тонкой линией. Направлять лазер в глаза опасно!','atom'],
+ ['🔌','Электродвигатель','Действие магнитного поля на ток','На провод с током в магнитном поле действует сила Ампера, и катушка вращается. Вентилятор, стиральная машина, электромобиль — всё работает на этом принципе.','transformer'],
+ ['⚡','Генератор и электростанция','Открытие Фарадея','На ГЭС турбину вращает вода, на ТЭС — пар, на ветровой станции — ветер. Турбина вращает магнит внутри катушки, и за счёт индукции возникает ток. Почти всё электричество в доме получено так.','induction']];
+const EXPH=[['1586 / 1604','Галилей','Свободное падение','Скатывая шары по наклонной плоскости, Галилей доказал, что тяжёлые и лёгкие тела падают с одинаковым ускорением. Это опровергло 2 000-летнюю идею Аристотеля.','gravity'],
+ ['1643','Торричелли','Давление воздуха','Перевернув заполненную ртутью трубку в чашу, показал, что давление воздуха удерживает столб ртути высотой ≈ 760 мм. Так был создан первый барометр.','press'],
+ ['1654','Отто фон Герике','Магдебургские полушария','Из двух полушарий откачали воздух — их не смогли разорвать даже 16 лошадей! Знаменитый опыт, показавший силу атмосферного давления.','press'],
+ ['1666','Ньютон','Призма и цвета','Ньютон разложил белый свет призмой на цвета радуги, а второй призмой снова собрал в белый. Значит, белый свет — смесь цветов.','prism'],
+ ['1752','Франклин','Электричество в облаках','Запустив воздушного змея в грозу, доказал, что молния — это электрическая искра, и изобрёл громоотвод. Очень опасный опыт — не повторяйте!','coulomb'],
+ ['1798','Кавендиш','Взвешивание Земли','С помощью крутильных весов измерил очень слабое притяжение между двумя свинцовыми шарами и впервые вычислил массу Земли.','gravity'],
+ ['1820','Эрстед','Ток и магнит','Во время урока заметил, что стрелка компаса рядом с проводом с током отклоняется. Так была открыта связь электричества и магнетизма.','magnet'],
+ ['1831','Фарадей','Электромагнитная индукция','Открыл, что при вдвигании и выдвигании магнита из катушки возникает ток. Сегодня почти всё электричество в мире получают на основе этого явления.','induction'],
+ ['1845','Джоуль','Механический эквивалент теплоты','Измерил, что лопасти, вращаемые падающим грузом, нагревают воду, и доказал, что механическая работа превращается в тепло. Единица энергии — джоуль.','energy'],
+ ['1851','Фуко','Увидеть вращение Земли','В парижском Пантеоне подвесили маятник на нити длиной 67 м. Плоскость его качаний с каждым часом поворачивалась — это показало, что Земля вращается вокруг своей оси.','pendulum'],
+ ['1887','Майкельсон и Морли','Скорость света','Чтобы найти «эфир», измеряли скорость света в разных направлениях — она везде оказалась одинаковой. Это открыло путь теории относительности Эйнштейна.','refraction'],
+ ['1909','Милликен','Заряд электрона','Удерживая мелкие капли масла в электрическом поле, измерил заряд электрона: e ≈ 1,6·10⁻¹⁹ Кл.','coulomb'],
+ ['1909–1911','Резерфорд','Атомное ядро','Тонкую золотую фольгу обстреляли альфа-частицами. Большинство прошли насквозь, но некоторые отскочили назад — значит, в центре атома есть очень маленькое тяжёлое ядро.','atom']];
+const SAFE=[['🔌','Розетка и вилка','Не трогайте вилку, выключатель и розетку мокрыми руками. Вынимайте вилку, держась за неё, а не за провод. Не засовывайте в розетку гвозди, ножницы или проволоку.'],
+ ['🛁','Вода и электричество','Не пользуйтесь электроприборами в ванной и у бассейна. Вода хорошо проводит ток — фен или зарядка, упавшие в воду, могут убить.'],
+ ['🔥','Повреждённый провод','Не пользуйтесь проводом с треснувшей, почерневшей или нагревающейся изоляцией. Не подключайте много приборов к одной розетке — провод может перегреться и вызвать пожар.'],
+ ['⚡','Опасность на улице','Не подходите к оборванному проводу ближе 8–10 метров — ток может ударить и через землю. Если оказались рядом, уходите мелкими шагами, не отрывая ступни друг от друга. Не залезайте в трансформаторную будку и на электрический столб.'],
+ ['🌩','Во время грозы','Не стойте на открытом поле, под одиноким деревом, у воды. Самое безопасное место — в здании или в закрытом автомобиле.'],
+ ['🆘','Помощь при ударе током','Не хватайте его руками! Сначала отключите ток или отодвиньте провод сухой деревянной палкой. Затем сразу звоните 103 (скорая помощь).']];
+const SIB=[['📏','Метр','Длина','В 1791 году метр определили как одну десятимиллионную часть земного меридиана. В 1889 году изготовили платино-иридиевый эталон. С 1983 года — расстояние, которое свет проходит в вакууме за 1/299 792 458 секунды.'],
+ ['⚖️','Килограмм','Масса','С 1799 года определялся платиновым цилиндром, с 1889 года использовался эталон, хранящийся под Парижем. С 2019 года определяется через постоянную Планка — эталон больше не нужен.'],
+ ['⏱','Секунда','Время','Раньше — 1/86 400 часть суток. С 1967 года — длительность 9 192 631 770 колебаний излучения атома цезия-133. Атомные часы ошибаются всего на 1 секунду за миллионы лет.'],
+ ['🔌','Ампер','Сила тока','С 2019 года определяется через элементарный заряд: 1 А — поток ≈ 6,24·10¹⁸ электронов в секунду.'],
+ ['🌡','Кельвин','Температура','Начинается с абсолютного нуля (−273,15 °C). С 2019 года определяется через постоянную Больцмана.'],
+ ['🧪','Моль','Количество вещества','1 моль — ровно 6,022 140 76·10²³ частиц (число Авогадро).'],
+ ['🕯','Кандела','Сила света','Примерно равна силе света одной свечи.']];
+const PREF=[['tera','T','10¹²'],['giga','G','10⁹'],['mega','M','10⁶'],['kilo','k','10³'],['santi','s','10⁻²'],['milli','m','10⁻³'],['mikro','мк (μ)','10⁻⁶'],['nano','n','10⁻⁹'],['piko','p','10⁻¹²']];
+const OLDU=[['Карич (пядь)','≈ 20 см','От кончика большого пальца до кончика мизинца растопыренной ладони'],['Кулоч (маховая сажень)','≈ 1,8–2 м','Расстояние между кончиками широко разведённых рук'],['Шаг','≈ 70–80 см','Один шаг'],['Газ','≈ 70–110 см','Для измерения ткани; в разных городах по-разному'],['Чакирим','≈ 1,07 км','Расстояние, на котором слышен голос («докричаться»)'],['Таш (фарсах)','≈ 6–8 км','Мера расстояния на караванных путях'],['Мискаль','≈ 4,2–4,6 г','Для взвешивания золота, серебра и лекарств'],['Кадак','≈ 400 г','Для взвешивания товаров на базаре'],['Ботмон','сильно различался по местности','Для зерна и хлопка; от нескольких десятков до более чем ста килограммов'],['Таноб','≈ 0,2–0,4 га','Мера площади земли; различалась по местности']];
+/* Mendeleyev jadvali: [Z, belgi, nomi, massa] */
+const PT=`1 H Водород 1,008;2 He Гелий 4,003;3 Li Литий 6,94;4 Be Бериллий 9,012;5 B Бор 10,81;6 C Углерод 12,011;7 N Азот 14,007;8 O Кислород 15,999;9 F Фтор 18,998;10 Ne Неон 20,180;11 Na Натрий 22,990;12 Mg Магний 24,305;13 Al Алюминий 26,982;14 Si Кремний 28,085;15 P Фосфор 30,974;16 S Сера 32,06;17 Cl Хлор 35,45;18 Ar Аргон 39,95;19 K Калий 39,098;20 Ca Кальций 40,078;21 Sc Скандий 44,956;22 Ti Титан 47,867;23 V Ванадий 50,942;24 Cr Хром 51,996;25 Mn Марганец 54,938;26 Fe Железо 55,845;27 Co Кобальт 58,933;28 Ni Никель 58,693;29 Cu Медь 63,546;30 Zn Цинк 65,38;31 Ga Галлий 69,723;32 Ge Германий 72,630;33 As Мышьяк 74,922;34 Se Селен 78,971;35 Br Бром 79,904;36 Kr Криптон 83,798;37 Rb Рубидий 85,468;38 Sr Стронций 87,62;39 Y Иттрий 88,906;40 Zr Цирконий 91,224;41 Nb Ниобий 92,906;42 Mo Молибден 95,95;43 Tc Технеций [98];44 Ru Рутений 101,07;45 Rh Родий 102,91;46 Pd Палладий 106,42;47 Ag Серебро 107,87;48 Cd Кадмий 112,41;49 In Индий 114,82;50 Sn Олово 118,71;51 Sb Сурьма 121,76;52 Te Теллур 127,60;53 I Иод 126,90;54 Xe Ксенон 131,29;55 Cs Цезий 132,91;56 Ba Барий 137,33;57 La Лантан 138,91;58 Ce Церий 140,12;59 Pr Празеодим 140,91;60 Nd Неодим 144,24;61 Pm Прометий [145];62 Sm Самарий 150,36;63 Eu Европий 151,96;64 Gd Гадолиний 157,25;65 Tb Тербий 158,93;66 Dy Диспрозий 162,50;67 Ho Гольмий 164,93;68 Er Эрбий 167,26;69 Tm Тулий 168,93;70 Yb Иттербий 173,05;71 Lu Лютеций 174,97;72 Hf Гафний 178,49;73 Ta Тантал 180,95;74 W Вольфрам 183,84;75 Re Рений 186,21;76 Os Осмий 190,23;77 Ir Иридий 192,22;78 Pt Платина 195,08;79 Au Золото 196,97;80 Hg Ртуть 200,59;81 Tl Таллий 204,38;82 Pb Свинец 207,2;83 Bi Висмут 208,98;84 Po Полоний [209];85 At Астат [210];86 Rn Радон [222];87 Fr Франций [223];88 Ra Радий [226];89 Ac Актиний [227];90 Th Торий 232,04;91 Pa Протактиний 231,04;92 U Уран 238,03;93 Np Нептуний [237];94 Pu Плутоний [244];95 Am Америций [243];96 Cm Кюрий [247];97 Bk Берклий [247];98 Cf Калифорний [251];99 Es Эйнштейний [252];100 Fm Фермий [257];101 Md Менделевий [258];102 No Нобелий [259];103 Lr Лоуренсий [266];104 Rf Резерфордий [267];105 Db Дубний [268];106 Sg Сиборгий [269];107 Bh Борий [270];108 Hs Хассий [269];109 Mt Мейтнерий [278];110 Ds Дармштадтий [281];111 Rg Рентгений [282];112 Cn Коперниций [285];113 Nh Нихоний [286];114 Fl Флеровий [289];115 Mc Московий [290];116 Lv Ливерморий [293];117 Ts Теннессин [294];118 Og Оганесон [294]`.split(';').map(s=>{const a=s.trim().split(' ');return[+a[0],a[1],a.slice(2,-1).join(' '),a[a.length-1]]});
+const PTCAT=[['alk','Щелочные металлы','#ff7b6b',[3,11,19,37,55,87]],['ear','Щёлочноземельные металлы','#ffb547',[4,12,20,38,56,88]],['tr','Переходные металлы','#f3d36b',[[21,30],[39,48],[72,80],[104,112]].flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i))],['post','Другие металлы','#9fd0c4',[13,31,49,50,81,82,83,84,113,114,115,116]],['met','Полуметаллы','#7fc8a9',[5,14,32,33,51,52]],['non','Неметаллы','#7fb7ff',[1,6,7,8,15,16,34]],['hal','Галогены','#b59cff',[9,17,35,53,85,117]],['nob','Инертные газы','#d59cff',[2,10,18,36,54,86,118]],['lan','Лантаноиды','#ffa3c8',[...Array(15).keys()].map(i=>57+i)],['act','Актиноиды','#ff8fb0',[...Array(15).keys()].map(i=>89+i)]];
+const ptCat=Z=>PTCAT.find(c=>c[3].includes(Z))||PTCAT[3];
+function ptPos(Z){
+  if(Z===1)return[1,1];if(Z===2)return[1,18];
+  const P=[[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]];
+  if(Z>=57&&Z<=71)return[9,Z-57+3];if(Z>=89&&Z<=103)return[10,Z-89+3];
+  for(const [a,b,p] of P)if(Z>=a&&Z<=b){let i=Z-a;
+    if(p<=3)return[p,i<2?i+1:i+11];
+    if(p<=5)return[p,i+1];
+    if(i<2)return[p,i+1];return[p,i-13];}
+}
+const PTGAS=[1,2,7,8,9,10,17,18,36,54,86],PTLIQ=[35,80];
+const PTFACT={1:'Самый распространённый элемент во Вселенной: ≈ 73% массы Солнца.',2:'Легче воздуха — им наполняют воздушные шары. Впервые обнаружен в спектре Солнца.',6:'Основа всех живых организмов. И алмаз, и графит — чистый углерод.',7:'78% воздуха — азот.',8:'21% воздуха. Нужен для дыхания и горения.',11:'Поваренная соль — хлорид натрия (NaCl).',13:'Самый распространённый металл в земной коре.',14:'Основа компьютерных микросхем и солнечных панелей.',20:'Придаёт прочность костям и зубам.',26:'Основная часть земного ядра. Придаёт крови красный цвет.',29:'Электропровода делают из меди — она хорошо проводит ток.',47:'Металл, лучше всех проводящий ток.',74:'Металл с самой высокой температурой плавления: 3 422 °C.',79:'Узбекистан — один из мировых лидеров по добыче золота (месторождение Мурунтау).',80:'Единственный металл, жидкий при комнатной температуре.',92:'Используется как топливо на атомных электростанциях. Добывается и в Узбекистане.',101:'Назван в честь Дмитрия Менделеева.',118:'Самый тяжёлый элемент — в 2002 году получили всего несколько атомов.'};
+let ptSel=null;
+function ptHTML(){
+  let g='<div class="ptwrap"><div class="ptg">';
+  for(const [Z,s] of PT){const [r,c]=ptPos(Z),ct=ptCat(Z);g+='<button type="button" class="pte'+(ptSel===Z?' sel':'')+'" data-z="'+Z+'" style="grid-row:'+r+';grid-column:'+c+';background:'+ct[2]+'"><i>'+Z+'</i>'+s+'</button>'}
+  g+='<span class="ptlbl" style="grid-row:9;grid-column:1/3">57–71</span><span class="ptlbl" style="grid-row:10;grid-column:1/3">89–103</span></div></div>';
+  const leg='<div class="ptleg">'+PTCAT.map(c=>'<span><i style="background:'+c[2]+'"></i>'+c[1]+'</span>').join('')+'</div>';
+  let card='';
+  if(ptSel){const [Z,s,n,m]=PT[ptSel-1],[r,c]=ptPos(Z),ct=ptCat(Z);
+    const per=Z>=57&&Z<=71?6:Z>=89&&Z<=103?7:r,grp=(Z>=57&&Z<=71)||(Z>=89&&Z<=103)?'3':String(c);
+    const state=Z>=104?'неизвестно (искусственный элемент)':PTGAS.includes(Z)?'gaz':PTLIQ.includes(Z)?'suyuqlik':'qattiq';
+    card=ic('<b style="color:'+ct[2]+'">'+s+'</b>',n,Z+'-й элемент · '+ct[1],PTFACT[Z]||'',[['Атомная масса',m+(m[0]==='['?' (наиболее устойчивый изотоп)':'')],['Период / группа',per+' / '+grp],['При комнатной температуре',state],['Электроны','Z = '+Z+' ']],Z<=20?'<button type="button" class="icb lab" data-pz="'+Z+'">⚛️ Посмотреть строение атома</button>':'');}
+  else card=ic('👆','Нажмите на элемент','','Нажмите на любой элемент таблицы — появятся его название, масса и интересный факт. Для первых 20 элементов можно посмотреть и строение атома.','','');
+  return card+g+leg+inote('Таблицу можно прокручивать вбок. Масса в квадратных скобках — массовое число наиболее устойчивого изотопа.');
+}
+infoPage('pbilim','Физика: сокровищница знаний','Интересные факты, история и безопасность',[
+ ['🔧 Как это работает?',()=>HOW.map(([i,n,s,f,l])=>ic(i,n,s,f,'',lbtn(l))).join('')],
+ ['📜 История опытов',()=>EXPH.map(([y,w,n,f,l])=>ic('🧪',n,y+' · '+w,f,'',lbtn(l))).join('')],
+ ['⚠️ Электробезопасность',()=>SAFE.map(([i,n,f])=>ic(i,n,'',f,'','')).join('')+inote('Ток напряжением выше 42 В считается опасным для человека. В домашней сети — 220 В!')],
+ ['📏 Единицы',()=>ih3('7 основных единиц системы СИ')+SIB.map(([i,n,s,f])=>ic(i,n,s,f,'','')).join('')
+   +ih3('Приставки')+'<div class="tbl open"><table><tbody>'+PREF.map(([a,b,c])=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>').join('')+'</tbody></table></div>'
+   +ih3('Старые узбекские меры')+OLDU.map(([n,v,f])=>ic('📐',n,v,f,'','')).join('')+inote('Старые меры различались в зависимости от местности и эпохи, значения приблизительные.')],
+ ['🧪 Таблица Менделеева',ptHTML]]);
+INFO.pbilim.click=(e)=>{const z=e.target.closest('[data-z]');if(z){ptSel=+z.dataset.z;infoRender('pbilim');return}
+  const p=e.target.closest('[data-pz]');if(p)openAtomZ(+p.dataset.pz)};
+
+LAB2D.push(...Object.keys(INFO));PHYS.push('pbilim');{const A=['acal','amars','aexo','arock','amyth'];ASTRO.push(...A);ASTRO2.push(...A);}
+
 /* barcha tajribalar ro‘yxati */
 const LDESC={atom:'Модель Бора, уровни, элементы',emspec:'От радиоволн до гамма-лучей',motion:'Скорость, путь и графики',gravity:'Свободное падение на планетах',projectile:'Тело, брошенное под углом',pendulum:'Период колебаний',spring:'Закон Гука',incline:'Силы и трение',lever:'Равновесие моментов сил',collision:'Сохранение импульса',energy:'Переход Eₚ ↔ Eₖ',archimedes:'Плавает или тонет',press:'Закон Паскаля',launch:'Первая и вторая космические скорости',heatq:'Q = c·m·Δt',states:'Лёд → вода → пар',gas:'Связь p, V и T',coulomb:'Заряды и силовые линии',circuit:'Закон Ома, способы соединения',capacitor:'Зарядка и разрядка',magnet:'Магнитное поле Земли',induction:'Магнит и катушка',transformer:'Изменение напряжения',mirror:'Закон отражения, изображение',refraction:'Преломление, полное внутреннее отражение',lens:'Построение изображения',prism:'Дисперсия света',sound:'Частота и амплитуда',waves:'Усиление и ослабление',photo:'Уравнение Эйнштейна',decay:'Период полураспада',layers:'Разрез слоёв Земли'};
 /* sinflar bo‘yicha (amaldagi darsliklar mundarijasiga ko‘ra) */
 const SINF={atom:[11],emspec:[11],motion:[7,10],gravity:[10],projectile:[10],pendulum:[10],spring:[7,10],incline:[10],lever:[10],collision:[10],energy:[7,10],archimedes:[7],press:[7],launch:[10],heatq:[7,9],states:[7,9],gas:[9],coulomb:[7,8,10],circuit:[7,8,10],capacitor:[8,10],magnet:[8,11],induction:[11],transformer:[11],mirror:[7],refraction:[7],lens:[7],prism:[11],sound:[10],waves:[11],photo:[11],decay:[11],layers:[]};
 const SINFX={7:[['eclipse','Солнечное и лунное затмения','Из раздела «Астрономия»']]};
 let labSinf='all';try{const v=localStorage.getItem('koinot-sinf');if(v)labSinf=v}catch(e){}
-function inSinf(k){return k==='formulas'||labSinf==='all'||(SINF[k]||[]).includes(+labSinf)}
+function inSinf(k){return k==='formulas'||k==='pbilim'||labSinf==='all'||(SINF[k]||[]).includes(+labSinf)}
 function applySinf(){if(mode==='formulas'&&!fQ&&$('P_formulas').dataset.built)fRender();const kids=[...$('physNav').children];let lab=null,any=false;
   const flush=()=>{if(lab)lab.hidden=!any||labSinf!=='all'};
   for(const e of kids){if(e.tagName==='I'){flush();lab=e;any=false}else if(e.dataset.p){e.hidden=!inSinf(e.dataset.p);if(!e.hidden)any=true}}flush();
@@ -3952,7 +4328,7 @@ function openLabDlg(){
   const seg='<div class="sinfSeg" role="group" aria-label="Класс">'+['all','7','8','9','10','11'].map(s=>'<button type="button" data-s="'+s+'" aria-pressed="'+(s===labSinf)+'">'+(s==='all'?'Все':s+'-й класс')+'</button>').join('')+'</div>';
   let h='',open=false,cnt=0;const item=(k,t,d)=>{cnt++;const g=(SINF[k]||[]);return'<button type="button" data-p="'+k+'" aria-current="'+(k===mode)+'">'+t+'<span>'+d+'</span>'+(g.length&&labSinf==='all'?'<em>'+g.join(' · ')+'-й класс</em>':'')+'</button>'};
   let buf='',lab='';const flush=()=>{if(buf){h+='<h3>'+lab+'</h3><div class="lgrid">'+buf+'</div>'}buf=''};
-  for(const e of $('physNav').children){if(e.tagName==='I'){flush();lab=e.textContent}else if(e.dataset.p&&e.dataset.p!=='formulas'&&inSinf(e.dataset.p))buf+=item(e.dataset.p,e.textContent,LDESC[e.dataset.p]||'')}flush();
+  for(const e of $('physNav').children){if(e.tagName==='I'){flush();lab=e.textContent}else if(e.dataset.p&&e.dataset.p!=='formulas'&&e.dataset.p!=='pbilim'&&inSinf(e.dataset.p))buf+=item(e.dataset.p,e.textContent,LDESC[e.dataset.p]||'')}flush();
   if(SINFX[labSinf]){lab='Астрономия';SINFX[labSinf].forEach(([k,t,d])=>buf+=item(k,t,d));flush()}
   $('labList').innerHTML=seg+(labSinf==='all'?'':'<p class="src" style="margin:8px 4px 0">По учебнику '+labSinf+' класса: '+cnt+' </p>')+h;$('labDlg').hidden=false}
 $('labAll').onclick=openLabDlg;$('labClose').onclick=()=>{$('labDlg').hidden=true};
@@ -3964,7 +4340,7 @@ applySinf();
  lb.onclick=()=>{try{localStorage.setItem('koinot-til',isRu?'uz':'ru')}catch(e){}
    location.href=(isRu?'index.html':'ru.html')+'#'+mode};
  let h0=decodeURIComponent(location.hash.slice(1));if(!/^[a-z0-9]+$/.test(h0)){try{h0=new URLSearchParams(location.search).get('m')||''}catch(e){h0=''}}
- if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
+ if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"],[data-e="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
 /* ---------- Orqaga tugmasi ---------- */
 const TGW=null;try{window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton&&window.Telegram.WebApp.BackButton.hide()}catch(e){}
 function backTargets(){return !$('labDlg').hidden||!$('locDlg').hidden||!$('search').hidden||!$('cmap').hidden||!cardEl.hidden||!!fQ||navStack.length>0||mode!=='earth'}
