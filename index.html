@@ -3778,7 +3778,7 @@ function goBack(){
   updBack();
 }
 let backShown=null;
-function updBack(){const s=backTargets();if(s===backShown)return;backShown=s;$('backb').hidden=!s;if(TGW){try{s?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}}}
+function updBack(){try{const BB=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton;if(BB&&BB.isVisible)BB.hide()}catch(e){}const s=backTargets();if(s===backShown)return;backShown=s;$('backb').hidden=!s;if(TGW){try{s?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}}}
 $('backb').onclick=goBack;
 if(TGW){try{TGW.BackButton.onClick(goBack)}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('input,textarea'))goBack()});
