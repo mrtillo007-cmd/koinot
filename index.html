@@ -412,6 +412,32 @@ body:not([data-mode=earth]) #quiz{display:none!important}
 .icb.hdone.done{border-color:#2fbf6a;background:#1f8f4e;color:#fff}
 .hchips button{min-height:32px!important;font-size:12.5px!important;padding:0 11px!important}
 .hchips button[aria-pressed=true]{background:#7ddca0!important;border-color:#7ddca0!important;color:#04170b!important}
+.lwi{display:block;width:100%;text-align:left;background:rgba(12,17,30,.9);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:6px;color:#e9eef7;cursor:pointer}
+.lwi b{display:block;font-size:14.5px;line-height:1.3}.lwi span{display:block;color:var(--dim);font-size:12px;margin-top:3px}
+.lwback{margin:0 0 8px}
+.lwhd{margin:2px 2px 10px}.lwhd span{color:var(--sun);font-size:12px;font-weight:700;letter-spacing:.02em}.lwhd h2{margin:4px 0 0;font-size:19px;line-height:1.3}
+.ic p.lwf{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.3);border-radius:10px;padding:9px 11px;color:#ffe2b8;font-weight:600;font-size:14.5px}
+.lwtn{display:block;font-size:15px;margin-bottom:8px}
+.lwsc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.lwt table{border-collapse:collapse;font-size:13px;min-width:100%}
+.lwt th{font-weight:700;color:#cfd6e4;padding:5px 4px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.lwt th small{display:block;font-weight:500;color:var(--dim);font-size:11px}
+.lwt td{padding:4px 3px;border-bottom:1px solid rgba(255,255,255,.06);text-align:center;white-space:nowrap}
+.lwt td.rl{color:var(--dim);font-size:12px;padding-right:6px;text-align:left}
+.lwt td input{width:66px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:16px;text-align:center;padding:0 4px}
+.lwt td input:focus{outline:2px solid #4aa3ff;border-color:#4aa3ff}
+.lwt .cc{color:#7ddca0;font-weight:700;min-width:58px}.lwt th.cc{color:#7ddca0}
+.lwp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px;color:#cfd6e4}
+.lwp input{width:96px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:16px;text-align:center}
+.lwact{display:flex;gap:8px;margin:0 0 8px}.lwact .icb{margin:0;flex:1}
+.lwchw{margin-top:10px;background:rgba(255,255,255,.03);border-radius:10px;padding:4px}
+.lwch{display:block;width:100%;height:auto}
+.lwch text{fill:#9aa6bd;font-size:10px}.lwch .al{fill:#cfd6e4;font-size:11px;font-weight:600}
+.lwch .gr{stroke:rgba(255,255,255,.08)}.lwch .ax{stroke:rgba(255,255,255,.35)}
+.lwch .fit{fill:none;stroke:#ffb547;stroke-width:2;stroke-dasharray:5 4}.lwch .jn{fill:none;stroke:#4aa3ff;stroke-width:2}
+.lwch circle{fill:#4aa3ff;stroke:#fff;stroke-width:1.5}
+.lwact .icb{font-size:13.5px;padding:0 8px}
+.lwcm[hidden]{display:none!important}
 </style>
 <div id="search" hidden role="dialog" aria-label="Qidiruv"><div class="sbar"><input id="sq" type="search" placeholder="Davlat, poytaxt, viloyat yoki okean…" autocomplete="off" aria-label="Qidiruv so‘zi"><button id="sclose" type="button" aria-label="Yopish">×</button></div><div id="sres"></div></div>
 <div id="cmap" hidden role="dialog" aria-label="Davlat xaritasi">
@@ -4383,7 +4409,343 @@ infoPage('pbilim','Fizika: bilim xazinasi','Uyda tajribalar, qiziqarli faktlar v
 INFO.pbilim.click=(e,P)=>{if(homeClick(e,P))return;const z=e.target.closest('[data-z]');if(z){ptSel=+z.dataset.z;infoRender('pbilim');return}
   const p=e.target.closest('[data-pz]');if(p)openAtomZ(+p.dataset.pz)};
 
-LAB2D.push(...Object.keys(INFO));PHYS.push('pbilim');{const A=['acal','amars','aexo','arock','amyth'];ASTRO.push(...A);ASTRO2.push(...A);}
+/* --- Darslikdagi laboratoriya ishlari --- */
+const LU={A:'А',V:'В',g:'г',m:'м',s:'с',sm:'см','sm³':'см³',ml:'мл',mm:'мм',mA:'мА',kg:'кг',N:'Н',nm:'нм',mkF:'мкФ',mGn:'мГн',kOm:'кОм',Om:'Ом',Vt:'Вт',Gs:'Гц',ta:'шт.',J:'Дж',kd:'кд',lk:'лк'};
+const uu=u=>(document.documentElement.lang==='ru'&&LU[u])||u;
+const pn=v=>{if(v==null)return NaN;const s=String(v).trim().replace(',','.');return s===''?NaN:+s};
+const f2=(v,d=2)=>isFinite(v)?(+v).toFixed(d).replace('.',','):'—';
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const pct=(a,b)=>Math.abs(a-b)/Math.abs(b)*100;
+const okRows=(ctx,i)=>ctx.T[i].filter(o=>o._ok);
+const nearest=(v,list)=>{let b=null;for(const m of list)if(!b||Math.abs(m[1]-v)<Math.abs(b[1]-v))b=m;return b};
+const RHO=[['alyuminiy',2700],['po‘lat (temir)',7800],['mis',8900],['latun',8500],['qo‘rg‘oshin',11300],['shisha',2500],['qarag‘ay yog‘ochi',500],['parafin',900],['organik shisha',1200],['beton',2300],['rux',7100]];
+const CS=[['alyuminiy',920],['po‘lat (temir)',460],['mis',400],['latun',380],['qo‘rg‘oshin',140],['qalay',230],['rux',400]];
+const linfit=pts=>{const n=pts.length,sx=pts.reduce((s,p)=>s+p[0],0),sy=pts.reduce((s,p)=>s+p[1],0),sxx=pts.reduce((s,p)=>s+p[0]*p[0],0),sxy=pts.reduce((s,p)=>s+p[0]*p[1],0),d=n*sxx-sx*sx;if(n<2||!d)return null;const k=(n*sxy-sx*sy)/d;return{k,b:(sy-k*sx)/n}};
+const esat=t=>6.112*Math.exp(17.62*t/(243.12+t));
+/* Laboratoriya ishlari ro‘yxati.
+   g: [[sinf, darslikdagi mavzu]], tabs: jadvallar, p: alohida kattaliklar, res: natija */
+const LW=[
+{id:'tez',g:[[7,'12-mavzu']],t:'Notekis harakatning o‘rtacha tezligini aniqlash',lab:'motion',
+ aim:'Qiya novdan dumalayotgan sharchaning (yoki aravachaning) yo‘l qismlaridagi va butun yo‘ldagi o‘rtacha tezligini aniqlash.',
+ eq:'qiya nov yoki taxta, sharcha yoki o‘yinchoq aravacha, o‘lchov lentasi, sekundomer (telefon), belgilar uchun bo‘r yoki skotch',
+ th:'Notekis harakatda o‘rtacha tezlik butun yo‘lni shu yo‘lga ketgan butun vaqtga bo‘lib topiladi.',
+ f:'v = s / t;   v<sub>o‘r</sub> = (s₁ + s₂ + …) / (t₁ + t₂ + …)',
+ st:['Novni qiya qilib qo‘ying va yo‘lni belgilar bilan 3 ta qismga bo‘ling.','Har bir qism uzunligini o‘lchang.','Sharchani qo‘yib yuborib, har bir qismni o‘tish vaqtini o‘lchang. Har birini 2–3 marta o‘lchab, o‘rtachasini yozing.','Natijalarni jadvalga kiriting — ilova tezliklarni o‘zi hisoblaydi.'],
+ tabs:[{n:'Yo‘l qismlari',rows:['1-qism','2-qism','3-qism'],cols:[{k:'s',n:'s',u:'m'},{k:'t',n:'t',u:'s'}],cc:[{k:'v',n:'v',u:'m/s',f:o=>o.s/o.t}]}],
+ demo:{t:[[['0,4','1,2'],['0,4','0,7'],['0,4','0,5']]]},
+ res(c){const R=okRows(c,0);if(!R.length)return null;const S=R.reduce((a,o)=>a+o.s,0),T=R.reduce((a,o)=>a+o.t,0),v=S/T,am=avg(R.map(o=>o.v));
+  const up=R.length>1&&R[R.length-1].v>R[0].v;
+  return{rows:[['Butun yo‘l, s',f2(S)+' m'],['Butun vaqt, t',f2(T)+' s'],['O‘rtacha tezlik, v<sub>o‘r</sub>',f2(v)+' m/s'],['Qism tezliklarining o‘rta arifmetigi',f2(am)+' m/s']],
+   concl:(R.length>1?(up?'Sharcha tezligi yo‘l davomida ortib bordi — harakat notekis (tezlanuvchan). ':'Qismlardagi tezliklar har xil — harakat notekis. '):'')+'Butun yo‘ldagi o‘rtacha tezlik '+f2(v)+' m/s. U qism tezliklarining o‘rta arifmetigiga teng emas, chunki har bir qismga turlicha vaqt ketgan.'}}},
+{id:'zich',g:[[7,'18-mavzu']],t:'Turli shakldagi jismlarning zichligini aniqlash',lab:'archimedes',
+ aim:'To‘g‘ri geometrik shakldagi va noto‘g‘ri shakldagi jismlarning zichligini aniqlash.',
+ eq:'tarozi va toshlar, chizg‘ich, menzurka, suv, to‘g‘ri burchakli brusok, ipga bog‘langan noto‘g‘ri shakldagi jism',
+ th:'Zichlik — birlik hajmdagi modda massasi. To‘g‘ri shakldagi jism hajmi o‘lchamlari ko‘paytmasidan, noto‘g‘ri shakldagisiniki esa menzurkada siqib chiqarilgan suv hajmidan topiladi.',
+ f:'ρ = m / V;   V = a · b · c  yoki  V = V₂ − V₁;   1 g/sm³ = 1000 kg/m³',
+ st:['Brusokning massasini tarozida o‘lchang.','Uning uzunligi, eni va balandligini chizg‘ich bilan o‘lchang.','Noto‘g‘ri shakldagi jism massasini o‘lchang.','Menzurkaga suv quyib, hajmini (V₁) yozing. Jismni ipdan ushlab suvga to‘liq botiring va yangi hajmni (V₂) yozing.','Natijalarni jadvalga kiriting va zichlikni jadvaldagi qiymatlar bilan solishtiring.'],
+ tabs:[{n:'To‘g‘ri shakldagi jism',cols:[{k:'a',n:'a',u:'sm'},{k:'b',n:'b',u:'sm'},{k:'c',n:'c',u:'sm'},{k:'m',n:'m',u:'g'}],cc:[{k:'V',n:'V',u:'sm³',d:1,f:o=>o.a*o.b*o.c},{k:'r',n:'ρ',u:'kg/m³',d:0,f:o=>o.m/(o.a*o.b*o.c)*1000}]},
+  {n:'Noto‘g‘ri shakldagi jism',cols:[{k:'m',n:'m',u:'g'},{k:'v1',n:'V₁',u:'ml'},{k:'v2',n:'V₂',u:'ml'}],cc:[{k:'V',n:'V',u:'sm³',d:1,f:o=>o.v2-o.v1},{k:'r',n:'ρ',u:'kg/m³',d:0,f:o=>o.m/(o.v2-o.v1)*1000}]}],
+ demo:{t:[[['5','3','2','81']],[['78','50','60']]]},
+ res(c){const R=[...okRows(c,0).map(o=>['To‘g‘ri shakldagi jism',o.r]),...okRows(c,1).map(o=>['Noto‘g‘ri shakldagi jism',o.r])].filter(x=>isFinite(x[1])&&x[1]>0);if(!R.length)return null;
+  const rows=R.map(([n,r])=>{const m=nearest(r,RHO);return[n,f2(r,0)+' kg/m³ → '+m[0]+' ('+m[1]+' kg/m³)']});
+  return{rows,concl:'Jismlar zichligi aniqlandi va jadvaldagi eng yaqin moddalar topildi. Farq o‘lchov xatoliklari (chizg‘ich, menzurka bo‘limlari) hamda jism tarkibining aniq ma’lum emasligi bilan bog‘liq.'}}},
+{id:'tok7',g:[[7,'51-mavzu']],t:'Elektr zanjirida tok kuchi va kuchlanishni o‘lchash',lab:'circuit',share:'tok'},
+{id:'tok8',g:[[8,'14-§']],t:'Elektr zanjirini yig‘ish, uning turli qismlaridagi tok kuchi va kuchlanishni o‘lchash',lab:'circuit',share:'tok'},
+{id:'om',g:[[7,'57-mavzu'],[8,'19-§']],t:'Om qonunini o‘rganish',lab:'circuit',
+ aim:'Tok kuchining kuchlanishga bog‘liqligini o‘rganish va o‘tkazgich qarshiligini aniqlash.',
+ eq:'tok manbayi, rezistor, reostat, ampermetr, voltmetr, kalit, ulovchi simlar',
+ th:'O‘tkazgichdagi tok kuchi uning uchlaridagi kuchlanishga to‘g‘ri, qarshiligiga teskari proporsional. Ampermetr zanjirga ketma-ket, voltmetr rezistorga parallel ulanadi.',
+ f:'I = U / R   →   R = U / I',
+ st:['Zanjirni yig‘ing: manba, kalit, ampermetr, reostat va rezistor ketma-ket; voltmetr rezistorga parallel.','Reostat yordamida rezistordagi kuchlanishni bosqichma-bosqich o‘zgartiring.','Har safar kuchlanish va tok kuchini yozing.','I(U) grafigiga qarang: nuqtalar koordinata boshidan o‘tuvchi to‘g‘ri chiziq atrofida yotishi kerak.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'A'}],cc:[{k:'R',n:'R',u:'Om',d:1,f:o=>o.U/o.I}]}],
+ demo:{t:[[['1','0,21'],['2','0,40'],['3','0,61'],['4','0,79']]]},
+ res(c){const R=okRows(c,0).filter(o=>o.I>0);if(!R.length)return null;const r=avg(R.map(o=>o.R)),dev=Math.max(...R.map(o=>pct(o.R,r)));
+  return{rows:[['O‘rtacha qarshilik, R',f2(r,1)+' Om'],['Eng katta chetlanish',f2(dev,1)+' %']],
+   chart:{pts:R.map(o=>[o.U,o.I]),xl:'U, V',yl:'I, A',fn:x=>x/r,o0:1},
+   concl:'I(U) grafigi koordinata boshidan o‘tuvchi to‘g‘ri chiziqqa yaqin — tok kuchi kuchlanishga to‘g‘ri proporsional, Om qonuni bajariladi. Rezistor qarshiligi R ≈ '+f2(r,1)+' Om.'}}},
+{id:'ulash',g:[[8,'24-§']],t:'O‘tkazgichlarni ketma-ket va parallel ulashni o‘rganish',lab:'circuit',
+ aim:'Ikki rezistor ketma-ket va parallel ulanganda umumiy qarshilikni tajribada aniqlash va formula bilan solishtirish.',
+ eq:'ikki rezistor, tok manbayi, ampermetr, voltmetr, kalit, ulovchi simlar',
+ th:'Ketma-ket ulanganda tok kuchi bir xil, qarshiliklar qo‘shiladi. Parallel ulanganda kuchlanish bir xil, qarshiliklarga teskari kattaliklar qo‘shiladi.',
+ f:'Ketma-ket: R = R₁ + R₂;   parallel: 1/R = 1/R₁ + 1/R₂',
+ st:['Har bir rezistorni alohida ulab, kuchlanish va tok kuchini o‘lchang — R₁ va R₂ ni toping.','Rezistorlarni ketma-ket ulab, umumiy kuchlanish va tok kuchini o‘lchang.','So‘ng ularni parallel ulab, yana o‘lchang.','Tajribada topilgan qarshilikni formula bo‘yicha hisoblangani bilan solishtiring.'],
+ tabs:[{n:'Har bir rezistor alohida',rows:['R₁','R₂'],cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'A'}],cc:[{k:'R',n:'R',u:'Om',d:1,f:o=>o.U/o.I}]},
+  {n:'Ulanishlar',rows:['Ketma-ket','Parallel'],cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'A'}],cc:[{k:'R',n:'R tajriba',u:'Om',d:1,f:o=>o.U/o.I},{k:'Rn',n:'R formula',u:'Om',d:1,f:(o,c)=>{const a=c.T[0][0],b=c.T[0][1];if(!a||!b||!a._ok||!b._ok)return NaN;return o._i===0?a.R+b.R:a.R*b.R/(a.R+b.R)}}]}],
+ demo:{t:[[['2','0,2'],['2','0,1']],[['3','0,1'],['2','0,3']]]},
+ res(c){const R=okRows(c,1).filter(o=>isFinite(o.Rn));if(!R.length)return null;
+  return{rows:R.map(o=>[(o._i===0?'Ketma-ket':'Parallel'),f2(o.R,1)+' Om (formula: '+f2(o.Rn,1)+' Om, farq '+f2(pct(o.R,o.Rn),0)+' %)']),
+   concl:'Ketma-ket ulanganda umumiy qarshilik eng katta qarshilikdan ham katta, parallel ulanganda esa eng kichigidan ham kichik bo‘ladi. Tajriba natijalari formulalarga mos keladi.'}}},
+{id:'quv',g:[[8,'33-§']],t:'Iste’molchi (lampochka)ning elektr quvvatini aniqlash',lab:'circuit',
+ aim:'Lampochkaning quvvatini ampermetr va voltmetr yordamida aniqlash va uni lampochkadagi yozuv bilan solishtirish.',
+ eq:'lampochka patronda, tok manbayi, reostat, ampermetr, voltmetr, kalit, ulovchi simlar',
+ th:'Elektr quvvati kuchlanish bilan tok kuchining ko‘paytmasiga teng. Lampochka tolasi qiziganda uning qarshiligi ortadi.',
+ f:'P = U · I;   R = U / I',
+ st:['Lampochka sokolidagi yozuvni (nominal kuchlanish va quvvat yoki tok) yozib oling.','Zanjirni yig‘ing: voltmetr lampochkaga parallel, ampermetr ketma-ket.','Reostat bilan kuchlanishni o‘zgartirib, bir necha marta U va I ni o‘lchang. Oxirgi o‘lchov nominal kuchlanishda bo‘lsin.','Quvvatni yozuvdagi qiymat bilan solishtiring.'],
+ p:[{k:'Un',n:'Yozuvdagi kuchlanish',u:'V'},{k:'Pn',n:'Yozuvdagi quvvat',u:'Vt'}],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'A'}],cc:[{k:'P',n:'P',u:'Vt',d:2,f:o=>o.U*o.I},{k:'R',n:'R',u:'Om',d:1,f:o=>o.U/o.I}]}],
+ demo:{p:{Un:'3,5',Pn:'0,98'},t:[[['1,5','0,17'],['2,5','0,22'],['3,5','0,27']]]},
+ res(c){const R=okRows(c,0).filter(o=>o.I>0);if(!R.length)return null;let near=R[R.length-1];const Un=c.P.Un,Pn=c.P.Pn;
+  if(isFinite(Un))near=R.reduce((a,o)=>Math.abs(o.U-Un)<Math.abs(a.U-Un)?o:a,R[0]);
+  const rows=[['Quvvat (U = '+f2(near.U,1)+' V da)',f2(near.P)+' Vt']];if(isFinite(Pn))rows.push(['Yozuvdagi quvvat',f2(Pn)+' Vt (farq '+f2(pct(near.P,Pn),0)+' %)']);
+  const rUp=R.length>1&&R[R.length-1].R>R[0].R*1.05;
+  return{rows,concl:'Kuchlanish ortishi bilan lampochka quvvati ortdi. '+(rUp?'Qarshilik ham ortdi ('+f2(R[0].R,1)+' Om dan '+f2(R[R.length-1].R,1)+' Om gacha) — qizigan tolaning qarshiligi katta bo‘ladi. ':'')+'Nominal kuchlanishdagi quvvat '+f2(near.P)+' Vt.'}}},
+{id:'emag',g:[[8,'58-§']],t:'Eng oddiy elektromagnitni yig‘ish va uning ishlashini o‘rganish',lab:'magnet',
+ aim:'Elektromagnit yig‘ish va uning ta’siri o‘ramlar soni hamda tok kuchiga qanday bog‘liqligini o‘rganish.',
+ eq:'temir o‘zak (katta mix), izolyatsiyalangan sim, tok manbayi, reostat, ampermetr, kalit, mayda temir buyumlar (to‘g‘nog‘ichlar)',
+ th:'Tokli g‘altak magnit maydon hosil qiladi, temir o‘zak uni ko‘p marta kuchaytiradi. Elektromagnit ta’siri o‘ramlar soni va tok kuchi ortishi bilan kuchayadi; tok uzilsa, magnit xossasi yo‘qoladi.',
+ f:'Magnit ta’siri ~ N · I',
+ st:['Simni temir o‘zakka o‘rab, g‘altak yasang. O‘ramlar sonini yozing.','G‘altakni ampermetr, reostat va kalit orqali manbaga ulang.','Elektromagnit ko‘targan to‘g‘nog‘ichlar sonini sanang.','Avval tok kuchini, so‘ng o‘ramlar sonini o‘zgartirib, tajribani takrorlang.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'N',n:'N (o‘ram)',u:''},{k:'I',n:'I',u:'A'},{k:'n',n:'to‘g‘nog‘ich',u:'ta'}],cc:[{k:'NI',n:'N · I',u:'A',d:0,f:o=>o.N*o.I}]}],
+ demo:{t:[[['20','0,5','3'],['40','0,5','7'],['40','1,0','13'],['60','1,0','19']]]},
+ res(c){const R=okRows(c,0);if(!R.length)return null;
+  return{rows:[['Tajribalar soni',String(R.length)]],chart:{pts:R.map(o=>[o.NI,o.n]),xl:'N · I, A',yl:'to‘g‘nog‘ichlar soni'},
+   concl:'O‘ramlar soni yoki tok kuchi ortganda elektromagnit ko‘proq to‘g‘nog‘ich ko‘tardi — uning ta’siri N · I ko‘paytmasi bilan birga ortadi. Tok uzilganda to‘g‘nog‘ichlar tushib ketadi.'}}},
+{id:'cqs',g:[[9,'20-§']],t:'Qattiq jismlarning solishtirma issiqlik sig‘imini aniqlash',lab:'heatq',
+ aim:'Kalorimetr yordamida metall jismning solishtirma issiqlik sig‘imini aniqlash.',
+ eq:'kalorimetr, termometr, tarozi, ipga bog‘langan metall silindr, qaynoq suvli idish, sovuq suv',
+ th:'Issiq jism bergan issiqlik miqdori sovuq suv olgan issiqlik miqdoriga teng (kalorimetrning isishi hisobga olinmaydi).',
+ f:'c₂ m₂ (t₂ − θ) = c₁ m₁ (θ − t₁)   →   c₂ = c₁ m₁ (θ − t₁) / (m₂ (t₂ − θ));   c₁ = 4200 J/(kg·°C)',
+ st:['Kalorimetrga sovuq suv quyib, uning massasi m₁ va temperaturasi t₁ ni o‘lchang.','Metall silindr massasi m₂ ni o‘lchang va uni qaynoq suvda bir necha daqiqa ushlang (t₂ ≈ 100 °C).','Silindrni tez kalorimetrga o‘tkazing, aralashtiring va qaror topgan temperatura θ ni yozing.','Natijani jadvaldagi qiymatlar bilan solishtiring.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'m1',n:'m₁',u:'g'},{k:'t1',n:'t₁',u:'°C'},{k:'m2',n:'m₂',u:'g'},{k:'t2',n:'t₂',u:'°C'},{k:'th',n:'θ',u:'°C'}],cc:[{k:'c',n:'c₂',u:'J/(kg·°C)',d:0,f:o=>4200*o.m1*(o.th-o.t1)/(o.m2*(o.t2-o.th))}]}],
+ demo:{t:[[['150','20','100','100','30']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.c)&&o.c>0);if(!R.length)return null;const v=avg(R.map(o=>o.c)),m=nearest(v,CS);
+  return{rows:[['Solishtirma issiqlik sig‘imi',f2(v,0)+' J/(kg·°C)'],['Jadvaldagi eng yaqin modda',m[0]+' ('+m[1]+' J/(kg·°C)), farq '+f2(pct(v,m[1]),0)+' %']],
+   concl:'Jismning solishtirma issiqlik sig‘imi ≈ '+f2(v,0)+' J/(kg·°C), bu '+m[0]+'ga mos keladi. Farq issiqlikning bir qismi kalorimetr va havoga ketgani hamda silindrni o‘tkazishda sovigani bilan bog‘liq.'}}},
+{id:'aral',g:[[9,'25-§']],t:'Turli temperaturali suv aralashtirilganda issiqlik miqdorlarini taqqoslash',lab:'heatq',
+ aim:'Issiq va sovuq suv aralashtirilganda issiq suv bergan va sovuq suv olgan issiqlik miqdorlarini taqqoslash.',
+ eq:'kalorimetr, termometr, menzurka yoki tarozi, issiq va sovuq suv',
+ th:'Issiqlik almashinuvida issiq suv bergan issiqlik sovuq suv olgan issiqlikka teng bo‘lishi kerak. Amalda bir qismi idish va havoga ketadi.',
+ f:'Q<sub>berilgan</sub> = c m₁ (t₁ − θ);   Q<sub>olingan</sub> = c m₂ (θ − t₂);   c = 4200 J/(kg·°C)',
+ st:['Kalorimetrga sovuq suv quyib, massasi m₂ va temperaturasi t₂ ni yozing.','Issiq suvning massasi m₁ va temperaturasi t₁ ni o‘lchang.','Issiq suvni sovuq suvga quyib aralashtiring va aralashma temperaturasi θ ni yozing.','Ikki issiqlik miqdorini taqqoslang.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'m1',n:'m₁ issiq',u:'g'},{k:'t1',n:'t₁',u:'°C'},{k:'m2',n:'m₂ sovuq',u:'g'},{k:'t2',n:'t₂',u:'°C'},{k:'th',n:'θ',u:'°C'}],cc:[{k:'Qb',n:'Q berilgan',u:'J',d:0,f:o=>4.2*o.m1*(o.t1-o.th)},{k:'Qo',n:'Q olingan',u:'J',d:0,f:o=>4.2*o.m2*(o.th-o.t2)}]}],
+ demo:{t:[[['100','70','100','20','44']]]},
+ res(c){const R=okRows(c,0);if(!R.length)return null;const o=R[R.length-1],tn=(o.m1*o.t1+o.m2*o.t2)/(o.m1+o.m2);
+  return{rows:[['Q berilgan',f2(o.Qb,0)+' J'],['Q olingan',f2(o.Qo,0)+' J'],['Farq',f2(pct(o.Qo,o.Qb),0)+' %'],['Nazariy temperatura θ',f2(tn,1)+' °C (o‘lchangan '+f2(o.th,1)+' °C)']],
+   concl:'Issiq suv bergan va sovuq suv olgan issiqlik miqdorlari bir-biriga yaqin. '+(o.Qb>o.Qo?'Berilgan issiqlik biroz ko‘p — uning bir qismi idishni isitishga va havoga ketgan.':'Farq o‘lchov xatoliklari bilan bog‘liq.')}}},
+{id:'sirt',g:[[9,'34-§']],t:'Suyuqlikning sirt taranglik koeffitsiyentini aniqlash',lab:'',
+ aim:'Tomchilar usuli bilan suvning sirt taranglik koeffitsiyentini aniqlash.',
+ eq:'byuretka yoki tomizgich (pipetka), tarozi, kichik idish, shtangensirkul, suv',
+ th:'Tomchi uzilayotgan paytda uning og‘irligi tomizgich uchi aylanasi bo‘ylab ta’sir qilayotgan sirt taranglik kuchiga teng: m₀g = σπd. N ta tomchining massasi m bo‘lsa, bitta tomchi massasi m₀ = m / N.',
+ f:'σ = m g / (π d N)',
+ st:['Tomizgich uchining ichki diametri d ni o‘lchang.','Bo‘sh idish massasini o‘lchang.','Idishga sanab turib N ta tomchi tomizing (50–100 ta).','Suv bilan idish massasidan bo‘sh idish massasini ayirib, tomchilar massasi m ni toping.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'N',n:'N',u:'ta'},{k:'m',n:'m',u:'g'},{k:'d',n:'d',u:'mm'}],cc:[{k:'s',n:'σ',u:'N/m',d:4,f:o=>(o.m/1000)*9.8/(Math.PI*(o.d/1000)*o.N)}]}],
+ demo:{t:[[['50','2,4','2,0'],['50','2,3','2,0'],['100','4,7','2,0']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.s));if(!R.length)return null;const v=avg(R.map(o=>o.s));
+  return{rows:[['Sirt taranglik koeffitsiyenti',f2(v,4)+' N/m'],['Jadval qiymati (suv, 20 °C)','0,0730 N/m (farq '+f2(pct(v,0.073),0)+' %)']],
+   concl:'Suvning sirt taranglik koeffitsiyenti σ ≈ '+f2(v,4)+' N/m. Farq diametrni o‘lchash xatoligi, suv tozaligi va temperaturasi bilan bog‘liq.'}}},
+{id:'naml',g:[[9,'42-§']],t:'Havoning nisbiy namligini aniqlash',lab:'',
+ aim:'Psixrometr yordamida xonadagi havoning nisbiy namligini aniqlash.',
+ eq:'psixrometr (yoki ikki termometr, doka va suvli idishcha), psixrometrik jadval',
+ th:'Ho‘l termometr uchidagi suv bug‘lanib, uni sovitadi. Havo qanchalik quruq bo‘lsa, bug‘lanish shuncha tez va ikki termometr ko‘rsatkichlari farqi shuncha katta bo‘ladi. Nisbiy namlik psixrometrik jadvaldan topiladi.',
+ f:'φ = ρ / ρ₀ · 100 %;   Δt = t<sub>quruq</sub> − t<sub>ho‘l</sub>',
+ st:['Ho‘l termometr uchini doka bilan o‘rab, dokaning uchini suvga tushiring.','5–10 daqiqa kuting — ho‘l termometr ko‘rsatkichi o‘zgarmay qolsin.','Ikkala termometr ko‘rsatkichini yozing.','Δt ni toping va nisbiy namlikni psixrometrik jadvaldan aniqlang. Ilova uni psixrometrik formula bo‘yicha hisoblaydi.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'tq',n:'t quruq',u:'°C'},{k:'th',n:'t ho‘l',u:'°C'}],cc:[{k:'dt',n:'Δt',u:'°C',d:1,f:o=>o.tq-o.th},{k:'phi',n:'φ',u:'%',d:0,f:o=>{const e=esat(o.th)-0.000662*1013*(o.tq-o.th);return Math.max(0,Math.min(100,e/esat(o.tq)*100))}}]}],
+ demo:{t:[[['22','17'],['24','18']]]},
+ res(c){const R=okRows(c,0).filter(o=>o.dt>=0);if(!R.length)return null;const v=avg(R.map(o=>o.phi));
+  return{rows:[['Nisbiy namlik',f2(v,0)+' %']],
+   concl:'Xonadagi havoning nisbiy namligi ≈ '+f2(v,0)+' %. '+(v<40?'Havo quruq — inson uchun qulay namlik 40–60 %.':v>60?'Havo nam — inson uchun qulay namlik 40–60 %.':'Bu inson uchun qulay namlik (40–60 %).'),
+   note:'Psixrometrik formula bo‘yicha hisoblangan; darslikdagi jadval qiymatidan 1–2 % farq qilishi mumkin.'}}},
+{id:'otish',g:[[10,'8-mavzu']],t:'Gorizontga qiya otilgan jism harakatini o‘rganish',lab:'projectile',
+ aim:'Qiya otilgan jismning uchish uzoqligi otish burchagiga qanday bog‘liqligini o‘rganish va boshlang‘ich tezlikni aniqlash.',
+ eq:'ballistik to‘pponcha yoki prujinali otgich, transportir, o‘lchov lentasi, oq va nusxa ko‘chirish qog‘ozi',
+ th:'Havo qarshiligi hisobga olinmasa, otilgan balandlikka qaytib tushgan jismning uchish uzoqligi L = v₀² sin2α / g bo‘ladi. Eng katta uzoqlik α = 45° da olinadi.',
+ f:'L = v₀² sin2α / g   →   v₀ = √(g L / sin2α)',
+ st:['Otgichni stol sathida o‘rnating va burchakni transportir bilan 15° ga qo‘ying.','Tushish joyiga oq va nusxa ko‘chirish qog‘ozini qo‘ying, 3 marta oting va o‘rtacha uzoqlik L ni yozing.','Tajribani 30°, 45°, 60°, 75° burchaklarda takrorlang.','Qaysi burchakda uzoqlik eng katta ekanini va v₀ bir xil chiqishini tekshiring.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'a',n:'α',u:'°'},{k:'L',n:'L',u:'m'}],cc:[{k:'v',n:'v₀',u:'m/s',d:2,f:o=>Math.sqrt(9.8*o.L/Math.sin(2*o.a*Math.PI/180))}]}],
+ demo:{t:[[['15','1,20'],['30','2,10'],['45','2,42'],['60','2,05'],['75','1,22']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.v));if(!R.length)return null;const v=avg(R.map(o=>o.v)),mx=R.reduce((a,o)=>o.L>a.L?o:a,R[0]);
+  return{rows:[['O‘rtacha boshlang‘ich tezlik, v₀',f2(v)+' m/s'],['Eng katta uzoqlik',f2(mx.L)+' m (α = '+f2(mx.a,0)+'°)']],
+   chart:{pts:R.map(o=>[o.a,o.L]),xl:'α, °',yl:'L, m',fn:x=>v*v*Math.sin(2*x*Math.PI/180)/9.8,x0:0,x1:90},
+   concl:'Uchish uzoqligi burchak 45° ga yaqinlashganda ortib, keyin kamaydi; eng katta uzoqlik α ≈ '+f2(mx.a,0)+'° da. Turli burchaklarda hisoblangan v₀ bir-biriga yaqin (≈ '+f2(v)+' m/s) — L = v₀² sin2α / g formulasi tasdiqlandi. 15° va 75° da uzoqliklar deyarli teng.'}}},
+{id:'fik',g:[[10,'15-mavzu']],t:'Qiya tekislikda foydali ish koeffitsiyentini aniqlash',lab:'incline',
+ aim:'Yukni qiya tekislik bo‘ylab tekis ko‘tarishda foydali ish koeffitsiyentini aniqlash va uning qiyalikka bog‘liqligini o‘rganish.',
+ eq:'qiya taxta, shtativ, brusok (yuk), dinamometr, o‘lchov lentasi, tarozi',
+ th:'Foydali ish — yukni h balandlikka ko‘tarish ishi. To‘liq ish — dinamometr kuchining l yo‘ldagi ishi. Ishqalanish tufayli FIK doim 100 % dan kichik.',
+ f:'η = A<sub>f</sub> / A<sub>t</sub> · 100 % = m g h / (F l) · 100 %',
+ st:['Brusok massasini o‘lchang.','Taxtani qiya qilib qo‘ying, uning uzunligi l va ko‘tarilish balandligi h ni o‘lchang.','Brusokni dinamometr bilan taxta bo‘ylab tekis torting va F kuchni yozing.','Tajribani turli balandliklarda takrorlang.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'m',n:'m',u:'kg'},{k:'h',n:'h',u:'m'},{k:'F',n:'F',u:'N'},{k:'l',n:'l',u:'m'}],cc:[{k:'Af',n:'A f',u:'J',d:2,f:o=>o.m*9.8*o.h},{k:'At',n:'A t',u:'J',d:2,f:o=>o.F*o.l},{k:'e',n:'η',u:'%',d:0,f:o=>o.m*9.8*o.h/(o.F*o.l)*100}]}],
+ demo:{t:[[['0,5','0,2','2,0','0,8'],['0,5','0,3','2,4','0,8'],['0,5','0,4','2,8','0,8']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.e));if(!R.length)return null;const up=R.length>1&&R[R.length-1].e>R[0].e&&R[R.length-1].h>R[0].h;
+  return{rows:R.map(o=>['h = '+f2(o.h)+' m',f2(o.e,0)+' %']),
+   concl:'Qiya tekislikning FIK 100 % dan kichik — ishning bir qismi ishqalanishni yengishga sarflanadi. '+(up?'Qiyalik ortganda FIK ham ortdi.':'')}}},
+{id:'gmay',g:[[10,'24-mavzu']],t:'Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash',lab:'pendulum',
+ aim:'Matematik mayatnikning tebranish davrini o‘lchab, erkin tushish tezlanishini aniqlash.',
+ eq:'shtativ, uzun ipga osilgan og‘ir sharcha, o‘lchov lentasi, sekundomer',
+ th:'Kichik og‘ishlarda matematik mayatnikning tebranish davri faqat ip uzunligi va erkin tushish tezlanishiga bog‘liq.',
+ f:'T = 2π√(l / g)   →   g = 4π² l / T²;   T = t / N',
+ st:['Ip uzunligi l ni osilish nuqtasidan sharcha markazigacha o‘lchang.','Sharchani 5–10° ga og‘dirib qo‘yib yuboring.','N = 20–30 ta to‘liq tebranish vaqti t ni o‘lchang.','Tajribani boshqa ip uzunliklarida takrorlang.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'l',n:'l',u:'m'},{k:'N',n:'N',u:'ta'},{k:'t',n:'t',u:'s'}],cc:[{k:'T',n:'T',u:'s',d:3,f:o=>o.t/o.N},{k:'g',n:'g',u:'m/s²',d:2,f:o=>4*Math.PI*Math.PI*o.l/Math.pow(o.t/o.N,2)}]}],
+ demo:{t:[[['1,00','20','40,1'],['0,80','20','35,9'],['0,50','20','28,4']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.g));if(!R.length)return null;const v=avg(R.map(o=>o.g));
+  return{rows:[['Erkin tushish tezlanishi, g',f2(v)+' m/s²'],['Jadval qiymati','9,81 m/s² (farq '+f2(pct(v,9.81),1)+' %)']],
+   chart:{pts:R.map(o=>[o.l,o.T*o.T]),xl:'l, m',yl:'T², s²',fn:x=>4*Math.PI*Math.PI*x/v,o0:1},
+   concl:'Erkin tushish tezlanishi g ≈ '+f2(v)+' m/s². T² ning l ga bog‘liqlik grafigi to‘g‘ri chiziq — davr ip uzunligining kvadrat ildiziga proporsional. Farq vaqtni qo‘lda o‘lchash xatoligi bilan bog‘liq.'}}},
+{id:'eyuk',g:[[10,'40-mavzu']],t:'Tok manbayining EYuK va ichki qarshiligini aniqlash',lab:'circuit',
+ aim:'Tashqi qarshilikni o‘zgartirib kuchlanish va tok kuchini o‘lchash orqali tok manbayining EYuK va ichki qarshiligini aniqlash.',
+ eq:'tok manbayi (batareya), reostat, ampermetr, voltmetr, kalit, ulovchi simlar',
+ th:'To‘liq zanjir uchun Om qonunidan manba qisqichlaridagi kuchlanish tok kuchi ortishi bilan chiziqli kamayadi. U(I) grafigi U o‘qini ℰ nuqtada kesadi, qiyaligi esa ichki qarshilikni beradi.',
+ f:'U = ℰ − I r   →   r = (U₁ − U₂) / (I₂ − I₁),   ℰ = U₁ + I₁ r',
+ st:['Zanjirni yig‘ing: manba, kalit, ampermetr va reostat ketma-ket; voltmetr manba qisqichlariga parallel.','Reostat qarshiligini o‘zgartirib, kamida 3–4 ta holatda U va I ni yozing.','Ilova U(I) nuqtalari orqali to‘g‘ri chiziq o‘tkazib, ℰ va r ni topadi.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'A'}],cc:[]}],
+ demo:{t:[[['4,2','0,2'],['3,9','0,5'],['3,6','0,8'],['3,3','1,1']]]},
+ res(c){const R=okRows(c,0);if(R.length<2)return null;const L=linfit(R.map(o=>[o.I,o.U]));if(!L)return null;const E=L.b,r=-L.k;
+  return{rows:[['EYuK, ℰ',f2(E)+' V'],['Ichki qarshilik, r',f2(r)+' Om'],['Qisqa tutashuv toki, ℰ / r',f2(E/r)+' A']],
+   chart:{pts:R.map(o=>[o.I,o.U]),xl:'I, A',yl:'U, V',fn:x=>E-r*x,x0:0},
+   concl:'Tok kuchi ortishi bilan manba qisqichlaridagi kuchlanish chiziqli kamaydi. Manba EYuK ℰ ≈ '+f2(E)+' V, ichki qarshiligi r ≈ '+f2(r)+' Om.'}}},
+{id:'diod',g:[[10,'45-mavzu']],t:'Yarimo‘tkazgichli diodning volt-amper xarakteristikasini o‘rganish',lab:'',
+ aim:'Diod orqali o‘tayotgan tokning kuchlanishga bog‘liqligini to‘g‘ri va teskari ulanishda o‘rganish.',
+ eq:'yarimo‘tkazgichli diod, tok manbayi, potensiometr (reostat), milliampermetr, mikroampermetr, voltmetr, ulovchi simlar',
+ th:'To‘g‘ri ulanishda ma’lum kuchlanishdan keyin (kremniyli diod uchun ≈ 0,6–0,7 V) tok tez ortadi. Teskari ulanishda tok juda kichik — diod tokni bir tomonga o‘tkazadi.',
+ f:'R = U / I (har bir nuqtada)',
+ st:['Diodni to‘g‘ri yo‘nalishda ulab, kuchlanishni 0 dan asta oshiring va tok kuchini yozing.','Diodni teskari ulab, kuchlanishni oshiring va mikroampermetr ko‘rsatkichini yozing (mikroamperni mA ga aylantiring: 1 mkA = 0,001 mA).','Jadvalga kuchlanish va tokning qiymatlarini (teskari ulanishda ham musbat son bilan) yozing — grafikda teskari tarmoq chapda chiziladi.'],
+ tabs:[{n:'To‘g‘ri ulanish',cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'mA'}],cc:[{k:'R',n:'R',u:'Om',d:0,f:o=>o.I>0?o.U/(o.I/1000):NaN}]},
+  {n:'Teskari ulanish',cols:[{k:'U',n:'U',u:'V'},{k:'I',n:'I',u:'mA'}],cc:[{k:'R',n:'R',u:'kOm',d:0,f:o=>o.I>0?o.U/o.I:NaN}]}],
+ demo:{t:[[['0,3','0,01'],['0,5','0,4'],['0,6','3'],['0,65','8'],['0,7','20']],[['1','0,001'],['3','0,001'],['5','0,002']]]},
+ res(c){const F=okRows(c,0),B=okRows(c,1);if(!F.length)return null;const th=F.find(o=>o.I>=1);
+  const rows=[['Tok keskin orta boshlagan kuchlanish',th?'≈ '+f2(th.U)+' V':'—']];if(F.length&&B.length)rows.push(['To‘g‘ri / teskari tok nisbati','≈ '+fmt(Math.max(...F.map(o=>o.I))/Math.max(...B.map(o=>o.I),1e-9))+' marta']);
+  return{rows,chart:{pts:[...F.map(o=>[o.U,o.I]),...B.map(o=>[-o.U,-o.I])],xl:'U, V',yl:'I, mA',join:1},
+   concl:'Diodning volt-amper xarakteristikasi chiziqli emas: to‘g‘ri ulanishda '+(th?'≈ '+f2(th.U)+' V dan':'ma’lum kuchlanishdan')+' keyin tok tez ortadi, teskari ulanishda esa tok juda kichik. Diod tokni faqat bir yo‘nalishda yaxshi o‘tkazadi.'}}},
+{id:'rez',g:[[11,'19-mavzu']],t:'O‘zgaruvchan tok zanjirida rezonans hodisasini o‘rganish',lab:'',
+ aim:'Ketma-ket ulangan g‘altak va kondensatorli zanjirda tok kuchining chastotaga bog‘liqligini o‘rganish va rezonans chastotasini aniqlash.',
+ eq:'tovush generatori, g‘altak, kondensator, rezistor, o‘zgaruvchan tok ampermetri (yoki ossillograf), ulovchi simlar',
+ th:'Ketma-ket RLC zanjirda induktiv va sig‘im qarshiliklari tenglashganda (X<sub>L</sub> = X<sub>C</sub>) zanjirning to‘liq qarshiligi eng kichik, tok kuchi esa eng katta bo‘ladi — bu rezonans.',
+ f:'ν₀ = 1 / (2π√(LC))',
+ st:['G‘altak induktivligi L va kondensator sig‘imi C ni yozing.','Generator chastotasini bosqichma-bosqich o‘zgartirib, har safar tok kuchini yozing.','Tok eng katta bo‘lgan chastota atrofida o‘lchovlarni tez-tez oling.','Tajribadagi rezonans chastotasini formula bilan solishtiring.'],
+ p:[{k:'L',n:'Induktivlik L',u:'mGn'},{k:'C',n:'Sig‘im C',u:'mkF'}],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'nu',n:'ν',u:'Gs'},{k:'I',n:'I',u:'mA'}],cc:[]}],
+ demo:{p:{L:'100',C:'1'},t:[[['200','6'],['300','11'],['400','22'],['450','33'],['500','40'],['550','34'],['600','25'],['800','12']]]},
+ res(c){const R=okRows(c,0);if(!R.length)return null;const pk=R.reduce((a,o)=>o.I>a.I?o:a,R[0]),L=c.P.L,C=c.P.C;
+  const n0=(isFinite(L)&&isFinite(C)&&L>0&&C>0)?1/(2*Math.PI*Math.sqrt(L/1000*C/1e6)):NaN;
+  const rows=[['Tajribadagi rezonans chastotasi',f2(pk.nu,0)+' Gs (I = '+f2(pk.I,1)+' mA)']];if(isFinite(n0))rows.push(['Formula bo‘yicha ν₀',f2(n0,0)+' Gs (farq '+f2(pct(pk.nu,n0),0)+' %)']);
+  return{rows,chart:{pts:R.map(o=>[o.nu,o.I]),xl:'ν, Gs',yl:'I, mA',join:1},
+   concl:'Chastota ortganda tok kuchi avval ortib, '+f2(pk.nu,0)+' Gs atrofida eng katta qiymatga erishdi, so‘ng kamaydi — bu rezonans hodisasi.'+(isFinite(n0)?' Formula bo‘yicha hisoblangan ν₀ ≈ '+f2(n0,0)+' Gs tajribaga yaqin.':'')}}},
+{id:'difr',g:[[11,'26-mavzu']],t:'Difraksion panjara yordamida yorug‘lik to‘lqin uzunligini aniqlash',lab:'waves',
+ aim:'Difraksion panjara yordamida yorug‘lik to‘lqin uzunligini aniqlash.',
+ eq:'difraksion panjara (1 mm da 50 yoki 100 ta shtrix), lazer ko‘rsatkich yoki yorug‘lik manbayi, shkalali ekran, chizg‘ich',
+ th:'Panjara davri d bo‘lsa, k-tartibli maksimum kuzatiladigan burchak φ uchun d sinφ = kλ. Burchak ekrandagi masofalardan topiladi.',
+ f:'λ = d · sinφ / k;   sinφ = a / √(a² + L²);   d = 1 mm / N',
+ st:['Panjarani lazer nuriga tik qo‘ying, ekranni undan L masofada joylashtiring.','Ekranda markaziy maksimumdan k-tartibli maksimumgacha bo‘lgan masofa a ni o‘lchang.','Tajribani turli k va L larda takrorlang.','Panjaradagi 1 mm ga to‘g‘ri keladigan shtrixlar soni N ni yozing.'],
+ p:[{k:'N',n:'Shtrixlar soni (1 mm da)',u:'ta'}],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'k',n:'k',u:''},{k:'a',n:'a',u:'sm'},{k:'L',n:'L',u:'sm'}],cc:[{k:'lam',n:'λ',u:'nm',d:0,f:(o,c)=>{const N=c.P.N;if(!(N>0))return NaN;return (1e6/N)*(o.a/Math.sqrt(o.a*o.a+o.L*o.L))/o.k}}]}],
+ demo:{p:{N:'100'},t:[[['1','3,3','50'],['2','6,5','50'],['1','6,5','100']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.lam));if(!R.length)return null;const v=avg(R.map(o=>o.lam));
+  const col=v<450?'binafsha–ko‘k':v<495?'ko‘k':v<570?'yashil':v<590?'sariq':v<620?'zarg‘aldoq':'qizil';
+  return{rows:[['To‘lqin uzunligi, λ',f2(v,0)+' nm'],['Rang',col]],
+   concl:'Yorug‘lik to‘lqin uzunligi λ ≈ '+f2(v,0)+' nm — bu '+col+' rangga mos keladi (ko‘rinadigan yorug‘lik 380–760 nm). Qizil lazer ko‘rsatkichlarda odatda ≈ 650 nm, yashilda ≈ 532 nm.'}}},
+{id:'yor',g:[[11,'31-mavzu']],t:'Yoritilganlikning yorug‘lik kuchiga bog‘liqligi',lab:'',
+ aim:'Yoritilganlik yorug‘lik manbayining yorug‘lik kuchiga va masofaga qanday bog‘liqligini o‘rganish.',
+ eq:'bir xil lampochkalar (1–4 ta), luksmetr, o‘lchov lentasi',
+ th:'Nuqtaviy manba hosil qilgan yoritilganlik yorug‘lik kuchiga to‘g‘ri, masofa kvadratiga teskari proporsional (nurlar sirtga tik tushganda).',
+ f:'E = I / r²   →   bitta lampochka yorug‘lik kuchi I₁ = E · r² / n',
+ st:['Luksmetrni lampochkadan r masofada, nurlarga tik qo‘ying.','Bitta, so‘ng ikkita, uchta lampochkani yoqib, yoritilganlikni o‘lchang (r o‘zgarmas).','Bitta lampochka bilan masofani o‘zgartirib, o‘lchovlarni takrorlang.','Barcha tajribalarda E · r² / n deyarli bir xil chiqishini tekshiring.'],
+ tabs:[{n:'O‘lchovlar',cols:[{k:'n',n:'n (lampochka)',u:'ta'},{k:'r',n:'r',u:'m'},{k:'E',n:'E',u:'lk'}],cc:[{k:'I1',n:'E·r²/n',u:'kd',d:1,f:o=>o.E*o.r*o.r/o.n}]}],
+ demo:{t:[[['1','1','40'],['2','1','81'],['3','1','118'],['1','0,5','162'],['1','2','10']]]},
+ res(c){const R=okRows(c,0).filter(o=>isFinite(o.I1));if(!R.length)return null;const v=avg(R.map(o=>o.I1)),dev=Math.max(...R.map(o=>pct(o.I1,v)));
+  return{rows:[['Bitta lampochka yorug‘lik kuchi, I₁',f2(v,1)+' '+uu('kd')],['Eng katta chetlanish',f2(dev,0)+' %']],
+   concl:'Lampochkalar soni ortganda yoritilganlik proporsional ravishda ortdi, masofa 2 marta ortganda esa ≈ 4 marta kamaydi. E · r² / n deyarli o‘zgarmas — E = I / r² qonuni tasdiqlandi.'}}}];
+/* umumiy jadvalli ish (7- va 8-sinf) */
+{const T={aim:'Ketma-ket ulangan zanjirning turli qismlarida tok kuchi va kuchlanishni o‘lchash hamda ular orasidagi bog‘lanishni aniqlash.',
+ eq:'tok manbayi, ikki lampochka yoki rezistor, kalit, ampermetr, voltmetr, ulovchi simlar',
+ th:'Ketma-ket ulanganda zanjirning hamma qismida tok kuchi bir xil, umumiy kuchlanish esa qismlardagi kuchlanishlar yig‘indisiga teng. Ampermetr zanjirga ketma-ket, voltmetr esa o‘lchanayotgan qismga parallel ulanadi.',
+ f:'I = I₁ = I₂;   U = U₁ + U₂',
+ st:['Manba, kalit va ikki lampochkani ketma-ket ulab, zanjir yig‘ing.','Ampermetrni zanjirning uch xil joyiga navbat bilan ulab, tok kuchini o‘lchang.','Voltmetr bilan har bir lampochkadagi va ikkalasidagi umumiy kuchlanishni o‘lchang.','Natijalarni taqqoslang.'],
+ tabs:[{n:'Tok kuchi (uch nuqtada)',cols:[{k:'a',n:'I₁',u:'A'},{k:'b',n:'I₂',u:'A'},{k:'c',n:'I₃',u:'A'}],cc:[{k:'d',n:'farq',u:'%',d:0,f:o=>(Math.max(o.a,o.b,o.c)-Math.min(o.a,o.b,o.c))/Math.max(o.a,o.b,o.c)*100}]},
+  {n:'Kuchlanish',cols:[{k:'u1',n:'U₁',u:'V'},{k:'u2',n:'U₂',u:'V'},{k:'u',n:'U umumiy',u:'V'}],cc:[{k:'s',n:'U₁ + U₂',u:'V',d:2,f:o=>o.u1+o.u2},{k:'d',n:'farq',u:'%',d:0,f:o=>pct(o.u1+o.u2,o.u)}]}],
+ demo:{t:[[['0,30','0,30','0,29']],[['1,8','2,6','4,5']]]},
+ res(c){const A=okRows(c,0),B=okRows(c,1);if(!A.length&&!B.length)return null;const rows=[];
+  if(A.length)rows.push(['Tok kuchlari farqi',f2(avg(A.map(o=>o.d)),0)+' %']);if(B.length)rows.push(['U₁ + U₂ va U farqi',f2(avg(B.map(o=>o.d)),0)+' %']);
+  return{rows,concl:'Ketma-ket zanjirning turli nuqtalarida tok kuchi deyarli bir xil chiqdi, umumiy kuchlanish esa qismlardagi kuchlanishlar yig‘indisiga teng. Kichik farqlar asboblar aniqligi bilan bog‘liq.'}}};
+ LW.forEach(w=>{if(w.share==='tok')Object.assign(w,T,{aim:w.aim||T.aim})});}
+const LWB={};LW.forEach(w=>LWB[w.id]=w);
+let lwCur=null,lwS={};
+try{lwS=JSON.parse(localStorage.getItem('koinot-lw')||'{}')||{}}catch(e){lwS={}}
+const lwSave=()=>{try{localStorage.setItem('koinot-lw',JSON.stringify(lwS))}catch(e){}};
+function lwSt(id){const L=LWB[id];let s=lwS[id];
+  if(!s||!s.t||s.t.length!==L.tabs.length){s={t:L.tabs.map((tb,i)=>Array.from({length:(tb.rows||[]).length||Math.max(3,((L.demo.t[i]||[]).length))},()=>tb.cols.map(()=>''))),p:{}};lwS[id]=s}
+  return s}
+function lwCtx(L,s){const T=L.tabs.map((tb,i)=>s.t[i].map((row,ri)=>{const o={_i:ri};let ok=true;tb.cols.forEach((c,ci)=>{const v=pn(row[ci]);o[c.k]=v;if(!isFinite(v))ok=false});o._ok=ok;return o}));
+  const P={};(L.p||[]).forEach(p=>P[p.k]=pn(s.p[p.k]));const c={T,P};
+  L.tabs.forEach((tb,i)=>T[i].forEach(o=>(tb.cc||[]).forEach(cc=>{let v=NaN;if(o._ok){try{v=cc.f(o,c)}catch(e){}}o[cc.k]=v})));return c}
+const lwGrades=w=>w.g.map(g=>g[0]+'-sinf · '+g[1]).join(', ');
+function lwList(){
+  let h=inote('O‘zbekiston maktab darsliklaridagi (2026/2027 o‘quv yili) laboratoriya ishlari. Ishni tanlang, o‘lchov natijalarini kiriting — ilova hisoblab, xulosa va hisobot tayyorlaydi.');
+  for(const gr of [7,8,9,10,11]){const W=LW.filter(w=>w.g.some(g=>g[0]===gr));if(!W.length)continue;
+    h+=ih3(gr+'-sinf')+W.map(w=>{const g=w.g.find(x=>x[0]===gr);return'<button type="button" class="lwi" data-lw="'+w.id+'"><b>'+w.t+'</b><span>'+g[1]+(lwS[w.id]&&lwS[w.id].done?' · ✅':'')+'</span></button>'}).join('')}
+  return h+inote('Darslik nashriga qarab mavzu raqamlari farq qilishi mumkin.');
+}
+function lwCell(L,i,o,cc){const v=o[cc.k];return isFinite(v)?f2(v,cc.d==null?2:cc.d):'—'}
+function lwTables(L,s,c){return L.tabs.map((tb,i)=>{
+  const head='<tr>'+(tb.rows?'<th></th>':'<th>№</th>')+tb.cols.map(cl=>'<th>'+cl.n+(cl.u?'<small>'+uu(cl.u)+'</small>':'')+'</th>').join('')+(tb.cc||[]).map(cc=>'<th class="cc">'+cc.n+(cc.u?'<small>'+uu(cc.u)+'</small>':'')+'</th>').join('')+'</tr>';
+  const body=s.t[i].map((row,ri)=>'<tr><td class="rl">'+(tb.rows?tb.rows[ri]:ri+1)+'</td>'+tb.cols.map((cl,ci)=>'<td><input type="text" inputmode="decimal" autocomplete="off" data-t="'+i+'" data-r="'+ri+'" data-c="'+ci+'" value="'+(row[ci]||'').replace(/"/g,'')+'" aria-label="'+cl.n+'"></td>').join('')+(tb.cc||[]).map(cc=>'<td class="cc" data-cv="'+i+'-'+ri+'-'+cc.k+'">'+lwCell(L,i,c.T[i][ri],cc)+'</td>').join('')+'</tr>').join('');
+  return'<div class="ic lwt"><b class="lwtn">📊 '+tb.n+'</b><div class="lwsc"><table>'+head+body+'</table></div>'+(tb.rows?'':'<button type="button" class="icb lwadd" data-add="'+i+'">＋ Qator qo‘shish</button>')+'</div>'}).join('')}
+function lwChart(ch){const P=ch.pts.filter(p=>isFinite(p[0])&&isFinite(p[1]));if(!P.length)return'';
+  const W=320,H=200,l=44,r=10,t=10,b=34;let xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  let x0=Math.min(...xs,ch.x0!=null?ch.x0:Infinity,ch.o0?0:Infinity),x1=Math.max(...xs,ch.x1!=null?ch.x1:-Infinity),y0=Math.min(...ys,ch.o0?0:Infinity,0),y1=Math.max(...ys);
+  let fp=[];if(ch.fn){for(let i=0;i<=60;i++){const x=x0+(x1-x0)*i/60,y=ch.fn(x);if(isFinite(y))fp.push([x,y])}y1=Math.max(y1,...fp.map(p=>p[1]));y0=Math.min(y0,...fp.map(p=>p[1]))}
+  if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;const px=x=>l+(x-x0)/(x1-x0)*(W-l-r),py=y=>H-b-(y-y0)/(y1-y0)*(H-t-b);
+  const tk=(a,z)=>{const s=Math.pow(10,Math.floor(Math.log10((z-a)/4)));const st=[1,2,5,10].map(m=>m*s).find(v=>(z-a)/v<=5);const o=[];for(let v=Math.ceil(a/st)*st;v<=z+1e-9;v+=st)o.push(+v.toFixed(10));return o};
+  const lab=v=>String(+v.toPrecision(4)).replace('.',',');
+  let g='<svg class="lwch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik">';
+  tk(x0,x1).forEach(v=>{g+='<line x1="'+px(v)+'" x2="'+px(v)+'" y1="'+t+'" y2="'+(H-b)+'" class="gr"/><text x="'+px(v)+'" y="'+(H-b+13)+'" text-anchor="middle">'+lab(v)+'</text>'});
+  tk(y0,y1).forEach(v=>{g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+py(v)+'" y2="'+py(v)+'" class="gr"/><text x="'+(l-5)+'" y="'+(py(v)+3)+'" text-anchor="end">'+lab(v)+'</text>'});
+  if(x0<0&&x1>0)g+='<line x1="'+px(0)+'" x2="'+px(0)+'" y1="'+t+'" y2="'+(H-b)+'" class="ax"/>';if(y0<0&&y1>0)g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+py(0)+'" y2="'+py(0)+'" class="ax"/>';
+  if(fp.length)g+='<polyline class="fit" points="'+fp.map(p=>px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join(' ')+'"/>';
+  if(ch.join){const S=[...P].sort((a,b)=>a[0]-b[0]);g+='<polyline class="jn" points="'+S.map(p=>px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join(' ')+'"/>'}
+  P.forEach(p=>g+='<circle cx="'+px(p[0]).toFixed(1)+'" cy="'+py(p[1]).toFixed(1)+'" r="4"/>');
+  g+='<text x="'+(W-r)+'" y="'+(H-4)+'" text-anchor="end" class="al">'+ch.xl+'</text><text x="'+(l+4)+'" y="'+(t+10)+'" class="al">'+ch.yl+'</text></svg>';return g}
+function lwResHTML(L,c){let R=null;try{R=L.res(c)}catch(e){R=null}
+  if(!R)return ic('📈','Natija','','Jadvalni to‘ldiring — natija va xulosa shu yerda paydo bo‘ladi. Sinab ko‘rish uchun «🧪 Namuna ma’lumotlar» tugmasini bosing.','','');
+  return ic('📈','Natija','','',R.rows,(R.chart?'<div class="lwchw">'+lwChart(R.chart)+'</div>':'')+(R.note?'<p class="src">'+R.note+'</p>':''))
+   +ic('✍️','Xulosa','',R.concl,'','<button type="button" class="icb big" data-copy="1">📋 Hisobotni nusxalash</button><p class="src lwcm" hidden>✅ Nusxalandi — daftar yoki Telegramga joylashtiring.</p>')}
+function lwDetail(id){const L=LWB[id],s=lwSt(id),c=lwCtx(L,s);
+  let h='<button type="button" class="icb lwback" data-lwback="1">← Barcha laboratoriya ishlari</button>';
+  h+='<div class="lwhd"><span>'+lwGrades(L)+'</span><h2>'+L.t+'</h2></div>';
+  h+=ic('🎯','Ishning maqsadi','',L.aim,'','')+ic('🧰','Kerakli asboblar','',L.eq,'','');
+  h+=ic('📐','Qisqacha nazariya','',L.th,'','<p class="lwf">'+L.f+'</p>');
+  h+=ic('📝','Ishni bajarish tartibi','','','','<ol class="hst">'+L.st.map(x=>'<li>'+x+'</li>').join('')+'</ol>');
+  if(L.p)h+='<div class="ic lwt"><b class="lwtn">🔢 Berilgan kattaliklar</b>'+L.p.map(p=>'<label class="lwp"><span>'+p.n+(p.u?', '+uu(p.u):'')+'</span><input type="text" inputmode="decimal" autocomplete="off" data-pk="'+p.k+'" value="'+(s.p[p.k]||'')+'"></label>').join('')+'</div>';
+  h+=lwTables(L,s,c);
+  h+='<div class="lwact"><button type="button" class="icb" data-demo="1">🧪 Namuna ma’lumotlar</button><button type="button" class="icb" data-clr="1">🗑 Tozalash</button></div>';
+  h+='<div class="lwres">'+lwResHTML(L,c)+'</div>';
+  if(L.lab)h+=ic('🔬','Virtual laboratoriya','','Asboblar bo‘lmasa, o‘lchovlarni ilovadagi virtual tajribada bajarib, natijalarni jadvalga yozishingiz mumkin.','',lbtn(L.lab));
+  return h}
+function lwRender(){return lwCur&&LWB[lwCur]?lwDetail(lwCur):lwList()}
+function lwOpen(id){lwCur=id||null;setMode('plish');infoRender('plish')}
+function lwUpdate(P){const L=LWB[lwCur],s=lwSt(lwCur),c=lwCtx(L,s);
+  L.tabs.forEach((tb,i)=>c.T[i].forEach((o,ri)=>(tb.cc||[]).forEach(cc=>{const e=P.querySelector('[data-cv="'+i+'-'+ri+'-'+cc.k+'"]');if(e)e.textContent=lwCell(L,i,o,cc)})));
+  const r=P.querySelector('.lwres');if(r)r.innerHTML=lwResHTML(L,c)}
+function lwReport(){const L=LWB[lwCur],s=lwSt(lwCur),c=lwCtx(L,s);let R=null;try{R=L.res(c)}catch(e){}
+  const tx=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'');
+  let o='LABORATORIYA ISHI\n'+tx(L.t)+'\n('+lwGrades(L)+')\n\nMaqsad: '+tx(L.aim)+'\n\nKerakli asboblar: '+tx(L.eq)+'\n\nFormula: '+tx(L.f)+'\n';
+  if(L.p)o+='\n'+L.p.map(p=>tx(p.n)+' = '+(s.p[p.k]||'—')+' '+uu(p.u)).join('\n')+'\n';
+  L.tabs.forEach((tb,i)=>{o+='\n'+tx(tb.n)+':\n';c.T[i].forEach((r,ri)=>{if(!s.t[i][ri].some(v=>String(v).trim()))return;
+    o+=(tb.rows?tb.rows[ri]:(ri+1)+')')+' '+tb.cols.map((cl,ci)=>tx(cl.n)+' = '+(s.t[i][ri][ci]||'—')+(cl.u?' '+uu(cl.u):'')).join('; ')+((tb.cc||[]).length?' → '+(tb.cc||[]).map(cc=>tx(cc.n)+' = '+lwCell(L,i,r,cc)+(cc.u?' '+uu(cc.u):'')).join('; '):'')+'\n'})});
+  if(R){o+='\nNatija:\n'+R.rows.map(r=>'• '+tx(r[0])+': '+tx(r[1])).join('\n')+'\n\nXulosa: '+tx(R.concl)+'\n'}
+  return o}
+function lwCopy(P){const t=lwReport(),done=()=>{const m=P.querySelector('.lwcm');if(m)m.hidden=false;lwS[lwCur].done=1;lwSave()};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}a.remove();done()};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}catch(e){fb()}}
+infoPage('plish','Darslikdagi laboratoriya ishlari','O‘lchovlarni kiriting — ilova hisoblab, hisobot tayyorlaydi',[['📋 Laboratoriya ishlari',lwRender]]);
+INFO.plish.click=(e,P)=>{
+  const w=e.target.closest('[data-lw]');if(w){lwCur=w.dataset.lw;infoRender('plish');return}
+  if(e.target.closest('[data-lwback]')){lwCur=null;infoRender('plish');return}
+  if(!lwCur)return;const L=LWB[lwCur],s=lwSt(lwCur);
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;s.t[i].push(L.tabs[i].cols.map(()=>''));lwSave();const y=P.scrollTop;infoRender('plish');P.scrollTop=y;return}
+  if(e.target.closest('[data-demo]')){const D=L.demo;s.t=L.tabs.map((tb,i)=>{const d=(D.t[i]||[]).map(r=>r.slice());const n=(tb.rows||[]).length||Math.max(3,d.length);while(d.length<n)d.push(tb.cols.map(()=>''));return d});s.p=Object.assign({},D.p||{});lwSave();const y=P.scrollTop;infoRender('plish');P.scrollTop=y;return}
+  if(e.target.closest('[data-clr]')){delete lwS[lwCur];lwSave();const y=P.scrollTop;infoRender('plish');P.scrollTop=y;return}
+  if(e.target.closest('[data-copy]')){lwCopy(P);return}
+};
+$('P_plish').addEventListener('input',e=>{const t=e.target;if(!lwCur||t.tagName!=='INPUT')return;const s=lwSt(lwCur);
+  if(t.dataset.pk)s.p[t.dataset.pk]=t.value;else if(t.dataset.t!=null)s.t[+t.dataset.t][+t.dataset.r][+t.dataset.c]=t.value;else return;
+  lwSave();lwUpdate($('P_plish'))});
+function lwDlg(){
+  const head='<h3>📋 Darslikdagi laboratoriya ishlari</h3><div class="lgrid">';
+  if(labSinf==='all')return head+'<button type="button" data-lw="">📋 Barcha laboratoriya ishlari<span>7–11-sinf darsliklaridagi 21 ta ish: o‘lchovlarni kiriting, ilova hisoblab, hisobot tayyorlaydi</span></button></div>';
+  const W=LW.filter(w=>w.g.some(g=>String(g[0])===labSinf));if(!W.length)return'';
+  return head+W.map(w=>{const g=w.g.find(x=>String(x[0])===labSinf);return'<button type="button" data-lw="'+w.id+'">'+w.t+'<span>'+g[1]+' · hisoblash va hisobot</span></button>'}).join('')+'</div>';
+}
+
+LAB2D.push(...Object.keys(INFO));PHYS.push('pbilim','plish');{const A=['acal','amars','aexo','arock','amyth'];ASTRO.push(...A);ASTRO2.push(...A);}
 
 /* barcha tajribalar ro‘yxati */
 const LDESC={atom:'Bor modeli, sathlar, elementlar',emspec:'Radiodan gamma nurlargacha',motion:'Tezlik, yo‘l va grafiklar',gravity:'Sayyoralarda erkin tushish',projectile:'Burchak ostida otilgan jism',pendulum:'Tebranish davri',spring:'Guk qonuni',incline:'Kuchlar va ishqalanish',lever:'Kuch momentlari muvozanati',collision:'Impulsning saqlanishi',energy:'Eₚ ↔ Eₖ almashinuvi',archimedes:'Suzadimi, cho‘kadimi',press:'Paskal qonuni',launch:'Birinchi va ikkinchi kosmik tezlik',heatq:'Q = c·m·Δt',states:'Muz → suv → bug‘',gas:'p, V va T bog‘lanishi',coulomb:'Zaryadlar va maydon chiziqlari',circuit:'Om qonuni, ulash usullari',capacitor:'Zaryadlash va razryadlash',magnet:'Yerning magnit maydoni',induction:'Magnit va g‘altak',transformer:'Kuchlanishni o‘zgartirish',mirror:'Qaytish qonuni, tasvir',refraction:'Sinish, to‘liq ichki qaytish',lens:'Tasvir yasash',prism:'Yorug‘lik dispersiyasi',sound:'Chastota va amplituda',waves:'Kuchayish va so‘nish',photo:'Eynshteyn tenglamasi',decay:'Yarim yemirilish davri',layers:'Yer qatlamlari kesimi'};
@@ -4391,7 +4753,7 @@ const LDESC={atom:'Bor modeli, sathlar, elementlar',emspec:'Radiodan gamma nurla
 const SINF={atom:[11],emspec:[11],motion:[7,10],gravity:[10],projectile:[10],pendulum:[10],spring:[7,10],incline:[10],lever:[10],collision:[10],energy:[7,10],archimedes:[7],press:[7],launch:[10],heatq:[7,9],states:[7,9],gas:[9],coulomb:[7,8,10],circuit:[7,8,10],capacitor:[8,10],magnet:[8,11],induction:[11],transformer:[11],mirror:[7],refraction:[7],lens:[7],prism:[11],sound:[10],waves:[11],photo:[11],decay:[11],layers:[]};
 const SINFX={7:[['eclipse','Quyosh va Oy tutilishi','Astronomiya bo‘limidan']]};
 let labSinf='all';try{const v=localStorage.getItem('koinot-sinf');if(v)labSinf=v}catch(e){}
-function inSinf(k){return k==='formulas'||k==='pbilim'||labSinf==='all'||(SINF[k]||[]).includes(+labSinf)}
+function inSinf(k){return k==='formulas'||k==='pbilim'||k==='plish'||labSinf==='all'||(SINF[k]||[]).includes(+labSinf)}
 function applySinf(){if(mode==='formulas'&&!fQ&&$('P_formulas').dataset.built)fRender();const kids=[...$('physNav').children];let lab=null,any=false;
   const flush=()=>{if(lab)lab.hidden=!any||labSinf!=='all'};
   for(const e of kids){if(e.tagName==='I'){flush();lab=e;any=false}else if(e.dataset.p){e.hidden=!inSinf(e.dataset.p);if(!e.hidden)any=true}}flush();
@@ -4403,9 +4765,9 @@ function openLabDlg(){
   let buf='',lab='';const flush=()=>{if(buf){h+='<h3>'+lab+'</h3><div class="lgrid">'+buf+'</div>'}buf=''};
   for(const e of $('physNav').children){if(e.tagName==='I'){flush();lab=e.textContent}else if(e.dataset.p&&e.dataset.p!=='formulas'&&e.dataset.p!=='pbilim'&&inSinf(e.dataset.p))buf+=item(e.dataset.p,e.textContent,LDESC[e.dataset.p]||'')}flush();
   if(SINFX[labSinf]){lab='Astronomiya';SINFX[labSinf].forEach(([k,t,d])=>buf+=item(k,t,d));flush()}
-  $('labList').innerHTML=seg+(labSinf==='all'?'':'<p class="src" style="margin:8px 4px 0">'+labSinf+'-sinf darsligidagi mavzular bo‘yicha: '+cnt+' ta</p>')+h;$('labDlg').hidden=false}
+  $('labList').innerHTML=seg+lwDlg()+(labSinf==='all'?'':'<p class="src" style="margin:8px 4px 0">'+labSinf+'-sinf darsligidagi mavzular bo‘yicha: '+cnt+' ta</p>')+h;$('labDlg').hidden=false}
 $('labAll').onclick=openLabDlg;$('labClose').onclick=()=>{$('labDlg').hidden=true};
-$('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;const was=mode;setMode(b.dataset.p);if(mode!==was)navStack.push('#labDlg')});
+$('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const lw=e.target.closest('[data-lw]');if(lw){$('labDlg').hidden=true;const was=mode;lwOpen(lw.dataset.lw);if(mode!==was)navStack.push('#labDlg');return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;const was=mode;setMode(b.dataset.p);if(mode!==was)navStack.push('#labDlg')});
 applySinf();
 /* ---------- Til tugmasi ---------- */
 {const isRu=document.documentElement.lang==='ru',lb=$('langb');
@@ -4413,7 +4775,7 @@ applySinf();
  lb.onclick=()=>{try{localStorage.setItem('koinot-til',isRu?'uz':'ru')}catch(e){}
    location.href=(isRu?'index.html':'ru.html')+'#'+mode};
  let h0=decodeURIComponent(location.hash.slice(1));if(!/^[a-z0-9]+$/.test(h0)){try{h0=new URLSearchParams(location.search).get('m')||''}catch(e){h0=''}}
- if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"],[data-e="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
+ if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||(typeof INFO!=='undefined'&&INFO[h0])||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"],[data-e="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
 /* ---------- Orqaga tugmasi ---------- */
 const TGW=null;try{window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton&&window.Telegram.WebApp.BackButton.hide()}catch(e){}
 function backTargets(){return !$('labDlg').hidden||!$('locDlg').hidden||!$('search').hidden||!$('cmap').hidden||!cardEl.hidden||!!fQ||navStack.length>0||mode!=='earth'}
