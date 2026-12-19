@@ -2,6 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>try{var KT=localStorage.getItem("koinot-til"),KR=document.documentElement.lang==="ru";if(KT==="ru"&&!KR)location.replace("ru.html"+location.hash);else if(KT==="uz"&&KR)location.replace("index.html"+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yer sayyorasi 3D</title>
 <meta name="claude:search" content="Koinot va fizika bo‘yicha interaktiv dars qo‘llanmasi: Yer globusi, Quyosh tizimi, Somon yo‘li, yulduzli osmon, fasllar, Oy fazalari va tutilishlar. Fizika laboratoriyasi: erkin tushish, burchak ostida otish, mayatnik, prujina (Guk qonuni), Arximed kuchi, qiya tekislik va ishqalanish, kosmik tezlik, elektr zanjiri (Om qonuni, ketma-ket va parallel ulash), kondensator, yorug‘lik sinishi, linzalar, prizma, tovush to‘lqinlari, modda holatlari, Yer qatlamlari va magnit maydon. Virtual laboratoriya, fizika darsligi.">
@@ -17,13 +18,13 @@ button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>
-(function(){try{var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData&&!W.platform)return;W.ready();W.expand();
-if(W.disableVerticalSwipes)W.disableVerticalSwipes();
-if(W.setHeaderColor)try{W.setHeaderColor('#04060c')}catch(e){}if(W.setBackgroundColor)try{W.setBackgroundColor('#04060c')}catch(e){}
-}catch(e){}})();
-</script>
-</head>
+  <script>
+  (function(){try{var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData&&!W.platform)return;W.ready();W.expand();
+  if(W.disableVerticalSwipes)W.disableVerticalSwipes();
+  if(W.setHeaderColor)try{W.setHeaderColor('#04060c')}catch(e){}if(W.setBackgroundColor)try{W.setBackgroundColor('#04060c')}catch(e){}
+  }catch(e){}})();
+  </script>
+  </head>
 <body data-mode="earth">
 <style>
 #stage{position:fixed;inset:0;touch-action:none;cursor:grab}
@@ -32,6 +33,9 @@ if(W.setHeaderColor)try{W.setHeaderColor('#04060c')}catch(e){}if(W.setBackground
 header>div:first-child{flex:1 1 auto;min-width:0}
 header::before{content:"";position:absolute;inset:0 0 -28px 0;background:linear-gradient(to bottom,rgba(4,6,12,.94) 0,rgba(4,6,12,.82) 62%,rgba(4,6,12,0) 100%);z-index:-1;pointer-events:none}
 header{z-index:2;position:fixed;top:0;left:0;right:0;padding:16px 18px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:560px){html[lang=ru] h1{font-size:23px}}
+#langb{pointer-events:auto;flex:none;margin-left:auto;height:34px;min-width:44px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:rgba(12,17,30,.85);color:#fff;font:700 13px/1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
 #backb{pointer-events:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(12,17,30,.85);color:#fff;font:400 30px/1 system-ui,sans-serif;padding:0 0 4px;cursor:pointer;display:grid;place-items:center}
 #backb[hidden]{display:none}
 .ttlrow{display:flex;align-items:center;gap:10px}
@@ -50,7 +54,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 <div id="stage" aria-label="Yer sayyorasining 3D modeli. Burish uchun torting, yaqinlashtirish uchun g'ildirak yoki ikki barmoq." role="img"></div>
 <header>
   <div>
-    <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Orqaga">‹</button><h1>Yer</h1></div>
+    <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Orqaga">‹</button><h1>Yer</h1><button id="langb" type="button" aria-label="Til: oʻzbekcha / русский">RU</button></div>
     <p class="sub" id="hint">Davlatlar chizilmoqda…</p>
     <nav id="modes" aria-label="Ko‘rinish"><button type="button" data-m="earth" aria-pressed="true">Yer</button><button type="button" data-m="astro" aria-pressed="false">Astronomiya</button><button type="button" data-m="phys" aria-pressed="false">Fizika</button></nav>
     <nav id="astroNav" hidden aria-label="Astronomiya bo‘limlari"><button type="button" data-a="solar">Quyosh tizimi</button><button type="button" data-a="galaxy">Somon yo‘li</button><button type="button" data-a="sky">Osmon</button><button type="button" data-a="seasons">Fasllar</button><button type="button" data-a="eclipse">Oy va tutilish</button><button type="button" data-a="scale">O‘lchamlar</button><button type="button" data-a="aweight">Sayyorada vazningiz</button><button type="button" data-a="astar">Yulduz hayoti</button><button type="button" data-a="amoon">Oy taqvimi</button><button type="button" data-a="ahist">Kosmos tarixi</button></nav>
@@ -3954,6 +3958,13 @@ function openLabDlg(){
 $('labAll').onclick=openLabDlg;$('labClose').onclick=()=>{$('labDlg').hidden=true};
 $('labList').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){labSinf=s.dataset.s;applySinf();openLabDlg();return}const b=e.target.closest('button[data-p]');if(!b)return;$('labDlg').hidden=true;const was=mode;setMode(b.dataset.p);if(mode!==was)navStack.push('#labDlg')});
 applySinf();
+/* ---------- Til tugmasi ---------- */
+{const isRu=document.documentElement.lang==='ru',lb=$('langb');
+ lb.textContent=isRu?'UZ':'RU';
+ lb.onclick=()=>{try{localStorage.setItem('koinot-til',isRu?'uz':'ru')}catch(e){}
+   location.href=(isRu?'index.html':'ru.html')+'#'+mode};
+ const h0=decodeURIComponent(location.hash.slice(1));
+ if(h0&&h0!==mode&&/^[a-z0-9]+$/.test(h0)&&(h0==='formulas'||document.querySelector('[data-m="'+h0+'"],[data-a="'+h0+'"],[data-p="'+h0+'"]')))setTimeout(()=>{navBack=true;try{setMode(h0)}catch(e){}navBack=false;navStack.length=0},400);}
 /* ---------- Orqaga tugmasi ---------- */
 const TGW=null;try{window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.BackButton&&window.Telegram.WebApp.BackButton.hide()}catch(e){}
 function backTargets(){return !$('labDlg').hidden||!$('locDlg').hidden||!$('search').hidden||!$('cmap').hidden||!cardEl.hidden||!!fQ||navStack.length>0||mode!=='earth'}
