@@ -57,7 +57,7 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
     <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Назад">‹</button><h1>Земля</h1><button id="langb" type="button" aria-label="Язык: русский / oʻzbekcha">UZ</button></div>
     <p class="sub" id="hint">Рисуются страны…</p>
     <nav id="modes" aria-label="Вид"><button type="button" data-m="earth" aria-pressed="true">Земля</button><button type="button" data-m="astro" aria-pressed="false">Астрономия</button><button type="button" data-m="phys" aria-pressed="false">Физика</button><button type="button" data-m="math" aria-pressed="false">Математика</button></nav>
-    <nav id="mathNav" hidden aria-label="Разделы математики"><button type="button" data-x="mgraph">📈 Графики</button><button type="button" data-x="msolve">🧮 Решатель</button><button type="button" data-x="mform">📚 Формулы</button><button type="button" data-x="mtest">📝 Тесты</button></nav>
+    <nav id="mathNav" hidden aria-label="Разделы математики"><button type="button" data-x="mgraph">📈 Графики</button><button type="button" data-x="mgeom">🔺 Геометрия</button><button type="button" data-x="msolve">🧮 Решатель</button><button type="button" data-x="mform">📚 Формулы</button><button type="button" data-x="mtest">📝 Тесты</button></nav>
     <nav id="earthNav" aria-label="Разделы о Земле"><button type="button" data-e="earth" aria-pressed="true">🌍 Глобус</button><button type="button" data-e="erec">🏔 Рекорды</button><button type="button" data-e="evolc">🌋 Вулканы и землетрясения</button><button type="button" data-e="eclim">🌡 Климат</button><button type="button" data-e="euz">🇺🇿 Узбекистан</button><button type="button" data-e="eflag">🏳️ Тест по флагам</button></nav>
     <nav id="astroNav" hidden aria-label="Разделы астрономии"><button type="button" data-a="solar">Солнечная система</button><button type="button" data-a="galaxy">Млечный Путь</button><button type="button" data-a="sky">Небо</button><button type="button" data-a="seasons">Времена года</button><button type="button" data-a="eclipse">Луна и затмения</button><button type="button" data-a="scale">Размеры</button><button type="button" data-a="aweight">Ваш вес на планетах</button><button type="button" data-a="astar">Жизнь звезды</button><button type="button" data-a="amoon">Лунный календарь</button><button type="button" data-a="ahist">История космоса</button><button type="button" data-a="acal">📅 Небо 2027 года</button><button type="button" data-a="amars">🔴 Марс</button><button type="button" data-a="aexo">🪐 Экзопланеты</button><button type="button" data-a="arock">🚀 Ракеты</button><button type="button" data-a="amyth">✨ Легенды</button></nav>
     <nav id="physNav" hidden aria-label="Опыты по физике"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Лаборатории</button><button type="button" data-p="formulas" class="fbtn">ƒ Формулы</button><button type="button" data-p="pbilim" class="fbtn">📖 Знания</button><i>Механика</i><button type="button" data-p="motion">Движение</button><button type="button" data-p="gravity">Тяготение</button><button type="button" data-p="projectile">Бросок</button><button type="button" data-p="pendulum">Маятник</button><button type="button" data-p="spring">Пружина</button><button type="button" data-p="incline">Наклонная плоскость</button><button type="button" data-p="lever">Рычаг</button><button type="button" data-p="collision">Импульс</button><button type="button" data-p="energy">Энергия</button><button type="button" data-p="archimedes">Архимед</button><button type="button" data-p="press">Гидравлический пресс</button><button type="button" data-p="launch">Космическая скорость</button><i>Теплота</i><button type="button" data-p="heatq">Количество теплоты</button><button type="button" data-p="states">Агрегатные состояния</button><button type="button" data-p="gas">Газовые законы</button><i>Электричество и магнетизм</i><button type="button" data-p="coulomb">Заряды</button><button type="button" data-p="circuit">Электрическая цепь</button><button type="button" data-p="capacitor">Конденсатор</button><button type="button" data-p="magnet">Магнитное поле</button><button type="button" data-p="induction">Индукция</button><button type="button" data-p="transformer">Трансформатор</button><i>Оптика и волны</i><button type="button" data-p="mirror">Зеркало</button><button type="button" data-p="refraction">Преломление</button><button type="button" data-p="lens">Линза</button><button type="button" data-p="prism">Призма</button><button type="button" data-p="sound">Звук</button><button type="button" data-p="waves">Интерференция</button><button type="button" data-p="emspec">Шкала ЭМ-волн</button><i>Атомная физика</i><button type="button" data-p="photo">Фотоэффект</button><button type="button" data-p="decay">Радиоактивность</button><button type="button" data-p="atom">Строение атома</button><i>Земля</i><button type="button" data-p="layers">Недра Земли</button></nav>
@@ -484,6 +484,10 @@ html[lang=ru] #modes button{padding:0 7px}
 .mto{display:flex;align-items:center;gap:10px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e9eef7;font-size:16px;text-align:left;padding:6px 12px;cursor:pointer}
 .mto span{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700;font-size:13px}
 .mto.ok{background:#1f8f4e;border-color:#2fbf6a;color:#fff}.mto.no{background:#8f2a2a;border-color:#c94a4a;color:#fff}
+.gcv{display:block;width:100%;border-radius:10px;touch-action:none;border:1px solid var(--line);background:#0a0f1d}
+.gtg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gtg button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6e4;font-size:13px;font-weight:600;cursor:pointer}
+.gtg button[aria-pressed=true]{background:#4aa3ff;border-color:#4aa3ff;color:#04111f}
 </style>
 <div id="search" hidden role="dialog" aria-label="Поиск"><div class="sbar"><input id="sq" type="search" placeholder="Страна, столица, область или океан…" autocomplete="off" aria-label="Поисковый запрос"><button id="sclose" type="button" aria-label="Закрыть">×</button></div><div id="sres"></div></div>
 <div id="cmap" hidden role="dialog" aria-label="Карта страны">
@@ -5069,8 +5073,8 @@ const MF_TABS=[
  ['Планиметрия',()=>mfl('Треугольник',['S = ½ a · h','S = ½ ab · sin γ','Герон: S = √(p(p − a)(p − b)(p − c)),  p = (a + b + c) / 2','S = p · r,  S = abc / (4R)','Пифагор: c² = a² + b²','Теорема косинусов: a² = b² + c² − 2bc · cos α','Теорема синусов: a / sin α = b / sin β = c / sin γ = 2R','Правильный треугольник: S = a²√3 / 4,  h = a√3 / 2'])
   +mfl('Четырёхугольники',['Квадрат: S = a²,  d = a√2','Прямоугольник: S = ab,  d² = a² + b²','Параллелограмм: S = a · h = ab · sin α','Ромб: S = d₁d₂ / 2','Трапеция: S = (a + b) · h / 2,  средняя линия = (a + b) / 2'])
   +mfl('Окружность и многоугольник',['Длина окружности: C = 2πR','Площадь круга: S = πR²','Длина дуги: l = πRα / 180°','Площадь сектора: S = πR²α / 360°','Сумма внутренних углов n-угольника: 180°(n − 2)','Внутренний угол правильного n-угольника: 180°(n − 2) / n'])],
- ['Стереометрия',()=>mfl('Многогранники',['Куб: V = a³,  S = 6a²,  d = a√3','Прямоугольный параллелепипед: V = abc,  S = 2(ab + bc + ac),  d² = a² + b² + c²','Призма: V = S<sub>asos</sub> · h','Пирамида: V = ⅓ S<sub>asos</sub> · h'])
-  +mfl('Тела вращения',['Цилиндр: V = πR²h,  S<sub>yon</sub> = 2πRh,  S<sub>полн</sub> = 2πR(R + h)','Конус: V = ⅓ πR²h,  S<sub>yon</sub> = πRl,  l² = R² + h²','Усечённый конус: V = ⅓ πh(R² + Rr + r²)','Шар: V = ⁴⁄₃ πR³,  S = 4πR²'])],
+ ['Стереометрия',()=>mfl('Многогранники',['Куб: V = a³,  S = 6a²,  d = a√3','Прямоугольный параллелепипед: V = abc,  S = 2(ab + bc + ac),  d² = a² + b² + c²','Призма: V = S<sub>осн</sub> · h','Пирамида: V = ⅓ S<sub>осн</sub> · h'])
+  +mfl('Тела вращения',['Цилиндр: V = πR²h,  S<sub>бок</sub> = 2πRh,  S<sub>полн</sub> = 2πR(R + h)','Конус: V = ⅓ πR²h,  S<sub>бок</sub> = πRl,  l² = R² + h²','Усечённый конус: V = ⅓ πh(R² + Rr + r²)','Шар: V = ⁴⁄₃ πR³,  S = 4πR²'])],
  ['Координаты и вероятность',()=>mfl('Координаты и векторы',['Расстояние: d = √((x₂ − x₁)² + (y₂ − y₁)²)','Середина отрезка: ((x₁ + x₂)/2; (y₁ + y₂)/2)','Прямая: y = kx + b;  параллельность: k₁ = k₂;  перпендикулярность: k₁k₂ = −1','Окружность: (x − a)² + (y − b)² = R²','Длина вектора: |a| = √(x² + y²)','Скалярное произведение: a · b = x₁x₂ + y₁y₂ = |a||b| cos φ'])
   +mfl('Комбинаторика',['Pₙ = n!,  0! = 1','Aₙᵏ = n! / (n − k)!','Cₙᵏ = n! / (k!(n − k)!),  Cₙᵏ = Cₙⁿ⁻ᵏ'])
   +mfl('Вероятность и статистика',['P(A) = m / n <span class="mc">(благоприятные исходы / все исходы)</span>','P(Ā) = 1 − P(A)','Независимые события: P(A · B) = P(A) · P(B)','Несовместные события: P(A + B) = P(A) + P(B)','Среднее арифметическое: x̄ = (x₁ + x₂ + … + xₙ) / n'])]];
@@ -5206,6 +5210,198 @@ INFO.mtest.click=(e,P)=>{const R=()=>{infoRender('mtest')};
   if(e.target.closest('[data-mtback]')){mt.qs=null;R();return}
   const a=e.target.closest('[data-mta]');if(a&&mt.qs&&mt.ans[mt.i]==null){mt.ans[mt.i]=+a.dataset.mta;const y=P.scrollTop;R();P.scrollTop=y;return}
   if(e.target.closest('[data-mtn2]')){mt.i++;if(mt.i>=mt.qs.length){const ok=mt.ans.filter((x,i)=>x===mt.qs[i].a).length,pc=Math.round(ok/mt.qs.length*100);if(mt.best[mt.top]==null||pc>mt.best[mt.top]){mt.best[mt.top]=pc;try{localStorage.setItem('koinot-mt',JSON.stringify(mt.best))}catch(x){}}}R();return}};
+
+/* ---------- 5. INTERAKTIV GEOMETRIYA ---------- */
+MATH.push('mgeom');
+function gcv(id){const cv=$(id);if(!cv)return null;const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#0a0f1d';c.fillRect(0,0,w,h);c.lineJoin='round';c.lineCap='round';return{c,w,h,cv}}
+const gsq=x=>{const r=Math.sqrt(x),q=toQ(r,50);if(q)return qs(q);const n=toQ(x,50);if(n&&n.d===1&&Number.isInteger(n.n)){const [k,m]=sqrtS(n.n);return(k===1?'':k)+'√'+m+' ≈ '+mf(r,2)}return'≈ '+mf(r,2)};
+const piv=x=>{const q=toQ(x/Math.PI,100);return q?(q.n===0?'0':(q.d===1?(q.n===1?'':mneg(q.n)):(mneg(q.n)+'/'+q.d))+'π ≈ '+mf(x,2)):mf(x,2)};
+const gdeg=x=>mf(x,1)+'°';
+function gtext(c,t,x,y,col,al,sz){c.font=(sz||12)+'px system-ui,sans-serif';c.textAlign=al||'center';c.textBaseline='middle';c.lineWidth=3;c.strokeStyle='rgba(10,15,29,.85)';c.strokeText(t,x,y);c.fillStyle=col||'#e9eef7';c.fillText(t,x,y)}
+function gpoly(c,P,fill,stroke,lw,dash){c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.setLineDash(dash||[]);c.strokeStyle=stroke;c.lineWidth=lw||2;c.stroke();c.setLineDash([])}}
+function gline(c,a,b,col,lw,dash){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.setLineDash(dash||[]);c.strokeStyle=col;c.lineWidth=lw||1.5;c.stroke();c.setLineDash([])}
+function gdot(c,p,col,r){c.beginPath();c.arc(p[0],p[1],r||5,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}
+function gslider(id,lab,v,a,b,s){return'<label class="mgs"><span>'+lab+' = <b id="gv_'+id+'">'+mf(v,2)+'</b></span><input type="range" data-gs="'+id+'" min="'+a+'" max="'+b+'" step="'+s+'" value="'+v+'"></label>'}
+const grows=r=>'<dl class="icdl mgdl">'+r.map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl>';
+const gbox=(id,h,extra)=>'<div class="ic mgbox"><canvas id="'+id+'" class="gcv" style="height:'+h+'px" aria-label="Чертёж"></canvas>'+(extra||'')+'</div>';
+const ginfo=(t,id,rows)=>'<div class="ic"><div class="ich"><span class="ici">📋</span><div><b>'+t+'</b></div></div><div id="'+id+'">'+grows(rows)+'</div></div>';
+
+/* --- 5.1 Pifagor --- */
+let gp={a:3,b:4,t:0,dir:0,raf:0};
+function gpRows(){const {a,b}=gp,c2=a*a+b*b;return[['a² (синий квадрат)',mf(a*a)],['b² (зелёный квадрат)',mf(b*b)],['c² = a² + b²',mf(a*a)+' + '+mf(b*b)+' = '+mf(c2)],['Гипотенуза c',gsq(c2)]]}
+function gpDraw(){let g=gcv('gpc1');if(g){const {c,w,h}=g,{a,b}=gp;
+    const x0=-b,x1=a+b,y0=-a,y1=b+a,s=Math.min((w-20)/(x1-x0),(h-20)/(y1-y0)),ox=(w-(x1-x0)*s)/2-x0*s,oy=(h+(y1-y0)*s)/2+y0*s,T=p=>[ox+p[0]*s,oy-p[1]*s];
+    const C=[0,0],B=[a,0],A=[0,b];
+    gpoly(c,[C,B,[a,-a],[0,-a]].map(T),'rgba(74,163,255,.28)','#4aa3ff',2);gpoly(c,[C,A,[-b,b],[-b,0]].map(T),'rgba(125,220,160,.28)','#7ddca0',2);
+    gpoly(c,[A,B,[a+b,a],[b,a+b]].map(T),'rgba(255,181,71,.25)','#ffb547',2);gpoly(c,[C,B,A].map(T),'rgba(255,255,255,.15)','#fff',2.5);
+    gtext(c,'a² = '+mf(a*a),...T([a/2,-a/2]),'#cfe4ff');gtext(c,'b² = '+mf(b*b),...T([-b/2,b/2]),'#d4f5e0');gtext(c,'c² = '+mf(a*a+b*b),...T([(a+b)/2,(a+b)/2]),'#ffe2b8',null,13);
+    gtext(c,'a',...T([a/2,0.0]).map((v,i)=>i?v+12:v),'#4aa3ff');gtext(c,'b',...T([0,b/2]).map((v,i)=>i?v:v-10),'#7ddca0');}
+  g=gcv('gpc2');if(!g)return;const {c,w,h}=g,{a,b,t}=gp,n=a+b,s=(Math.min(w,h)-30)/n,ox=(w-n*s)/2,oy=(h+n*s)/2,T=p=>[ox+p[0]*s,oy-p[1]*s];
+  const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  gpoly(c,[[0,0],[n,0],[n,n],[0,n]].map(T),'rgba(255,255,255,.04)','rgba(255,255,255,.5)',1.5);
+  if(t<0.02){gpoly(c,[[a,0],[n,a],[b,n],[0,b]].map(T),'rgba(255,181,71,.3)',null);gtext(c,'c²',...T([n/2,n/2]),'#ffe2b8',null,18)}
+  if(t>0.98){gpoly(c,[[0,0],[a,0],[a,a],[0,a]].map(T),'rgba(74,163,255,.35)',null);gpoly(c,[[a,a],[n,a],[n,n],[a,n]].map(T),'rgba(125,220,160,.35)',null);gtext(c,'a²',...T([a/2,a/2]),'#cfe4ff',null,16);gtext(c,'b²',...T([a+b/2,a+b/2]),'#d4f5e0',null,16)}
+  const tri=(R,th,d)=>{const ca=Math.cos(th),sa=Math.sin(th),p=[R[0]+d[0]*e,R[1]+d[1]*e];return[p,[p[0]+a*ca,p[1]+a*sa],[p[0]-b*sa,p[1]+b*ca]]};
+  const P=Math.PI/2;[[[0,0],0,[0,a]],[[n,0],P,[0,0]],[[n,n],2*P,[-b,0]],[[0,n],3*P,[a,a-n]]].forEach(([R,th,d],i)=>gpoly(c,tri(R,th,d).map(T),['rgba(181,156,255,.55)','rgba(255,123,107,.5)','rgba(255,214,102,.5)','rgba(127,200,169,.55)'][i],'#fff',1.5));
+  gtext(c,'a + b',...T([n/2,0]).map((v,i)=>i?v+12:v),'#9aa6bd',null,11);}
+function gpAnim(){cancelAnimationFrame(gp.raf);const t0=performance.now(),from=gp.t,to=gp.t<0.5?1:0;
+  const st=now=>{const k=Math.min(1,(now-t0)/1600);gp.t=from+(to-from)*k;gpDraw();if(k<1)gp.raf=requestAnimationFrame(st)};gp.raf=requestAnimationFrame(st)}
+function gpHTML(){return gbox('gpc1',300,gslider('a','a',gp.a,1,8,0.5)+gslider('b','b',gp.b,1,8,0.5))+ginfo('Теорема Пифагора','gpi',gpRows())
+  +'<div class="ic"><div class="ich"><span class="ici">💡</span><div><b>Доказательство</b><span>Четыре одинаковых треугольника в одинаковом квадрате</span></div></div><canvas id="gpc2" class="gcv" style="height:280px;margin-top:10px" aria-label="Доказательство"></canvas><button type="button" class="icb big" data-gpa="1" style="margin-top:10px">▶ Сдвинуть треугольники</button><p>В большой квадрат со стороной (a + b) двумя способами уложены 4 одинаковых треугольника. В обоих случаях свободная площадь одинакова. В первом случае она равна c², во втором — a² + b². Значит, <b>c² = a² + b²</b>.</p></div>'}
+
+/* --- 5.2 Uchburchak --- */
+let gt={P:[[0,0],[6,0],[2,4]],sh:{h:0,m:0,b:0,i:0,o:0},view:null};
+const gsub=(p,q)=>[p[0]-q[0],p[1]-q[1]],gdist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+function gtCalc(){const [A,B,C]=gt.P,a=gdist(B,C),b=gdist(C,A),c=gdist(A,B);const S=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2;
+  const ang=(x,y,z)=>Math.acos(Math.max(-1,Math.min(1,(y*y+z*z-x*x)/(2*y*z))))*180/Math.PI;return{A,B,C,a,b,c,S,al:ang(a,b,c),be:ang(b,a,c),ga:ang(c,a,b),p:(a+b+c)/2}}
+function gtRows(){const k=gtCalc();if(k.S<1e-6)return[['Примечание','Все три точки лежат на одной прямой — треугольник не получается.']];
+  const mx=Math.max(k.al,k.be,k.ga),tA=Math.abs(mx-90)<0.05?'прямоугольный':mx>90?'тупоугольный':'остроугольный';
+  const eq=(x,y)=>Math.abs(x-y)<1e-6,tS=eq(k.a,k.b)&&eq(k.b,k.c)?'равносторонний':(eq(k.a,k.b)||eq(k.b,k.c)||eq(k.a,k.c))?'равнобедренный':'разносторонний';
+  const ln=x=>gsq(x*x);
+  return[['Стороны','a = BC = '+ln(k.a)+';  b = CA = '+ln(k.b)+';  c = AB = '+ln(k.c)],['Углы','α = '+gdeg(k.al)+',  β = '+gdeg(k.be)+',  γ = '+gdeg(k.ga)],['Сумма углов','α + β + γ = 180°'],
+    ['Тип',tA+', '+tS],['Периметр','P = a + b + c ≈ '+mf(2*k.p,2)],['Площадь','S = '+fxs(k.S,2)],['Вписанная окружность','r = S / p ≈ '+mf(k.S/k.p,2)],['Описанная окружность','R = abc / (4S) ≈ '+mf(k.a*k.b*k.c/(4*k.S),2)],
+    ['Высота (из A)','hₐ = 2S / a ≈ '+mf(2*k.S/k.a,2)]]}
+function gtDraw(){const g=gcv('gtc');if(!g)return;const {c,w,h}=g,s=w/11,ox=s*1.5,oy=h-s*1.2,T=p=>[ox+p[0]*s,oy-p[1]*s];gt.view={s,ox,oy};
+  for(let x=-2;x<=12;x++){gline(c,T([x,-3]),T([x,12]),'rgba(255,255,255,.06)',1)}for(let y=-2;y<=12;y++){gline(c,T([-3,y]),T([12,y]),'rgba(255,255,255,.06)',1)}
+  const k=gtCalc(),{A,B,C}=k,V=[A,B,C];gpoly(c,V.map(T),'rgba(255,181,71,.16)','#ffb547',2.5);
+  if(k.S>1e-6){const sh=gt.sh;
+    if(sh.h)[[A,B,C],[B,C,A],[C,A,B]].forEach(([P,Q,R])=>{const d=gsub(R,Q),t=((P[0]-Q[0])*d[0]+(P[1]-Q[1])*d[1])/(d[0]*d[0]+d[1]*d[1]),F=[Q[0]+d[0]*t,Q[1]+d[1]*t];gline(c,T(P),T(F),'#4aa3ff',1.5,[5,4]);if(t<0||t>1)gline(c,T(t<0?Q:R),T(F),'rgba(74,163,255,.4)',1,[2,4]);gdot(c,T(F),'#4aa3ff',3)});
+    if(sh.m)[[A,B,C],[B,C,A],[C,A,B]].forEach(([P,Q,R])=>{const M=[(Q[0]+R[0])/2,(Q[1]+R[1])/2];gline(c,T(P),T(M),'#7ddca0',1.5);gdot(c,T(M),'#7ddca0',3)});
+    if(sh.b)[[A,B,C,k.c,k.b],[B,C,A,k.a,k.c],[C,A,B,k.b,k.a]].forEach(([P,Q,R,x,y])=>{const t=x/(x+y),D=[Q[0]+(R[0]-Q[0])*t,Q[1]+(R[1]-Q[1])*t];gline(c,T(P),T(D),'#d59cff',1.5);gdot(c,T(D),'#d59cff',3)});
+    if(sh.i){const pr=k.a+k.b+k.c,I=[(k.a*A[0]+k.b*B[0]+k.c*C[0])/pr,(k.a*A[1]+k.b*B[1]+k.c*C[1])/pr],r=k.S/k.p;c.beginPath();c.arc(...T(I),r*s,0,7);c.strokeStyle='#7fc8a9';c.lineWidth=2;c.stroke();gdot(c,T(I),'#7fc8a9',3);gtext(c,'I',T(I)[0]+9,T(I)[1]-9,'#7fc8a9')}
+    if(sh.o){const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),q=p=>p[0]*p[0]+p[1]*p[1];const O=[(q(A)*(B[1]-C[1])+q(B)*(C[1]-A[1])+q(C)*(A[1]-B[1]))/d,(q(A)*(C[0]-B[0])+q(B)*(A[0]-C[0])+q(C)*(B[0]-A[0]))/d];
+      c.beginPath();c.arc(...T(O),gdist(O,A)*s,0,7);c.strokeStyle='#ff8fb0';c.lineWidth=2;c.stroke();gdot(c,T(O),'#ff8fb0',3);gtext(c,'O',T(O)[0]+9,T(O)[1]-9,'#ff8fb0')}
+    const ce=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+    [[A,'A',k.al],[B,'B',k.be],[C,'C',k.ga]].forEach(([P,n,an])=>{const d=gsub(P,ce),L=Math.hypot(...d)||1,q=T([P[0]+d[0]/L*0.55,P[1]+d[1]/L*0.55]);gtext(c,n,q[0],q[1],'#fff','center',14);const q2=T([P[0]-d[0]/L*0.75,P[1]-d[1]/L*0.75]);gtext(c,mf(an,0)+'°',q2[0],q2[1],'#ffe2b8','center',11)});
+    [[B,C,'a'],[C,A,'b'],[A,B,'c']].forEach(([P,Q,n])=>{const M=[(P[0]+Q[0])/2,(P[1]+Q[1])/2],d=gsub(M,ce),L=Math.hypot(...d)||1,q=T([M[0]+d[0]/L*0.45,M[1]+d[1]/L*0.45]);gtext(c,n,q[0],q[1],'#9aa6bd','center',12)})}
+  V.forEach(p=>gdot(c,T(p),'#ffb547',8))}
+function gtHTML(){const L=[['h','Высоты'],['m','Медианы'],['b','Биссектрисы'],['i','Вписанная окружность'],['o','Описанная окружность']];
+  return gbox('gtc',330,'<p class="src">Двигайте вершины A, B, C пальцем (с шагом 0,5).</p><div class="gtg">'+L.map(([k,n])=>'<button type="button" data-gt="'+k+'" aria-pressed="'+!!gt.sh[k]+'">'+n+'</button>').join('')+'</div>')+ginfo('Элементы треугольника','gti',gtRows())}
+
+/* --- 5.3 Aylana --- */
+let gc={R:4,a:210,b:330,c:80};
+function gcCalc(){const r=x=>x*Math.PI/180,P=t=>[gc.R*Math.cos(r(t)),gc.R*Math.sin(r(t))],A=P(gc.a),B=P(gc.b),C=P(gc.c);
+  const v1=gsub(A,C),v2=gsub(B,C),ins=Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2)))))*180/Math.PI;return{A,B,C,ins,cen:2*ins}}
+function gcRows(){const k=gcCalc(),R=gc.R,th=k.cen;return[['Вписанный угол','∠ACB = '+gdeg(k.ins)],['Центральный угол','∠AOB = '+gdeg(th)+' = 2 · ∠ACB'],['Хорда AB','2R · sin(∠AOB / 2) ≈ '+mf(2*R*Math.sin(th*Math.PI/360),2)],['Длина дуги AB','l = πRα / 180° ≈ '+mf(Math.PI*R*th/180,2)],['Площадь сектора','S = πR²α / 360° ≈ '+mf(Math.PI*R*R*th/360,2)],['Длина окружности','C = 2πR = '+piv(2*Math.PI*R)],['Площадь круга','S = πR² = '+piv(Math.PI*R*R)]]}
+function gcDraw(){const g=gcv('gcc');if(!g)return;const {c,w,h}=g,s=(Math.min(w,h)/2-28)/6,ox=w/2,oy=h/2,T=p=>[ox+p[0]*s,oy-p[1]*s];gc.view={s,ox,oy};
+  const k=gcCalc(),O=[0,0],R=gc.R;c.beginPath();c.arc(ox,oy,R*s,0,7);c.fillStyle='rgba(74,163,255,.06)';c.fill();c.strokeStyle='#cfd6e4';c.lineWidth=2;c.stroke();
+  /* C ni o‘z ichiga olmagan yoy va sektor */
+  const ang=p=>Math.atan2(p[1],p[0]);let a1=ang(k.A),a2=ang(k.B),ac=ang(k.C);const norm=x=>(x%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  const inArc=(s0,e0,x)=>norm(x-s0)<=norm(e0-s0);let st=a1,en=a2;if(inArc(a1,a2,ac)){st=a2;en=a1}
+  c.beginPath();c.moveTo(ox,oy);c.arc(ox,oy,R*s,-st,-en,true);c.closePath();c.fillStyle='rgba(255,181,71,.18)';c.fill();
+  c.beginPath();c.arc(ox,oy,R*s,-st,-en,true);c.strokeStyle='#ffb547';c.lineWidth=4;c.stroke();
+  gline(c,T(O),T(k.A),'#ffb547',2);gline(c,T(O),T(k.B),'#ffb547',2);gline(c,T(k.A),T(k.B),'#4aa3ff',2,[6,4]);gline(c,T(k.C),T(k.A),'#7ddca0',2);gline(c,T(k.C),T(k.B),'#7ddca0',2);
+  c.beginPath();c.arc(ox,oy,22,-st,-en,true);c.strokeStyle='#ffb547';c.lineWidth=1.5;c.stroke();
+  const mid=st+norm(en-st)/2;gtext(c,mf(k.cen,0)+'°',ox+40*Math.cos(mid),oy-40*Math.sin(mid),'#ffe2b8','center',12);
+  const cv=gsub(k.C,O);gtext(c,mf(k.ins,0)+'°',...T([k.C[0]-cv[0]*0.22,k.C[1]-cv[1]*0.22]),'#d4f5e0','center',12);
+  gdot(c,T(O),'#fff',3);gtext(c,'O',ox-10,oy+12,'#fff');
+  [[k.A,'A'],[k.B,'B'],[k.C,'C']].forEach(([p,n])=>{gdot(c,T(p),n==='C'?'#7ddca0':'#ffb547',8);gtext(c,n,...T([p[0]*1.16,p[1]*1.16]),'#fff','center',14)})}
+function gcHTML(){return gbox('gcc',330,'<p class="src">Двигайте точки A, B, C по окружности.</p>'+gslider('R','R',gc.R,1,6,0.5))+ginfo('Окружность и углы','gci',gcRows())+inote('Вписанный угол равен половине центрального угла, опирающегося на ту же дугу. Поэтому все вписанные углы, опирающиеся на одну дугу, равны.')}
+
+/* --- 5.4 Ko‘pburchaklar --- */
+const GQ={kv:{n:'Квадрат',p:[['a',1,8,0.5,4]]},tt:{n:'Прямоугольник',p:[['a',1,9,0.5,6],['b',1,7,0.5,3]]},pa:{n:'Параллелограмм',p:[['a',1,8,0.5,5],['b',1,6,0.5,3],['α',20,160,5,60]]},
+  ro:{n:'Ромб',p:[['a',1,7,0.5,4],['α',20,160,5,60]]},tr:{n:'Трапеция',p:[['a',2,9,0.5,7],['b',1,8,0.5,3],['h',1,6,0.5,3]]},mu:{n:'Правильный многоугольник',p:[['n',3,12,1,6],['a',1,6,0.5,3]]}};
+let gq={f:'pa',P:{}};
+function gqP(){if(!gq.P[gq.f]){gq.P[gq.f]={};GQ[gq.f].p.forEach(q=>gq.P[gq.f][q[0]]=q[4])}return gq.P[gq.f]}
+function gqShape(){const P=gqP(),r=x=>x*Math.PI/180;switch(gq.f){
+  case'kv':return[[0,0],[P.a,0],[P.a,P.a],[0,P.a]];case'tt':return[[0,0],[P.a,0],[P.a,P.b],[0,P.b]];
+  case'pa':{const dx=P.b*Math.cos(r(P['α'])),dy=P.b*Math.sin(r(P['α']));return[[0,0],[P.a,0],[P.a+dx,dy],[dx,dy]]}
+  case'ro':{const dx=P.a*Math.cos(r(P['α'])),dy=P.a*Math.sin(r(P['α']));return[[0,0],[P.a,0],[P.a+dx,dy],[dx,dy]]}
+  case'tr':{const o=(P.a-P.b)/2;return[[0,0],[P.a,0],[P.a-o,P.h],[o,P.h]]}
+  default:{const n=P.n,R=P.a/(2*Math.sin(Math.PI/n)),out=[];for(let i=0;i<n;i++){const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;out.push([R*Math.cos(t),R*Math.sin(t)])}return out}}}
+function gqRows(){const P=gqP(),r=x=>x*Math.PI/180;switch(gq.f){
+  case'kv':return[['Площадь','S = a² = '+mf(P.a*P.a,2)],['Периметр','P = 4a = '+mf(4*P.a,2)],['Диагональ','d = a√2 ≈ '+mf(P.a*Math.SQRT2,2)],['Углы','90°']];
+  case'tt':return[['Площадь','S = ab = '+mf(P.a*P.b,2)],['Периметр','P = 2(a + b) = '+mf(2*(P.a+P.b),2)],['Диагональ','d = √(a² + b²) = '+gsq(P.a*P.a+P.b*P.b)],['Углы','90°']];
+  case'pa':{const al=P['α'],S=P.a*P.b*Math.sin(r(al));return[['Площадь','S = ab · sin α ≈ '+mf(S,2)],['Высота','h = b · sin α ≈ '+mf(P.b*Math.sin(r(al)),2)],['Периметр','P = 2(a + b) = '+mf(2*(P.a+P.b),2)],['Углы',mf(al)+'° и '+mf(180-al)+'°'],['Диагонали','d₁ ≈ '+mf(Math.sqrt(P.a*P.a+P.b*P.b+2*P.a*P.b*Math.cos(r(al))),2)+',  d₂ ≈ '+mf(Math.sqrt(P.a*P.a+P.b*P.b-2*P.a*P.b*Math.cos(r(al))),2)],['Свойство','d₁² + d₂² = 2(a² + b²)']]}
+  case'ro':{const al=P['α'],d1=2*P.a*Math.cos(r(al/2)),d2=2*P.a*Math.sin(r(al/2));return[['Площадь','S = a² · sin α = d₁d₂ / 2 ≈ '+mf(P.a*P.a*Math.sin(r(al)),2)],['Периметр','P = 4a = '+mf(4*P.a,2)],['Диагонали','d₁ ≈ '+mf(d1,2)+',  d₂ ≈ '+mf(d2,2)],['Углы',mf(al)+'° и '+mf(180-al)+'°'],['Свойство','диагонали перпендикулярны и делят углы пополам']]}
+  case'tr':{const o=(P.a-P.b)/2,l=Math.hypot(o,P.h),al=Math.atan2(P.h,o)*180/Math.PI;return[['Площадь','S = (a + b) · h / 2 = '+mf((P.a+P.b)*P.h/2,2)],['Средняя линия','m = (a + b) / 2 = '+mf((P.a+P.b)/2,2)],['Боковая сторона','c = √(h² + ((a − b)/2)²) ≈ '+mf(l,2)],['Периметр','P ≈ '+mf(P.a+P.b+2*l,2)],['Углы при основании',mf(al,1)+'° и '+mf(180-al,1)+'°'],['Тип','равнобедренная трапеция']]}
+  default:{const n=P.n,a=P.a,R=a/(2*Math.sin(Math.PI/n)),rr=a/(2*Math.tan(Math.PI/n));return[['Внутренний угол','180°(n − 2) / n = '+mf(180*(n-2)/n,2)+'°'],['Сумма внутренних углов','180°(n − 2) = '+mf(180*(n-2))+'°'],['Периметр','P = na = '+mf(n*a,2)],['Площадь','S = P · r / 2 ≈ '+mf(n*a*rr/2,2)],['Радиус описанной окружности','R = a / (2 sin(180°/n)) ≈ '+mf(R,2)],['Радиус вписанной окружности','r = a / (2 tg(180°/n)) ≈ '+mf(rr,2)],['Число диагоналей','n(n − 3) / 2 = '+mf(n*(n-3)/2)]]}}}
+function gqDraw(){const g=gcv('gqc');if(!g)return;const {c,w,h}=g,S=gqShape();let x0=Math.min(...S.map(p=>p[0])),x1=Math.max(...S.map(p=>p[0])),y0=Math.min(...S.map(p=>p[1])),y1=Math.max(...S.map(p=>p[1]));
+  const s=Math.min((w-60)/Math.max(1,x1-x0),(h-60)/Math.max(1,y1-y0),w/7),ox=w/2-(x0+x1)/2*s,oy=h/2+(y0+y1)/2*s,T=p=>[ox+p[0]*s,oy-p[1]*s];
+  if(gq.f!=='mu'&&gq.f!=='kv'&&gq.f!=='tt'){const A=S[0],B=S[1],C=S[2],D=S[3];gline(c,T(A),T(C),'rgba(74,163,255,.7)',1.5,[5,4]);gline(c,T(B),T(D),'rgba(74,163,255,.7)',1.5,[5,4]);if(gq.f!=='ro'){const H=[D[0],0];gline(c,T(D),T(H),'#7ddca0',1.5,[4,4]);gtext(c,'h',T([D[0],D[1]/2])[0]+9,T([D[0],D[1]/2])[1],'#7ddca0')}}
+  else if(gq.f!=='mu'){gline(c,T(S[0]),T(S[2]),'rgba(74,163,255,.7)',1.5,[5,4])}
+  else{const n=S.length;for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;gline(c,T(S[i]),T(S[j]),'rgba(74,163,255,.25)',1)}}
+  gpoly(c,S.map(T),'rgba(255,181,71,.18)','#ffb547',2.5);S.forEach(p=>gdot(c,T(p),'#ffb547',4));
+  const P=gqP(),L=gq.f==='mu'?[['a',0]]:gq.f==='tr'?[['a',0],['b',2]]:gq.f==='kv'||gq.f==='ro'?[['a',0]]:[['a',0],['b',1]];
+  L.forEach(([n,i])=>{const p=S[i],q=S[(i+1)%S.length],m=T([(p[0]+q[0])/2,(p[1]+q[1])/2]),cx=T([(x0+x1)/2,(y0+y1)/2]),d=[m[0]-cx[0],m[1]-cx[1]],l=Math.hypot(...d)||1;gtext(c,n+' = '+mf(P[n],2),m[0]+d[0]/l*16,m[1]+d[1]/l*16,'#ffe2b8','center',12)});
+  if(P['α']!=null){const q=T(S[0]);gtext(c,'α = '+mf(P['α'])+'°',q[0]+30,q[1]-12,'#d59cff','left',12)}}
+function gqHTML(){const F=GQ[gq.f],P=gqP();return'<div class="sinfSeg mgfam">'+Object.keys(GQ).map(k=>'<button type="button" data-gq="'+k+'" aria-pressed="'+(k===gq.f)+'">'+GQ[k].n+'</button>').join('')+'</div>'
+  +gbox('gqc',280,F.p.map(([k,a,b,s])=>gslider('q_'+k,k,P[k],a,b,s)).join(''))+ginfo(F.n,'gqi',gqRows())}
+
+/* --- 5.5 3D jismlar --- */
+const GB={kub:{n:'Куб',p:[['a',1,6,0.5,3]]},par:{n:'Параллелепипед',p:[['a',1,6,0.5,4],['b',1,6,0.5,2],['c',1,6,0.5,3]]},pri:{n:'Призма',p:[['a',1,6,0.5,3],['h',1,6,0.5,4]]},
+  pir:{n:'Пирамида',p:[['a',1,6,0.5,4],['h',1,6,0.5,3]]},sil:{n:'Цилиндр',p:[['R',0.5,4,0.5,2],['h',1,6,0.5,4]]},kon:{n:'Конус',p:[['R',0.5,4,0.5,3],['h',1,6,0.5,4]]},shar:{n:'Шар',p:[['R',0.5,4,0.5,3]]}};
+let gb={f:'kub',P:{},yaw:0.6,pitch:0.42,net:false};
+function gbP(){if(!gb.P[gb.f]){gb.P[gb.f]={};GB[gb.f].p.forEach(q=>gb.P[gb.f][q[0]]=q[4])}return gb.P[gb.f]}
+function gbMesh(){const P=gbP(),F=[],E=[];const box=(a,b,c)=>{const x=a/2,y=c/2,z=b/2,V=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+    [[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]].forEach(f=>F.push(f.map(i=>V[i])));return 1};
+  switch(gb.f){case'kub':box(P.a,P.a,P.a);return{F,edges:1};case'par':box(P.a,P.b,P.c);return{F,edges:1};
+   case'pri':{const R=P.a/Math.sqrt(3),y=P.h/2,B=[0,1,2].map(i=>{const t=Math.PI/2+i*2*Math.PI/3;return[R*Math.cos(t),R*Math.sin(t)]});const lo=B.map(p=>[p[0],-y,p[1]]),hi=B.map(p=>[p[0],y,p[1]]);F.push(lo,hi);for(let i=0;i<3;i++){const j=(i+1)%3;F.push([lo[i],lo[j],hi[j],hi[i]])}return{F,edges:1}}
+   case'pir':{const x=P.a/2,y=P.h/2,B=[[-x,-y,-x],[x,-y,-x],[x,-y,x],[-x,-y,x]],T0=[0,y,0];F.push(B);for(let i=0;i<4;i++)F.push([B[i],B[(i+1)%4],T0]);return{F,edges:1}}
+   case'sil':{const N=40,y=P.h/2,ring=yy=>Array.from({length:N},(_,i)=>{const t=i*2*Math.PI/N;return[P.R*Math.cos(t),yy,P.R*Math.sin(t)]});const lo=ring(-y),hi=ring(y);F.push(lo,hi);for(let i=0;i<N;i++){const j=(i+1)%N;F.push([lo[i],lo[j],hi[j],hi[i]])}return{F,edges:0,rings:[lo,hi]}}
+   case'kon':{const N=40,y=P.h/2,lo=Array.from({length:N},(_,i)=>{const t=i*2*Math.PI/N;return[P.R*Math.cos(t),-y,P.R*Math.sin(t)]}),T0=[0,y,0];F.push(lo);for(let i=0;i<N;i++)F.push([lo[i],lo[(i+1)%N],T0]);return{F,edges:0,rings:[lo],apex:T0}}
+   default:{const R=P.R,NA=14,NB=28;for(let i=0;i<NA;i++){const t1=-Math.PI/2+i*Math.PI/NA,t2=t1+Math.PI/NA;for(let j=0;j<NB;j++){const p1=j*2*Math.PI/NB,p2=p1+2*Math.PI/NB,pt=(t,p)=>[R*Math.cos(t)*Math.cos(p),R*Math.sin(t),R*Math.cos(t)*Math.sin(p)];F.push([pt(t1,p1),pt(t1,p2),pt(t2,p2),pt(t2,p1)])}}
+     const eq=Array.from({length:60},(_,i)=>{const p=i*2*Math.PI/60;return[R*Math.cos(p),0,R*Math.sin(p)]});return{F,edges:0,rings:[eq],sphere:R}}}}
+function gbDraw(){const g=gcv('gbc');if(!g)return;const {c,w,h}=g;if(gb.net)return gbNet(c,w,h);
+  const M=gbMesh(),cy=Math.cos(gb.yaw),sy=Math.sin(gb.yaw),cp=Math.cos(gb.pitch),sp=Math.sin(gb.pitch);
+  const rot=p=>{const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]};
+  let mx=0;M.F.forEach(f=>f.forEach(p=>{mx=Math.max(mx,Math.hypot(...p))}));const s=Math.min(w,h)*0.42/mx,ox=w/2,oy=h/2,T=p=>[ox+p[0]*s,oy-p[1]*s];
+  const L=[0.4,0.7,0.6],ll=Math.hypot(...L);
+  const faces=M.F.map(f=>{const r=f.map(rot),n=(()=>{const u=gsub3(r[1],r[0]),v=gsub3(r[2],r[0]);return[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]})();const nl=Math.hypot(...n)||1;
+    return{r,z:r.reduce((a,p)=>a+p[2],0)/r.length,lt:Math.abs(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/(nl*ll)}}).sort((a,b)=>a.z-b.z);
+  faces.forEach(f=>{const k=0.35+0.65*f.lt;gpoly(c,f.r.map(T),'rgba('+Math.round(255*k)+','+Math.round(181*k)+','+Math.round(71*k)+','+(M.edges?0.55:0.92)+')',M.edges?'#ffd28a':null,1.6)});
+  if(M.rings)M.rings.forEach(R=>{const rr=R.map(rot);c.beginPath();rr.forEach((p,i)=>{const q=T(p);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.strokeStyle='rgba(255,226,184,.9)';c.lineWidth=1.6;c.stroke()});
+  if(M.sphere){c.beginPath();c.arc(ox,oy,M.sphere*s,0,7);c.strokeStyle='#ffd28a';c.lineWidth=1.6;c.stroke()}
+  gtext(c,'Вращайте пальцем',w/2,h-12,'#9aa6bd','center',11)}
+const gsub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+function gbNet(c,w,h){const P=gbP(),Fs=[],Cs=[];let txt='';
+  switch(gb.f){
+   case'kub':case'par':{const a=gb.f==='kub'?P.a:P.a,b=gb.f==='kub'?P.a:P.b,cc=gb.f==='kub'?P.a:P.c;const R=(x,y,ww,hh)=>Fs.push([[x,y],[x+ww,y],[x+ww,y+hh],[x,y+hh]]);
+     R(0,b,a,cc);R(a,b,b,cc);R(a+b,b,a,cc);R(a+b+a,b,b,cc);R(0,0,a,b);R(0,b+cc,a,b);txt='6 прямоугольников';break}
+   case'pri':{const a=P.a,hh=P.h,t=a*Math.sqrt(3)/2;for(let i=0;i<3;i++)Fs.push([[i*a,0],[i*a+a,0],[i*a+a,hh],[i*a,hh]]);Fs.push([[a,hh],[2*a,hh],[1.5*a,hh+t]]);Fs.push([[a,0],[2*a,0],[1.5*a,-t]]);txt='3 прямоугольника и 2 треугольника';break}
+   case'pir':{const a=P.a,m=Math.hypot(P.h,a/2);Fs.push([[0,0],[a,0],[a,a],[0,a]]);Fs.push([[0,0],[a,0],[a/2,-m]]);Fs.push([[a,0],[a,a],[a+m,a/2]]);Fs.push([[a,a],[0,a],[a/2,a+m]]);Fs.push([[0,a],[0,0],[-m,a/2]]);txt='квадрат и 4 равнобедренных треугольника (апофема m)';break}
+   case'sil':{const L=2*Math.PI*P.R,hh=P.h;Fs.push([[0,0],[L,0],[L,hh],[0,hh]]);Cs.push([[L/2,hh+P.R],P.R],[[L/2,-P.R],P.R]);txt='прямоугольник (2πR × h) и 2 круга';break}
+   case'kon':{const l=Math.hypot(P.R,P.h),phi=2*Math.PI*P.R/l,pts=[[0,0]];for(let i=0;i<=40;i++){const t=Math.PI/2-phi/2+phi*i/40;pts.push([l*Math.cos(t),l*Math.sin(t)])}Fs.push(pts);Cs.push([[0,l+P.R],P.R]);txt=tp('круговой сектор (центральный угол {d}°) и круг',{d:mf(phi*180/Math.PI,1)});break}
+   default:gtext(c,'У шара нет плоской развёртки',w/2,h/2,'#cfd6e4','center',14);return}
+  const all=[...Fs.flat(),...Cs.flatMap(([p,r])=>[[p[0]-r,p[1]-r],[p[0]+r,p[1]+r]])];const x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));
+  const s=Math.min((w-30)/(x1-x0),(h-50)/(y1-y0)),ox=w/2-(x0+x1)/2*s,oy=(h-16)/2+(y0+y1)/2*s,T=p=>[ox+p[0]*s,oy-p[1]*s];
+  Fs.forEach((f,i)=>gpoly(c,f.map(T),i%2?'rgba(255,181,71,.25)':'rgba(255,181,71,.4)','#ffd28a',1.6));Cs.forEach(([p,r])=>{c.beginPath();c.arc(...T(p),r*s,0,7);c.fillStyle='rgba(74,163,255,.3)';c.fill();c.strokeStyle='#4aa3ff';c.lineWidth=1.6;c.stroke()});
+  gtext(c,txt,w/2,h-12,'#9aa6bd','center',11)}
+function gbRows(){const P=gbP(),r3=Math.sqrt(3);switch(gb.f){
+  case'kub':return[['Объём','V = a³ = '+mf(P.a**3,3)],['Полная поверхность','S = 6a² = '+mf(6*P.a*P.a,2)],['Диагональ','d = a√3 ≈ '+mf(P.a*r3,2)],['Рёбер / граней / вершин','12 / 6 / 8']];
+  case'par':return[['Объём','V = abc = '+mf(P.a*P.b*P.c,3)],['Полная поверхность','S = 2(ab + bc + ac) = '+mf(2*(P.a*P.b+P.b*P.c+P.a*P.c),2)],['Диагональ','d = √(a² + b² + c²) = '+gsq(P.a*P.a+P.b*P.b+P.c*P.c)],['Рёбер / граней / вершин','12 / 6 / 8']];
+  case'pri':{const Sa=P.a*P.a*r3/4;return[['Площадь основания','S<sub>осн</sub> = a²√3 / 4 ≈ '+mf(Sa,2)],['Объём','V = S<sub>осн</sub> · h ≈ '+mf(Sa*P.h,2)],['Боковая поверхность','S<sub>бок</sub> = 3ah = '+mf(3*P.a*P.h,2)],['Полная поверхность','S = S<sub>бок</sub> + 2S<sub>осн</sub> ≈ '+mf(3*P.a*P.h+2*Sa,2)],['Тип','правильная треугольная призма']]}
+  case'pir':{const m=Math.hypot(P.h,P.a/2),e=Math.sqrt(P.h*P.h+P.a*P.a/2);return[['Объём','V = ⅓ a²h = '+fx(P.a*P.a*P.h/3,2)],['Апофема','m = √(h² + (a/2)²) ≈ '+mf(m,2)],['Боковое ребро','√(h² + a²/2) ≈ '+mf(e,2)],['Боковая поверхность','S<sub>бок</sub> = 2am ≈ '+mf(2*P.a*m,2)],['Полная поверхность','S = a² + 2am ≈ '+mf(P.a*P.a+2*P.a*m,2)],['Тип','правильная четырёхугольная пирамида']]}
+  case'sil':return[['Объём','V = πR²h = '+piv(Math.PI*P.R*P.R*P.h)],['Боковая поверхность','S<sub>бок</sub> = 2πRh = '+piv(2*Math.PI*P.R*P.h)],['Полная поверхность','S = 2πR(R + h) = '+piv(2*Math.PI*P.R*(P.R+P.h))],['Осевое сечение','2R × h = '+mf(2*P.R*P.h,2)]];
+  case'kon':{const l=Math.hypot(P.R,P.h);return[['Образующая','l = √(R² + h²) = '+gsq(P.R*P.R+P.h*P.h)],['Объём','V = ⅓ πR²h = '+piv(Math.PI*P.R*P.R*P.h/3)],['Боковая поверхность','S<sub>бок</sub> = πRl ≈ '+mf(Math.PI*P.R*l,2)],['Полная поверхность','S = πR(R + l) ≈ '+mf(Math.PI*P.R*(P.R+l),2)]]}
+  default:return[['Объём','V = ⁴⁄₃ πR³ = '+piv(4*Math.PI*P.R**3/3)],['Поверхность','S = 4πR² = '+piv(4*Math.PI*P.R*P.R)],['Площадь большого круга','πR² = '+piv(Math.PI*P.R*P.R)]]}}
+function gbHTML(){const F=GB[gb.f],P=gbP();return'<div class="sinfSeg mgfam">'+Object.keys(GB).map(k=>'<button type="button" data-gb="'+k+'" aria-pressed="'+(k===gb.f)+'">'+GB[k].n+'</button>').join('')+'</div>'
+  +gbox('gbc',300,'<div class="sinfSeg" style="margin-top:8px"><button type="button" data-gn="0" aria-pressed="'+!gb.net+'">🧊 3D-вид</button><button type="button" data-gn="1" aria-pressed="'+gb.net+'">📄 Развёртка</button></div>'+F.p.map(([k,a,b,s])=>gslider('b_'+k,k,P[k],a,b,s)).join(''))+ginfo(F.n,'gbi',gbRows())}
+
+/* --- sahifa --- */
+const GT_INIT=[()=>{gpDraw()},()=>{gtDraw();gDragPts('gtc',()=>gt.P.map((p,i)=>({p,i})),(i,x,y)=>{const v=gt.view;let X=Math.round(((x-v.ox)/v.s)*2)/2,Y=Math.round(((v.oy-y)/v.s)*2)/2;X=Math.max(-1,Math.min(10,X));Y=Math.max(-1,Math.min(9,Y));gt.P[i]=[X,Y];gtDraw();$('gti').innerHTML=grows(gtRows())},()=>gt.view&&{T:p=>[gt.view.ox+p[0]*gt.view.s,gt.view.oy-p[1]*gt.view.s]})},
+  ()=>{gcDraw();gDragPts('gcc',()=>{const k=gcCalc();return[{p:k.A,i:'a'},{p:k.B,i:'b'},{p:k.C,i:'c'}]},(i,x,y)=>{const v=gc.view;gc[i]=Math.round(Math.atan2(v.oy-y,x-v.ox)*180/Math.PI);gcDraw();$('gci').innerHTML=grows(gcRows())},()=>gc.view&&{T:p=>[gc.view.ox+p[0]*gc.view.s,gc.view.oy-p[1]*gc.view.s]})},
+  ()=>{gqDraw()},()=>{gbDraw();const cv=$('gbc');if(!cv)return;let d=null;cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,gb.yaw,gb.pitch];cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!d||gb.net)return;gb.yaw=d[2]+(e.clientX-d[0])*0.01;gb.pitch=Math.max(-1.4,Math.min(1.4,d[3]+(e.clientY-d[1])*0.01));gbDraw()});const up=()=>{d=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}];
+function gDragPts(id,pts,move,view){const cv=$(id);if(!cv)return;let cur=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{const V=view();if(!V)return;const [x,y]=pos(e);let best=null,bd=34;pts().forEach(o=>{const q=V.T(o.p),d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=o.i}});if(best!=null){cur=best;cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+  cv.addEventListener('pointermove',e=>{if(cur==null)return;const [x,y]=pos(e);move(cur,x,y)});const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+infoPage('mgeom','Интерактивная геометрия','Двигайте фигуры пальцем — размеры пересчитываются сразу',[['📐 Пифагор',gpHTML],['🔺 Треугольник',gtHTML],['⭕ Окружность',gcHTML],['⬛ Многоугольники',gqHTML],['🧊 3D-тела',gbHTML]]);
+INFO.mgeom.after=(P,ti)=>{cancelAnimationFrame(gp.raf);GT_INIT[ti]()};
+INFO.mgeom.click=(e,P)=>{const y=P.scrollTop,R=()=>{infoRender('mgeom');P.scrollTop=y};
+  if(e.target.closest('[data-gpa]')){gpAnim();return}
+  const t=e.target.closest('[data-gt]');if(t){gt.sh[t.dataset.gt]=!gt.sh[t.dataset.gt];t.setAttribute('aria-pressed',String(!!gt.sh[t.dataset.gt]));gtDraw();return}
+  const q=e.target.closest('[data-gq]');if(q){gq.f=q.dataset.gq;R();return}
+  const b=e.target.closest('[data-gb]');if(b){gb.f=b.dataset.gb;R();return}
+  const n=e.target.closest('[data-gn]');if(n){gb.net=n.dataset.gn==='1';P.querySelectorAll('[data-gn]').forEach(x=>x.setAttribute('aria-pressed',String(x===n)));gbDraw()}};
+$('P_mgeom').addEventListener('input',e=>{const t=e.target,k=t.dataset.gs;if(!k)return;const v=+t.value,lab=$('gv_'+k);if(lab)lab.textContent=mf(v,2);
+  if(k==='a'||k==='b'){if(infoTab.mgeom===0||!infoTab.mgeom){gp[k]=v;gp.t=0;gpDraw();$('gpi').innerHTML=grows(gpRows())}return}
+  if(k==='R'){gc.R=v;gcDraw();$('gci').innerHTML=grows(gcRows());return}
+  if(k.startsWith('q_')){gqP()[k.slice(2)]=v;gqDraw();$('gqi').innerHTML=grows(gqRows());return}
+  if(k.startsWith('b_')){gbP()[k.slice(2)]=v;gbDraw();$('gbi').innerHTML=grows(gbRows())}});
 
 LAB2D.push(...Object.keys(INFO));PHYS.push('pbilim','plish');{const A=['acal','amars','aexo','arock','amyth'];ASTRO.push(...A);ASTRO2.push(...A);}
 
