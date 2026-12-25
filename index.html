@@ -488,6 +488,8 @@ html[lang=ru] #modes button{padding:0 7px}
 .gtg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gtg button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6e4;font-size:13px;font-weight:600;cursor:pointer}
 .gtg button[aria-pressed=true]{background:#4aa3ff;border-color:#4aa3ff;color:#04111f}
+
+.vc{font-style:normal;position:relative;display:inline-block}.vc::before{content:'→';position:absolute;left:-.02em;top:-.6em;font-size:.75em;line-height:1}
 </style>
 <div id="search" hidden role="dialog" aria-label="Qidiruv"><div class="sbar"><input id="sq" type="search" placeholder="Davlat, poytaxt, viloyat yoki okean…" autocomplete="off" aria-label="Qidiruv so‘zi"><button id="sclose" type="button" aria-label="Yopish">×</button></div><div id="sres"></div></div>
 <div id="cmap" hidden role="dialog" aria-label="Davlat xaritasi">
@@ -5090,7 +5092,7 @@ function mq(q,ans,ds,sol){const set=[String(ans)];for(const d of ds){const s=Str
   while(set.length<4&&k<60){if(mF){const n=(mF[1]?-1:1)*+mF[2],d=+mF[3];add(fr(n+k,d));add(fr(n-k,d));add(fr(n,d+k))}
     else if(mN){const v=pn(mN[2].replace('−','-'));add(mN[1]+mf(v+k,3)+mN[3]);add(mN[1]+mf(v-k,3)+mN[3])}else add('—'+k);k++}
   const o=set.slice(0,4).map((t,i)=>({t,c:i===0}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
-  return{q,o:o.map(x=>x.t),a:o.findIndex(x=>x.c),sol}}
+  const V=t=>String(t).replace(/([ab])\u20D7/g,'<i class="vc">$1</i>');return{q:V(q),o:o.map(x=>V(x.t)),a:o.findIndex(x=>x.c),sol:V(sol)}}
 const fr=(n,d)=>qs(Qf(n,d));
 const MG={
  foiz:[
@@ -5163,7 +5165,73 @@ const MG={
   ()=>{const r=Ri(2,9),b=Ri(2,9);return mq(tp('Qutida {r} ta qizil va {b} ta ko‘k shar bor. Tavakkaliga olingan shar qizil bo‘lish ehtimolini toping.',{r,b}),fr(r,r+b),[fr(b,r+b),fr(r,b),fr(1,r+b),fr(r+1,r+b+1)],tp('P = {r} / ({r} + {b}) = {p}',{r,b,p:fr(r,r+b)}))},
   ()=>{const s=Ri(3,11);let m=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s)m++;return mq(tp('Ikkita o‘yin soqqasi tashlandi. Tushgan ochkolar yig‘indisi {s} ga teng bo‘lish ehtimolini toping.',{s}),fr(m,36),[fr(m+1,36),fr(1,6),fr(m,12),fr(Math.max(1,m-1),36)],tp('Barcha hollar 36 ta, qulay hollar {m} ta → P = {p}',{m,p:fr(m,36)}))},
   ()=>{const a=Ri(2,9),b=Ri(2,9),c=Ri(2,9),d=Ri(2,9),e=Ri(2,9);const s=a+b+c+d+e;return mq(tp('{l} sonlarning o‘rta arifmetigini toping.',{l:[a,b,c,d,e].join('; ')}),mf(s/5,2),[mf(s),mf(s/4,2),mf((Math.max(a,b,c,d,e)+Math.min(a,b,c,d,e))/2,2),mf(s/5+1,2)],tp('({l}) / 5 = {s} / 5 = {r}',{l:[a,b,c,d,e].join(' + '),s,r:mf(s/5,2)}))}]};
-const MT_TOP=[['mix','🎯 Aralash'],['foiz','💯 Foizlar'],['teng','✖️ Tenglamalar'],['prog','🔢 Progressiyalar'],['logd','📐 Daraja va logarifm'],['trig','📏 Trigonometriya'],['hos','📈 Hosila va integral'],['geom','📦 Geometriya'],['komb','🎲 Kombinatorika va ehtimollik']];
+const MT_TOP=[['mix','🎯 Aralash'],['foiz','💯 Foizlar'],['teng','✖️ Tenglamalar'],['prog','➕ Progressiyalar'],['logd','🔢 Daraja va logarifm'],['trig','📐 Trigonometriya'],['hos','📈 Hosila va integral'],['geom','📦 Geometriya'],['komb','🎲 Kombinatorika va ehtimollik']];
+/* ---------- 4b. QO‘SHIMCHA TEST MAVZULARI ---------- */
+const pt=(x,y)=>'('+mf(x+0)+'; '+mf(y+0)+')';
+const shf=a=>[...a].sort(()=>Math.random()-0.5);
+const rt=(c,a)=>(c===1?'':c)+'√'+a;
+const PT3=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
+const sqx=(v,s)=>v?'('+s+' '+sgn(-v)+')²':s+'²';
+const soat=t=>tp('{t} soat',{t});
+Object.assign(MG,{
+ son:[
+  ()=>{const m=Ri(2,7);let n=Ri(2,9);while(gcdI(m,n)>1||m===n)n=Ri(2,9);const g=pk([2,3,4,5,6,7,8,9,12,15]);const a=g*m,b=g*n,L=g*m*n;
+    return Ri(0,1)?mq(tp('{a} va {b} sonlarining EKUBini toping.',{a,b}),String(g),[String(L),String(g*2),String(Math.min(a,b)),String(m*n),String(g+1)],tp('{a} = {g} · {m}, {b} = {g} · {n} → EKUB = {g}',{a,b,g,m,n}))
+      :mq(tp('{a} va {b} sonlarining EKUKini toping.',{a,b}),String(L),[String(a*b),String(g),String(L*2),String(a+b),String(L+g)],tp('EKUK = {a} · {b} / EKUB = {p} / {g} = {l}',{a,b,p:a*b,g,l:L}))},
+  ()=>{const [p,q]=pk([[2,3],[2,5],[3,5],[2,7],[3,7]]);let a,b,N;do{a=Ri(1,4);b=Ri(1,3);N=p**a*q**b}while(N>2000);const d=(a+1)*(b+1);
+    return mq(tp('{N} sonining nechta natural bo‘luvchisi bor?',{N}),String(d),[String(d-2),String(d+1),String(a*b),String(d+2),String(a+b)],tp('{N} = {f} → ({a} + 1)({b} + 1) = {d}',{N,f:p+(a>1?'<sup>'+a+'</sup>':'')+' · '+q+(b>1?'<sup>'+b+'</sup>':''),a,b,d}))},
+  ()=>{const b=Ri(2,9);let d=Ri(2,9);while(d===b)d=Ri(2,9);let a,c;do{a=Ri(1,b-1)}while(gcdI(a,b)>1);do{c=Ri(1,d-1)}while(gcdI(c,d)>1);const pl=Ri(0,1);const r=Qf(pl?a*d+c*b:a*d-c*b,b*d);
+    return mq(tp('Hisoblang: {e}',{e:fr(a,b)+(pl?' + ':' − ')+fr(c,d)}),qs(r),[fr(pl?a+c:a-c,b+d),fr(a*c,b*d),qs(Qf(pl?a*d-c*b:a*d+c*b,b*d)),fr(r.n+1,r.d),fr(r.n-1,r.d)],(L=>tp('Umumiy maxraj {m}: {x} {o} {y} = {r}',{m:L,x:(a*L/b)+'/'+L,o:pl?'+':'−',y:(c*L/d)+'/'+L,r:qs(r)}))(b*d/gcdI(b,d)))},
+  ()=>{const b=Ri(2,9),c=Ri(2,9),k=Ri(2,6);const a=c*k,x=b*k;return mq(tp('Proporsiyadan x ni toping: x : {a} = {b} : {c}',{a,b,c}),mf(x),[mf(b+k),mf(a*b*c),mf(x+c),fxs(c*b/a),mf(x*2)],tp('x = {a} · {b} / {c} = {x}',{a,b,c,x}))},
+  ()=>{const [m,n]=pk([[3,2],[4,3],[5,2],[5,3],[7,3],[3,1],[5,4],[7,2]]),k=Ri(2,12);const S=(m+n)*k;return mq(tp('Ikki sonning yig‘indisi {S} ga teng, ular {m} : {n} nisbatda. Kattasini toping.',{S,m,n}),String(m*k),[String(n*k),fxs(S/2),String(m*k+k),String((m-n)*k),String(m*k-1)],tp('{S} / ({m} + {n}) = {k} → {m} · {k} = {r}',{S,m,n,k,r:m*k}))},
+  ()=>{const b=Ri(5,40),a=b+Ri(2,30);const S=a+b,D=a-b;return mq(tp('Ikki sonning yig‘indisi {S} ga, ayirmasi {D} ga teng. Kattasini toping.',{S,D}),String(a),[String(b),String(a+D),fxs(S/2),String(a+1)],tp('({S} + {D}) / 2 = {a}',{S,D,a}))}],
+ modul:[
+  ()=>{const a=nz(-8,8),b=Ri(1,9);return mq(tp('|x {s}| = {b} tenglama ildizlari yig‘indisini toping.',{s:sgn(-a),b}),mf(2*a),[mf(-2*a),mf(a),mf(2*b),mf(a+b),mf(2*a+1)],tp('x = {a} ± {b} → x₁ + x₂ = {r}',{a:mf(a),b,r:mf(2*a)}))},
+  ()=>{const a=Ri(-6,6),b=Ri(2,7),s=pk(['<','≤']);const n=s==='<'?2*b-1:2*b+1;const L=a===0?'|x|':'|x '+sgn(-a)+'|';
+    return mq(tp('{e} tengsizlikning butun yechimlari sonini toping.',{e:L+' '+s+' '+b}),String(n),[String(s==='<'?n+2:n-2),String(2*b),String(b),String(n+1)],tp('{a} {s} x {s} {b} → {n} ta butun son',{a:mf(a-b),s,b:mf(a+b),n}))},
+  ()=>{const c=pk([1,1,2,3]),x=Ri(-5,10),b=Ri(1,8);const a=b*b-c*x;return mq(tp('Tenglamani yeching: {l} = {r}',{l:'√('+poly([[c,'x'],[a,'']])+')',r:b}),'x = '+mf(x),['x = '+fxs((b-a)/c),'x = '+fxs((b*b+a)/c),'x = '+mf(-x),'x = '+mf(x+1)],tp('{l} = {q} → x = {x}',{l:poly([[c,'x'],[a,'']]),q:b*b,x:mf(x)}))},
+  ()=>{const a=pk([2,3,5,6,7]);let k;do{k=Ri(2,9)}while(k===a);const N=k*k*a;return mq(tp('√{N} ni soddalashtiring.',{N}),rt(k,a),[rt(a,k),rt(k+1,a),rt(k-1,a),rt(k,2*a),rt(2*k,a)],tp('√{N} = √({q} · {a}) = {r}',{N,q:k*k,a,r:rt(k,a)}))},
+  ()=>{const a=Ri(-9,9);let b=a+Ri(1,12);const c=-Ri(1,9);const r=b-a-c;return mq(tp('Hisoblang: {e}',{e:'|'+mf(a)+' − '+par(b)+'| + |'+mf(c)+'|'}),mf(r),[mf(a-b-c),mf(b-a+c),mf(a+b-c),mf(r+2),mf(r-1)],tp('|{d}| + |{c}| = {x} + {y} = {r}',{d:mf(a-b),c:mf(c),x:mf(b-a),y:mf(-c),r:mf(r)}))}],
+ trtg:[
+  ()=>{const T=[['sin x = 1/2',30],['sin x = √2/2',45],['sin x = √3/2',60],['sin x = 1',90],['sin x = −1/2',210],['sin x = −1',270],['cos x = 1/2',60],['cos x = √3/2',30],['cos x = √2/2',45],['cos x = 0',90],['cos x = −1/2',120],['cos x = −1',180],['tg x = 1',45],['tg x = √3',60],['tg x = √3/3',30],['tg x = −1',135],['tg x = −√3',120]];
+    const [e,d]=pk(T);const ds=[180-d,360-d,d+180,90+d,2*d].filter(v=>v>0&&v<360&&v!==d);return mq(tp('{e} tenglamaning eng kichik musbat ildizini toping.',{e}),d+'°',[...ds,...shf([30,45,60,90,120,135,150,180,210,240,270,300,330])].map(v=>v+'°'),e+' → x = '+d+'°')},
+  ()=>{const T=[['2 sin x − 1 = 0',2,'sin x = 1/2: x = 30°; 150°'],['sin x = 0',3,'x = 0°; 180°; 360°'],['sin x = 1',1,'x = 90°'],['cos x = 1',2,'x = 0°; 360°'],['cos x = 0',2,'x = 90°; 270°'],['2 cos x + 1 = 0',2,'cos x = −1/2: x = 120°; 240°'],['tg x = 1',2,'x = 45°; 225°'],['tg x = 0',3,'x = 0°; 180°; 360°'],['cos x = −1',1,'x = 180°'],['sin x = 2',0,tp('|sin x| ≤ 1 — ildizi yo‘q',{})],['2 sin x + √3 = 0',2,'sin x = −√3/2: x = 240°; 300°'],['sin²x = 1',2,'sin x = ±1: x = 90°; 270°'],['cos²x = 1',3,'cos x = ±1: x = 0°; 180°; 360°']];
+    const [e,n,s]=pk(T);return mq(tp('{e} tenglamaning [0°; 360°] oraliqdagi ildizlari sonini toping.',{e}),String(n),shf(['0','1','2','3','4']),s)},
+  ()=>{const T=[['sin x = 0','x = πn'],['sin x = 1','x = π/2 + 2πn'],['sin x = −1','x = −π/2 + 2πn'],['cos x = 0','x = π/2 + πn'],['cos x = 1','x = 2πn'],['cos x = −1','x = π + 2πn'],['tg x = 1','x = π/4 + πn'],['cos x = 1/2','x = ±π/3 + 2πn'],['sin x = 1/2','x = (−1)ⁿ π/6 + πn'],['tg x = √3','x = π/3 + πn'],['cos x = √2/2','x = ±π/4 + 2πn'],['tg x = −1','x = −π/4 + πn']];
+    const [e,a]=pk(T);return mq(tp('Tenglamani yeching: {e}',{e:e+',  n ∈ Z'}),a,shf(T.map(t=>t[1])),e+' → '+a+',  n ∈ Z')},
+  ()=>{const T=[['sin(180° − α)','sin α'],['cos(180° − α)','−cos α'],['sin(90° + α)','cos α'],['cos(90° + α)','−sin α'],['sin(270° − α)','−cos α'],['cos(270° + α)','sin α'],['sin(360° − α)','−sin α'],['cos(360° − α)','cos α'],['sin(180° + α)','−sin α'],['cos(90° − α)','sin α'],['tg(180° + α)','tg α'],['tg(90° + α)','−ctg α'],['tg(180° − α)','−tg α'],['ctg(270° − α)','tg α']];
+    const [e,a]=pk(T);const P=(e[0]==='s'||(e[0]==='c'&&e[1]==='o'))?['sin α','−sin α','cos α','−cos α']:['tg α','−tg α','ctg α','−ctg α'];return mq(tp('Soddalashtiring: {e}',{e}),a,shf(P),tp('Keltirish formulasi: {e} = {a}',{e,a}))},
+  ()=>{const T=[['sin 210°','−1/2','sin(180° + 30°) = −sin 30°'],['cos 240°','−1/2','cos(180° + 60°) = −cos 60°'],['sin 300°','−√3/2','sin(360° − 60°) = −sin 60°'],['cos 315°','√2/2','cos(360° − 45°) = cos 45°'],['tg 225°','1','tg(180° + 45°) = tg 45°'],['tg 150°','−√3/3','tg(180° − 30°) = −tg 30°'],['cos 150°','−√3/2','cos(180° − 30°) = −cos 30°'],['sin 135°','√2/2','sin(180° − 45°) = sin 45°'],['sin 330°','−1/2','sin(360° − 30°) = −sin 30°'],['cos 210°','−√3/2','cos(180° + 30°) = −cos 30°'],['tg 300°','−√3','tg(360° − 60°) = −tg 60°'],['sin 240°','−√3/2','sin(180° + 60°) = −sin 60°'],['tg 135°','−1','tg(180° − 45°) = −tg 45°'],['cos 330°','√3/2','cos(360° − 30°) = cos 30°']];
+    const [e,a,s]=pk(T);const op=a[0]==='−'?a.slice(1):'−'+a;return mq(tp('Hisoblang: {e}',{e}),a,[op,...shf(['1/2','−1/2','√2/2','−√2/2','√3/2','−√3/2','1','−1','√3','√3/3'])],e+' = '+s+' = '+a)}],
+ vekt:[
+  ()=>{let [x,y,z]=pk(PT3);if(Ri(0,1))[x,y]=[y,x];x*=pk([1,-1]);y*=pk([1,-1]);return mq(tp('a⃗{p} vektorning uzunligini toping.',{p:pt(x,y)}),String(z),[String(Math.abs(x)+Math.abs(y)),String(z+1),String(z*z),String(Math.abs(Math.abs(x)-Math.abs(y))),String(z-1)],'|a⃗| = √('+par(x)+'² + '+par(y)+'²) = √'+(z*z)+' = '+z)},
+  ()=>{const x1=nz(-6,6),y1=nz(-6,6),x2=nz(-6,6),y2=nz(-6,6);const d=x1*x2+y1*y2;return mq(tp('a⃗{a} va b⃗{b} vektorlarning skalyar ko‘paytmasini toping.',{a:pt(x1,y1),b:pt(x2,y2)}),mf(d),[mf(x1*x2-y1*y2),mf(x1*y2+x2*y1),mf(x1+x2+y1+y2),mf(-d),mf(d+1)],'a⃗ · b⃗ = '+mf(x1)+' · '+par(x2)+' + '+par(y1)+' · '+par(y2)+' = '+mf(d))},
+  ()=>{const k=nz(-3,3),y2=nz(-5,5),x2=nz(-5,5);const m=k*y2,y1=-k*x2;return mq(tp('m ning qanday qiymatida a⃗(m; {y}) va b⃗{b} vektorlar perpendikulyar bo‘ladi?',{y:mf(y1),b:pt(x2,y2)}),mf(m),[mf(-m),mf(m+1),mf(y1),mf(x2*y2),mf(m*2)],'a⃗ · b⃗ = 0 → '+(x2===1?'':x2===-1?'−':mf(x2))+'m '+sgn(y1*y2)+' = 0 → m = '+mf(m))},
+  ()=>{let [dx,dy,z]=pk(PT3);if(Ri(0,1))[dx,dy]=[dy,dx];const x1=Ri(-5,5),y1=Ri(-5,5),x2=x1+dx*pk([1,-1]),y2=y1+dy*pk([1,-1]);return mq(tp('A{a} va B{b} nuqtalar orasidagi masofani toping.',{a:pt(x1,y1),b:pt(x2,y2)}),String(z),[String(dx+dy),String(z+1),String(z*z),String(z+2),String(Math.abs(dx-dy))],'AB = √(('+mf(x2)+' − '+par(x1)+')² + ('+mf(y2)+' − '+par(y1)+')²) = √('+dx+'² + '+dy+'²) = '+z)},
+  ()=>{const x1=Ri(-8,8),y1=Ri(-8,8),x2=x1+2*nz(-5,5),y2=y1+2*nz(-5,5);const mx=(x1+x2)/2,my=(y1+y2)/2;return mq(tp('A{a} va B{b} nuqtalar berilgan. AB kesma o‘rtasining koordinatalarini toping.',{a:pt(x1,y1),b:pt(x2,y2)}),pt(mx,my),[pt(my,mx),pt(x1+x2,y1+y2),pt((x2-x1)/2,(y2-y1)/2),pt(-mx,-my),pt(mx+1,my-1)],'M = (('+mf(x1)+' + '+par(x2)+') / 2; ('+mf(y1)+' + '+par(y2)+') / 2) = '+pt(mx,my))},
+  ()=>{const a=nz(-5,5),b=nz(-5,5),r=Ri(1,7);const F=a*a+b*b-r*r;const eq=poly([[1,'x²'],[1,'y²'],[-2*a,'x'],[-2*b,'y'],[F,'']])+' = 0';const can=sqx(a,'x')+' + '+sqx(b,'y')+' = '+r*r;
+    return Ri(0,1)?mq(tp('{e} aylananing radiusini toping.',{e:eq}),String(r),[String(r*r),String(r+1),String(Math.abs(F)),String(2*r),String(r+2)],can+' → R = '+r)
+      :mq(tp('{e} aylana markazining koordinatalarini toping.',{e:eq}),pt(a,b),[pt(-a,-b),pt(b,a),pt(2*a,2*b),pt(a,-b),pt(-a,b)],tp('{c} → markazi {m}',{c:can,m:pt(a,b)}))},
+  ()=>{const x1=Ri(-5,5),y1=Ri(-5,5),x2=x1+nz(-6,6),y2=y1+nz(-6,6);const k=fr(y2-y1,x2-x1);return mq(tp('A{a} va B{b} nuqtalardan o‘tuvchi to‘g‘ri chiziqning burchak koeffitsiyentini toping.',{a:pt(x1,y1),b:pt(x2,y2)}),k,[fr(x2-x1,y2-y1),fr(y1-y2,x2-x1),fr(y2-y1+1,x2-x1),fr(y2-y1,x2-x1+1)],'k = ('+mf(y2)+' − '+par(y1)+') / ('+mf(x2)+' − '+par(x1)+') = '+k)}],
+ fun:[
+  ()=>{const a=nz(-7,7),t=Ri(0,3);const A=mf(a),M=mf(-a),xa='x '+sgn(-a),ax=A+' − x';const F=[['√('+xa+')','['+A+'; +∞)'],['√('+ax+')','(−∞; '+A+']'],['1 / √('+xa+')','('+A+'; +∞)'],['lg('+ax+')','(−∞; '+A+')']][t];
+    return mq(tp('y = {f} funksiyaning aniqlanish sohasini toping.',{f:F[0]}),F[1],shf(['['+A+'; +∞)','('+A+'; +∞)','(−∞; '+A+']','(−∞; '+A+')','['+M+'; +∞)','(−∞; '+M+']']),['x ≥ ','x ≤ ','x > ','x < '][t]+A+' → '+F[1])},
+  ()=>{const a=nz(-3,4);let b=Ri(-6,6);if(a===1&&!b)b=2;const x=Ri(-3,4);const f=v=>a*v+b;const r=f(f(x));return mq(tp('f(x) = {f} bo‘lsa, f(f({x})) ni toping.',{f:poly([[a,'x'],[b,'']]),x:mf(x)}),mf(r),[mf(f(x)),mf(f(x)*f(x)),mf(a*a*x+b),mf(r+b),mf(-r),mf(r+1)],'f('+mf(x)+') = '+mf(f(x))+',  f('+mf(f(x))+') = '+mf(r))},
+  ()=>{const a=pk([2,3,4,5]),b=nz(-9,9);const B='x '+sgn(-b),Bm='x '+sgn(b);const f=poly([[a,'x'],[b,'']]);return mq(tp('f(x) = {f} funksiyaga teskari funksiyani toping.',{f}),'('+B+') / '+a,['('+Bm+') / '+a,poly([[a,'x'],[-b,'']]),'x / '+a+' '+sgn(-b),'('+B+') · '+a],'y = '+f+' → x = (y '+sgn(-b)+') / '+a+' → f⁻¹(x) = ('+B+') / '+a)},
+  ()=>{const m=nz(-5,5),n=Ri(-8,8);const b=-2*m,c=m*m+n;return mq(tp('y = {f} parabola uchining koordinatalarini toping.',{f:poly([[1,'x²'],[b,'x'],[c,'']])}),pt(m,n),[pt(-m,n),pt(m,c),pt(n,m),pt(-m,-n),pt(b,c),pt(m,n+1)],'x₀ = −b / 2a = '+mf(m)+',  y₀ = y('+mf(m)+') = '+mf(n))},
+  ()=>{const J=['y = x²','y = cos x','y = |x|','y = x⁴ − 3x²','y = x² + 5'],T=['y = x³','y = sin x','y = x³ − x','y = 1/x','y = tg x'],N=['y = x² + x','y = x + 1','y = 2ˣ','y = √x','y = (x − 1)²'];
+    if(Ri(0,1)){const a=pk(J);return mq(tp('Quyidagi funksiyalardan qaysi biri juft?',{}),a,shf([...T,...N]),tp('f(−x) = f(x) bo‘lgani uchun {f} — juft funksiya',{f:a}))}
+    const a=pk(T);return mq(tp('Quyidagi funksiyalardan qaysi biri toq?',{}),a,shf([...J,...N]),tp('f(−x) = −f(x) bo‘lgani uchun {f} — toq funksiya',{f:a}))},
+  ()=>{const p=nz(-4,4),a=nz(-4,5),b=Ri(-7,7),t=Ri(-3,6);const r=a*(t-p)+b;return mq(tp('f({e}) = {g} bo‘lsa, f({t}) ni toping.',{e:'x '+sgn(p),g:poly([[a,'x'],[b,'']]),t:mf(t)}),mf(r),[mf(a*t+b),mf(a*(t+p)+b),mf(r+1),mf(-r),mf(r-a)],'x '+sgn(p)+' = '+mf(t)+' → x = '+mf(t-p)+' → f('+mf(t)+') = '+mf(r))}],
+ matn:[
+  ()=>{const v1=pk([40,50,60,70,80,90]),v2=pk([45,55,60,65,75,80]),t=Ri(2,5);const S=(v1+v2)*t;return mq(tp('Ikki shahar orasidagi masofa {S} km. Ulardan bir vaqtda bir-biriga qarab {a} km/soat va {b} km/soat tezlikda ikki avtomobil yo‘lga chiqdi. Necha soatdan keyin ular uchrashadi?',{S,a:v1,b:v2}),soat(t),[soat(t+1),soat(t-1),soat(mf(S/Math.max(v1,v2),1)),soat(t*2)],tp('t = S / (v₁ + v₂) = {S} / {v} = {t} soat',{S,v:v1+v2,t}))},
+  ()=>{const [a,b,t]=pk([[3,6,2],[4,12,3],[6,12,4],[10,15,6],[12,24,8],[20,30,12],[6,3,2],[12,4,3],[15,10,6],[5,20,4],[9,18,6],[8,24,6]]);return mq(tp('Birinchi ishchi ishni {a} soatda, ikkinchisi {b} soatda bajaradi. Ikkalasi birgalikda ishlasa, ishni necha soatda bajaradi?',{a,b}),soat(t),[soat(mf((a+b)/2,1)),soat(a+b),soat(t+1),soat(Math.abs(a-b)),soat(t*2)],tp('1/{a} + 1/{b} = 1/{t} → {t} soat',{a,b,t}))},
+  ()=>{let S,x,m,F;do{m=pk([2,3]);S=Ri(4,14);x=Ri(1,12);F=m*S+(m-1)*x}while(F>70||F<25);return mq(tp('Ota {F} yoshda, o‘g‘li {S} yoshda. Necha yildan keyin ota o‘g‘lidan {m} marta katta bo‘ladi?',{F,S,m}),String(x),[String(x+2),String(F-S),String(Math.max(1,x-2)),String(x+5),String(x+1)],tp('{F} + x = {m}({S} + x) → x = {x}',{F,S,m,x}))},
+  ()=>{const [a,p,b]=pk([[4,20,1],[6,15,3],[8,25,2],[10,30,5],[5,40,5],[3,50,2],[12,10,3],[9,20,3],[2,60,4],[6,40,2]]);const r=a*p/(a+b);return mq(tp('{a} kg {p}% li tuzli eritmaga {b} kg suv qo‘shildi. Hosil bo‘lgan eritmada tuz necha foiz?',{a,p,b}),mf(r,1)+'%',[mf(p-b,1)+'%',mf(p*b/(a+b),1)+'%',mf(p/2,1)+'%',mf(r+5,1)+'%',mf(r-2,1)+'%'],tp('Tuz: {a} · {p}% = {s} kg;  {s} / {m} · 100% = {r}%',{a,p,s:mf(a*p/100,2),m:a+b,r:mf(r,1)}))},
+  ()=>{const v=pk([12,15,18,20,24]),u=pk([2,3,4]),t=Ri(2,5);const S=(v+u)*t;return mq(tp('Qayiqning turg‘un suvdagi tezligi {v} km/soat, daryo oqimining tezligi {u} km/soat. Qayiq oqim bo‘yicha {S} km yo‘lni necha soatda bosib o‘tadi?',{v,u,S}),soat(t),[soat(mf(S/v,1)),soat(mf(S/(v-u),1)),soat(t+1),soat(t*2)],tp('t = S / (v + u) = {S} / {w} = {t} soat',{S,w:v+u,t}))},
+  ()=>{const p=pk([10,20,25,30,40,50]),x=pk([100,120,150,200,250,300,400,500])*1000;const y=Math.round(x*(100+p)/100);return mq(tp('Mahsulot narxi {p}% oshirilgandan keyin {y} so‘m bo‘ldi. Dastlabki narxini toping.',{p,y:bs(BigInt(y))}),tp('{x} so‘m',{x:bs(BigInt(x))}),[tp('{x} so‘m',{x:bs(BigInt(Math.round(y*(1-p/100))))}),tp('{x} so‘m',{x:bs(BigInt(y-p*1000))}),tp('{x} so‘m',{x:bs(BigInt(x+10000))}),tp('{x} so‘m',{x:bs(BigInt(x-10000))})],tp('x · (1 + {p}/100) = {y} → x = {x}',{p,y:bs(BigInt(y)),x:bs(BigInt(x))}))}]});
+MT_TOP.splice(1,0,['son','🔣 Sonlar va kasrlar']);MT_TOP.splice(3,0,['matn','📝 Matnli masalalar']);MT_TOP.splice(5,0,['modul','📏 Modul va ildizlar']);
+MT_TOP.splice(9,0,['trtg','🔄 Trigonometrik tenglamalar'],['fun','📉 Funksiyalar']);MT_TOP.splice(13,0,['vekt','➡️ Vektorlar va koordinatalar']);
 let mt={top:'mix',n:10,qs:null,i:0,ans:[],t0:0,best:{}};
 try{mt.best=JSON.parse(localStorage.getItem('koinot-mt')||'{}')||{}}catch(e){}
 function mtGen(){const keys=mt.top==='mix'?Object.keys(MG):[mt.top];const out=[],seen=new Set();let g=0;
