@@ -56,7 +56,8 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
   <div>
     <div class="ttlrow"><button id="backb" type="button" hidden aria-label="Назад">‹</button><h1>Земля</h1><button id="langb" type="button" aria-label="Язык: русский / oʻzbekcha">UZ</button></div>
     <p class="sub" id="hint">Рисуются страны…</p>
-    <nav id="modes" aria-label="Вид"><button type="button" data-m="earth" aria-pressed="true">Земля</button><button type="button" data-m="astro" aria-pressed="false">Астрономия</button><button type="button" data-m="phys" aria-pressed="false">Физика</button></nav>
+    <nav id="modes" aria-label="Вид"><button type="button" data-m="earth" aria-pressed="true">Земля</button><button type="button" data-m="astro" aria-pressed="false">Астрономия</button><button type="button" data-m="phys" aria-pressed="false">Физика</button><button type="button" data-m="math" aria-pressed="false">Математика</button></nav>
+    <nav id="mathNav" hidden aria-label="Разделы математики"><button type="button" data-x="mgraph">📈 Графики</button><button type="button" data-x="msolve">🧮 Решатель</button><button type="button" data-x="mform">📚 Формулы</button><button type="button" data-x="mtest">📝 Тесты</button></nav>
     <nav id="earthNav" aria-label="Разделы о Земле"><button type="button" data-e="earth" aria-pressed="true">🌍 Глобус</button><button type="button" data-e="erec">🏔 Рекорды</button><button type="button" data-e="evolc">🌋 Вулканы и землетрясения</button><button type="button" data-e="eclim">🌡 Климат</button><button type="button" data-e="euz">🇺🇿 Узбекистан</button><button type="button" data-e="eflag">🏳️ Тест по флагам</button></nav>
     <nav id="astroNav" hidden aria-label="Разделы астрономии"><button type="button" data-a="solar">Солнечная система</button><button type="button" data-a="galaxy">Млечный Путь</button><button type="button" data-a="sky">Небо</button><button type="button" data-a="seasons">Времена года</button><button type="button" data-a="eclipse">Луна и затмения</button><button type="button" data-a="scale">Размеры</button><button type="button" data-a="aweight">Ваш вес на планетах</button><button type="button" data-a="astar">Жизнь звезды</button><button type="button" data-a="amoon">Лунный календарь</button><button type="button" data-a="ahist">История космоса</button><button type="button" data-a="acal">📅 Небо 2027 года</button><button type="button" data-a="amars">🔴 Марс</button><button type="button" data-a="aexo">🪐 Экзопланеты</button><button type="button" data-a="arock">🚀 Ракеты</button><button type="button" data-a="amyth">✨ Легенды</button></nav>
     <nav id="physNav" hidden aria-label="Опыты по физике"><button type="button" id="labAll" class="all" aria-pressed="false">🔬 Лаборатории</button><button type="button" data-p="formulas" class="fbtn">ƒ Формулы</button><button type="button" data-p="pbilim" class="fbtn">📖 Знания</button><i>Механика</i><button type="button" data-p="motion">Движение</button><button type="button" data-p="gravity">Тяготение</button><button type="button" data-p="projectile">Бросок</button><button type="button" data-p="pendulum">Маятник</button><button type="button" data-p="spring">Пружина</button><button type="button" data-p="incline">Наклонная плоскость</button><button type="button" data-p="lever">Рычаг</button><button type="button" data-p="collision">Импульс</button><button type="button" data-p="energy">Энергия</button><button type="button" data-p="archimedes">Архимед</button><button type="button" data-p="press">Гидравлический пресс</button><button type="button" data-p="launch">Космическая скорость</button><i>Теплота</i><button type="button" data-p="heatq">Количество теплоты</button><button type="button" data-p="states">Агрегатные состояния</button><button type="button" data-p="gas">Газовые законы</button><i>Электричество и магнетизм</i><button type="button" data-p="coulomb">Заряды</button><button type="button" data-p="circuit">Электрическая цепь</button><button type="button" data-p="capacitor">Конденсатор</button><button type="button" data-p="magnet">Магнитное поле</button><button type="button" data-p="induction">Индукция</button><button type="button" data-p="transformer">Трансформатор</button><i>Оптика и волны</i><button type="button" data-p="mirror">Зеркало</button><button type="button" data-p="refraction">Преломление</button><button type="button" data-p="lens">Линза</button><button type="button" data-p="prism">Призма</button><button type="button" data-p="sound">Звук</button><button type="button" data-p="waves">Интерференция</button><button type="button" data-p="emspec">Шкала ЭМ-волн</button><i>Атомная физика</i><button type="button" data-p="photo">Фотоэффект</button><button type="button" data-p="decay">Радиоактивность</button><button type="button" data-p="atom">Строение атома</button><i>Земля</i><button type="button" data-p="layers">Недра Земли</button></nav>
@@ -438,6 +439,51 @@ body:not([data-mode=earth]) #quiz{display:none!important}
 .lwch circle{fill:#4aa3ff;stroke:#fff;stroke-width:1.5}
 .lwact .icb{font-size:13.5px;padding:0 8px}
 .lwcm[hidden]{display:none!important}
+#mathNav{pointer-events:auto;display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;-webkit-overflow-scrolling:touch}
+#mathNav[hidden]{display:none}
+#mathNav button{flex:1 0 auto;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid rgba(181,156,255,.5);background:rgba(181,156,255,.1);color:#e4dcff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#mathNav button[aria-pressed=true]{background:#b59cff;border-color:#b59cff;color:#140a2e}
+html[lang=ru] #modes button{padding:0 7px}
+.mgfam{margin-bottom:8px}
+.mgbox{padding:10px}
+.mgfx{font-size:18px;font-weight:700;color:#ffe2b8;text-align:center;margin:2px 0 8px;min-height:24px}
+.mgcv{position:relative}
+#mgc{display:block;width:100%;height:300px;border-radius:10px;touch-action:none;border:1px solid var(--line)}
+.mgz{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:5px}
+.mgz button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:rgba(12,17,30,.88);color:#fff;font-size:18px;cursor:pointer}
+.mgs{display:block;margin-top:10px;font-size:14px;color:#cfd6e4}
+.mgs span b{color:#ffb547;font-size:15px}
+.mgs input[type=range]{display:block;width:100%;margin-top:2px;accent-color:#ffb547;height:30px}
+.mgin{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;color:#ffe2b8}
+.mgin input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:17px;padding:0 10px}
+.mgex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mgex button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6e4;font-size:13px;cursor:pointer}
+.mglg{margin-top:10px!important}.mglg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 6px;vertical-align:0}
+.msrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msi{flex:1;min-width:70px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
+.msi.w{flex-basis:100%}
+.msi input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:17px;text-align:center;width:100%}
+.msi input:focus{outline:2px solid #4aa3ff;border-color:#4aa3ff}
+.mssel{margin-top:10px}
+.mss{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:#cfd6e4}.mss li{margin-bottom:4px}
+.msans{margin-top:10px;background:rgba(125,220,160,.12);border:1px solid rgba(125,220,160,.4);border-radius:10px;padding:10px 12px;font-size:17px;font-weight:700;color:#d4f5e0;line-height:1.45}
+.msans small{font-size:13px;font-weight:500;color:#9fd0c4}
+.msdl{margin-top:10px}
+.mfl{margin-top:6px}
+.mfl div{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px;color:#ffe9c7;line-height:1.45}
+.mfl div:last-child{border-bottom:0}
+.mfl .mc{color:var(--dim);font-size:12.5px}
+.mtop{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mtop button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(12,17,30,.9);color:#e9eef7;font-size:13.5px;font-weight:600;text-align:left;padding:6px 10px;cursor:pointer}
+.mtop button[aria-pressed=true]{border-color:#ffb547;background:rgba(255,181,71,.16)}
+.mtop small{display:block;color:#7ddca0;font-weight:500;font-size:11.5px;margin-top:2px}
+.mtgo{margin-top:14px}
+.mtbar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-bottom:8px}.mtbar i{display:block;height:100%;background:#ffb547}
+.ic p.mtq{font-size:16.5px;color:#fff;line-height:1.5;margin-top:0}
+.mtopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mto{display:flex;align-items:center;gap:10px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e9eef7;font-size:16px;text-align:left;padding:6px 12px;cursor:pointer}
+.mto span{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700;font-size:13px}
+.mto.ok{background:#1f8f4e;border-color:#2fbf6a;color:#fff}.mto.no{background:#8f2a2a;border-color:#c94a4a;color:#fff}
 </style>
 <div id="search" hidden role="dialog" aria-label="Поиск"><div class="sbar"><input id="sq" type="search" placeholder="Страна, столица, область или океан…" autocomplete="off" aria-label="Поисковый запрос"><button id="sclose" type="button" aria-label="Закрыть">×</button></div><div id="sres"></div></div>
 <div id="cmap" hidden role="dialog" aria-label="Карта страны">
@@ -1703,7 +1749,8 @@ $('speed').oninput=e=>{st.speed=+e.target.value;syncUI()};
 document.querySelectorAll('#physNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.p));
 document.querySelectorAll('#astroNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.a));
 document.querySelectorAll('#earthNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.e));
-document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m==='phys'?(inSinf(lastPhys)?lastPhys:(document.querySelector('#physNav button[data-p]:not([hidden])')||{dataset:{p:lastPhys}}).dataset.p):b.dataset.m==='astro'?lastAstro:b.dataset.m);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+document.querySelectorAll('#mathNav button').forEach(b=>b.onclick=()=>setMode(b.dataset.x));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m==='phys'?(inSinf(lastPhys)?lastPhys:(document.querySelector('#physNav button[data-p]:not([hidden])')||{dataset:{p:lastPhys}}).dataset.p):b.dataset.m==='astro'?lastAstro:b.dataset.m==='math'?(window.lastMath||'mgraph'):b.dataset.m);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const p=b.closest('section');p.classList.toggle('min');b.setAttribute('aria-expanded',!p.classList.contains('min'));voT=0});
 $('earthMore').onclick=()=>{document.querySelector('header details').open=false;select(null);st.playing=false;syncUI();planetCard('earth')};
 $('issb').onclick=()=>{issOn=!issOn;issG.visible=issOn;$('issb').setAttribute('aria-pressed',issOn)};
@@ -1761,7 +1808,7 @@ const hdrEl=document.querySelector('header');let voT=0,voKey='';
 function viewOffset(now){
   if(now-voT<250)return;voT=now;
   const W=stage.clientWidth,H=stage.clientHeight;
-  let top=0;for(const e of [hdrEl.querySelector('h1'),$('hint'),$('modes'),$('earthNav'),$('physNav'),$('astroNav')]){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.left<W/2&&r.bottom>top)top=r.bottom}
+  let top=0;for(const e of [hdrEl.querySelector('h1'),$('hint'),$('modes'),$('mathNav'),$('earthNav'),$('physNav'),$('astroNav')]){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.left<W/2&&r.bottom>top)top=r.bottom}
   hdrBottom=top;
   const br=$('bar').getBoundingClientRect();let bot=br.height?br.top:H;
   for(const id of ['card','season','moonP','scaleP','skyP','layP','magP']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(r.height&&r.left<W/2&&r.right>W/2&&r.top<bot)bot=r.top}
@@ -1985,8 +2032,9 @@ function setMode(m){
   document.querySelector('h1').textContent=({earth:'Земля',solar:'Солнечная система',galaxy:'Млечный Путь',sky:'Звёздное небо',gravity:'Лаборатория тяготения',launch:'Космическая скорость',layers:'Недра Земли',magnet:'Магнитное поле',seasons:'Времена года',eclipse:'Фазы Луны и затмения',scale:'Размеры и расстояния'})[m]||LABTITLE[m];
   $('hint').textContent=({earth:'Нажмите на страну, область или океан',solar:'Нажмите на планету или Солнце — появятся сведения',galaxy:'Нажмите на рукав, центр или значок Солнца — появятся сведения',sky:'Вид из места «'+LOC.name+'». Осматривайтесь, нажмите на звезду',gravity:'Измените высоту и массу',launch:'Выберите скорость и нажмите «Запуск»',layers:'Нажмите на слой в разрезе',magnet:'Покрутите',seasons:'Выберите дату или нажмите ▶. Нажмите на Землю — она приблизится',eclipse:'Выберите возраст Луны или нажмите ▶. Попробуйте кнопки затмений',scale:'Листайте влево-вправо, нажмите на планету',aweight:'Введите свою массу — узнайте, что покажут весы на каждой планете',astar:'Выберите тип звезды — стадии сменяются сами',amoon:'Сегодняшняя Луна, месячный календарь и метеорные потоки',ahist:'От древних учёных до телескопа «Джеймс Уэбб»'})[m]||(window.HINTX||{})[m]||'Меняйте значения и наблюдайте результат';
   labBox.style.display=m==='earth'?'':'none';pLabBox.style.display=m==='solar'?'':'none';gLabBox.style.display=m==='galaxy'?'':'none';zLabBox.style.display=m==='seasons'?'':'none';$('season').hidden=m!=='seasons';eLabBox.style.display=m==='eclipse'?'':'none';$('moonP').hidden=m!=='eclipse';cLabBox.style.display=m==='scale'?'':'none';$('scaleP').hidden=m!=='scale';kLabBox.style.display=m==='sky'?'':'none';$('skyP').hidden=m!=='sky';
-  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m||(b.dataset.m==='earth'&&(window.EARTH2||[]).includes(m))||(b.dataset.m==='phys'&&PHYS.includes(m))||(b.dataset.m==='astro'&&ASTRO.includes(m))));
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m||(b.dataset.m==='earth'&&(window.EARTH2||[]).includes(m))||(b.dataset.m==='phys'&&PHYS.includes(m))||(b.dataset.m==='astro'&&ASTRO.includes(m))||(b.dataset.m==='math'&&(window.MATH||[]).includes(m))));
   {const isE=m==='earth'||(window.EARTH2||[]).includes(m);$('earthNav').hidden=!isE;document.querySelectorAll('#earthNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===m));if(isE){const eb=document.querySelector('#earthNav [data-e="'+m+'"]');if(eb)eb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}
+  {const isM=(window.MATH||[]).includes(m);if(isM)window.lastMath=m;$('mathNav').hidden=!isM;document.querySelectorAll('#mathNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===m));}
   {const isA=ASTRO.includes(m);if(isA)lastAstro=m;$('astroNav').hidden=!isA;document.querySelectorAll('#astroNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===m));if(isA){const ab=document.querySelector('#astroNav [data-a="'+m+'"]');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}
   const isP=PHYS.includes(m);if(isP)lastPhys=m;$('physNav').hidden=!isP;document.querySelectorAll('#physNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===m));$('labAll').setAttribute('aria-pressed',String(isP&&m!=='formulas'&&m!=='pbilim'));
   lab.style.display=LAB2D.includes(m)?'block':'none';document.body.dataset.l2=LAB2D.includes(m)?'1':'0';
@@ -4031,7 +4079,7 @@ function infoRender(k){
   let h='';
   if(d.tabs.length>1)h+='<div class="sinfSeg itabs">'+d.tabs.map((t,i)=>'<button type="button" data-it="'+i+'" aria-pressed="'+(i===ti)+'">'+t[0]+'</button>').join('')+'</div>';
   h+='<div class="ibody">'+d.tabs[ti][1]()+'</div>';
-  P.innerHTML=h;P.scrollTop=0;
+  P.innerHTML=h;P.scrollTop=0;if(d.after)d.after(P,ti);
   const a=P.querySelector('.itabs [aria-pressed=true]');if(a)a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-a.parentNode.clientWidth/2+a.clientWidth/2);
 }
 function showOnGlobe(lat,lon,name){
@@ -4744,6 +4792,420 @@ function lwDlg(){
   const W=LW.filter(w=>w.g.some(g=>String(g[0])===labSinf));if(!W.length)return'';
   return head+W.map(w=>{const g=w.g.find(x=>String(x[0])===labSinf);return'<button type="button" data-lw="'+w.id+'">'+w.t+'<span>'+g[1]+' · расчёт и отчёт</span></button>'}).join('')+'</div>';
 }
+
+/* ===== MATEMATIKA (abituriyentlar uchun) ===== */
+var MATH=['mgraph','msolve','mform','mtest'];
+const tp=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
+const gcdI=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+const mneg=s=>String(s).replace(/^-/,'−');
+const mf=(v,d=4)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');if(s==='-0')s='0';return mneg(s).replace('.',',')};
+function Qf(n,d){d=d==null?1:d;if(d<0){n=-n;d=-d}const g=gcdI(n,d);return{n:n/g,d:d/g}}
+function toQ(x,md){md=md||1000;if(!isFinite(x))return null;for(let d=1;d<=md;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return Qf(n,d)}return null}
+const qs=q=>q.d===1?mneg(q.n):mneg(q.n)+'/'+q.d;
+const fx=(x,d)=>{const q=toQ(x,200);return q?qs(q):'≈ '+mf(x,d||3)};
+const fxs=(x,d)=>{const q=toQ(x,200);return q?qs(q):mf(x,d||3)};
+const fpi=x=>{const q=toQ(x,100);if(!q)return mf(x*Math.PI,3);if(q.n===0)return'0';const nn=q.n===1?'':q.n===-1?'−':mneg(q.n);return nn+'π'+(q.d>1?'/'+q.d:'')};
+function poly(terms){let s='';for(const [c,v] of terms){if(!c&&c!==undefined)continue;if(c===0)continue;const a=Math.abs(c),sg=c<0?'−':'+';const cs=(a===1&&v)?'':mf(a,3);s+=(s?' '+sg+' ':(c<0?'−':''))+cs+v}return s||'0'}
+const ivl=(a,b,lc,rc)=>(lc?'[':'(')+a+'; '+b+(rc?']':')');
+const INF='+∞',NINF='−∞';
+
+/* ---------- 1. GRAFIKLAR ---------- */
+/* p: [nom, min, max, qadam, boshlang‘ich] */
+const GF={
+ lin:{n:'Линейная',p:[['k',-5,5,0.5,1],['b',-5,5,0.5,1]],f:(x,P)=>P.k*x+P.b,
+  fx:P=>'y = '+poly([[P.k,'x'],[P.b,'']]),
+  pr(P){const r=[['Область определения','D(y) = R'],['Область значений',P.k?'E(y) = R':'E(y) = {'+mf(P.b)+'}']];
+   r.push(['Нули',P.k?'x = '+fxs(-P.b/P.k):(P.b?'нет':'все x')]);r.push(['Пересечение с осью Oy','(0; '+mf(P.b)+')']);
+   r.push(['Монотонность',P.k>0?'возрастающая':P.k<0?'убывающая':'постоянная']);r.push(['Угловой коэффициент','k = '+mf(P.k)+', угол наклона ≈ '+mf(Math.atan(P.k)*180/Math.PI,1)+'°']);return r},
+  pts:P=>P.k?[[-P.b/P.k,0,'r']]:[],pts2:P=>[[0,P.b,'y']]},
+ kv:{n:'Квадратичная',p:[['a',-3,3,0.5,1],['b',-6,6,0.5,-2],['c',-6,6,0.5,-3]],f:(x,P)=>P.a*x*x+P.b*x+P.c,
+  fx:P=>'y = '+poly([[P.a,'x²'],[P.b,'x'],[P.c,'']]),
+  pr(P){if(!P.a)return[['Примечание','При a = 0 функция не квадратичная, а линейная.']];
+   const D=P.b*P.b-4*P.a*P.c,x0=-P.b/(2*P.a),y0=P.c-P.b*P.b/(4*P.a);
+   const r=[['Дискриминант','D = b² − 4ac = '+mf(D)],['Вершина','('+fxs(x0)+'; '+fxs(y0)+')'],['Ось симметрии','x = '+fxs(x0)]];
+   if(D>0){const s=Math.sqrt(D),a=(-P.b-s)/(2*P.a),b=(-P.b+s)/(2*P.a);r.push(['Нули','x₁ '+(toQ(Math.min(a,b),200)?'= ':'')+fx(Math.min(a,b))+';  x₂ '+(toQ(Math.max(a,b),200)?'= ':'')+fx(Math.max(a,b))])}
+   else if(D===0)r.push(['Нули','x = '+fxs(x0)+' (один корень)']);else r.push(['Нули','нет (D < 0)']);
+   r.push(['Область значений',P.a>0?'E(y) = '+ivl(fxs(y0),INF,1,0):'E(y) = '+ivl(NINF,fxs(y0),0,1)]);
+   r.push(['Монотонность',P.a>0?tp('убывает на {a}, возрастает на {b}',{a:ivl(NINF,fxs(x0),0,1),b:ivl(fxs(x0),INF,1,0)}):tp('возрастает на {a}, убывает на {b}',{a:ivl(NINF,fxs(x0),0,1),b:ivl(fxs(x0),INF,1,0)})]);
+   r.push(['Ветви',P.a>0?'вверх (a > 0)':'вниз (a < 0)']);return r},
+  pts(P){if(!P.a)return[];const D=P.b*P.b-4*P.a*P.c;if(D<0)return[];const s=Math.sqrt(D);return[[(-P.b-s)/(2*P.a),0,'r'],[(-P.b+s)/(2*P.a),0,'r']]},
+  pts2:P=>P.a?[[-P.b/(2*P.a),P.c-P.b*P.b/(4*P.a),'v'],[0,P.c,'y']]:[[0,P.c,'y']]},
+ hyp:{n:'Гипербола',p:[['k',-6,6,0.5,2],['m',-4,4,0.5,0],['n',-4,4,0.5,0]],f:(x,P)=>P.k/(x-P.m)+P.n,
+  fx:P=>'y = '+mf(P.k)+' / '+(P.m?'(x '+(P.m>0?'− ':'+ ')+mf(Math.abs(P.m))+')':'x')+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){if(!P.k)return[['Примечание','При k = 0 функция постоянна: y = n.']];
+   const r=[['Область определения','x ≠ '+mf(P.m)+', т. е. '+ivl(NINF,mf(P.m),0,0)+' ∪ '+ivl(mf(P.m),INF,0,0)],['Область значений','y ≠ '+mf(P.n)],['Асимптоты','x = '+mf(P.m)+' (вертикальная), y = '+mf(P.n)+' (горизонтальная)']];
+   r.push(['Нули',P.n?'x = '+fxs(P.m-P.k/P.n):'нет']);r.push(['Монотонность',P.k>0?'убывает на каждом промежутке':'возрастает на каждом промежутке']);return r},
+  pts:P=>P.k&&P.n?[[P.m-P.k/P.n,0,'r']]:[],pts2:P=>P.m?[[0,-P.k/P.m+P.n,'y']]:[],asy:P=>({x:[P.m],y:[P.n]})},
+ abs:{n:'Модуль',p:[['a',-3,3,0.5,1],['m',-4,4,0.5,1],['n',-4,4,0.5,-2]],f:(x,P)=>P.a*Math.abs(x-P.m)+P.n,
+  fx:P=>'y = '+(P.a===1?'':P.a===-1?'−':mf(P.a))+'|x'+(P.m?(P.m>0?' − ':' + ')+mf(Math.abs(P.m)):'')+'|'+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){const r=[['Область определения','D(y) = R'],['Вершина','('+mf(P.m)+'; '+mf(P.n)+')']];
+   r.push(['Область значений',P.a>0?'E(y) = '+ivl(mf(P.n),INF,1,0):P.a<0?'E(y) = '+ivl(NINF,mf(P.n),0,1):'E(y) = {'+mf(P.n)+'}']);
+   if(P.a){const t=-P.n/P.a;r.push(['Нули',t>0?'x₁ = '+fxs(P.m-t)+';  x₂ = '+fxs(P.m+t):t===0?'x = '+mf(P.m):'нет'])}
+   if(P.a)r.push(['Монотонность',P.a>0?tp('убывает на {a}, возрастает на {b}',{a:ivl(NINF,mf(P.m),0,1),b:ivl(mf(P.m),INF,1,0)}):tp('возрастает на {a}, убывает на {b}',{a:ivl(NINF,mf(P.m),0,1),b:ivl(mf(P.m),INF,1,0)})]);return r},
+  pts(P){if(!P.a)return[];const t=-P.n/P.a;return t>0?[[P.m-t,0,'r'],[P.m+t,0,'r']]:t===0?[[P.m,0,'r']]:[]},pts2:P=>[[P.m,P.n,'v']]},
+ sqrt:{n:'Корень',p:[['a',-3,3,0.5,1],['m',-4,4,0.5,-1],['n',-4,4,0.5,0]],f:(x,P)=>x<P.m?NaN:P.a*Math.sqrt(x-P.m)+P.n,
+  fx:P=>'y = '+(P.a===1?'':P.a===-1?'−':mf(P.a))+'√(x'+(P.m?(P.m>0?' − ':' + ')+mf(Math.abs(P.m)):'')+')'+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){const r=[['Область определения','D(y) = '+ivl(mf(P.m),INF,1,0)],['Начальная точка','('+mf(P.m)+'; '+mf(P.n)+')']];
+   r.push(['Область значений',P.a>0?'E(y) = '+ivl(mf(P.n),INF,1,0):P.a<0?'E(y) = '+ivl(NINF,mf(P.n),0,1):'E(y) = {'+mf(P.n)+'}']);
+   if(P.a){const t=-P.n/P.a;r.push(['Нули',t>=0?'x = '+fxs(P.m+t*t):'нет'])}
+   r.push(['Монотонность',P.a>0?'возрастающая':P.a<0?'убывающая':'постоянная']);return r},
+  pts(P){if(!P.a)return[];const t=-P.n/P.a;return t>=0?[[P.m+t*t,0,'r']]:[]},pts2:P=>[[P.m,P.n,'v']]},
+ exp:{n:'Показательная',p:[['a',0.2,5,0.1,2],['n',-4,4,0.5,0]],f:(x,P)=>Math.pow(P.a,x)+P.n,
+  fx:P=>'y = '+mf(P.a)+'ˣ'+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){if(Math.abs(P.a-1)<1e-9)return[['Примечание','При a = 1 функция постоянна (1ˣ = 1). Основание должно быть a > 0 и a ≠ 1.']];
+   const r=[['Область определения','D(y) = R'],['Область значений','E(y) = '+ivl(mf(P.n),INF,0,0)],['Асимптота','y = '+mf(P.n)+' (горизонтальная)'],['Пересечение с осью Oy','(0; '+mf(1+P.n)+')']];
+   r.push(['Нули',P.n<0?'x = log<sub>'+mf(P.a)+'</sub>'+mf(-P.n)+' '+fx(Math.log(-P.n)/Math.log(P.a)):'нет']);
+   r.push(['Монотонность',P.a>1?'возрастающая (a > 1)':'убывающая (0 < a < 1)']);return r},
+  pts:P=>P.n<0&&Math.abs(P.a-1)>1e-9?[[Math.log(-P.n)/Math.log(P.a),0,'r']]:[],pts2:P=>[[0,1+P.n,'y']],asy:P=>({x:[],y:[P.n]})},
+ log:{n:'Логарифмическая',p:[['a',0.2,5,0.1,2],['m',-4,4,0.5,0]],f:(x,P)=>x<=P.m?NaN:Math.log(x-P.m)/Math.log(P.a),
+  fx:P=>'y = log<sub>'+mf(P.a)+'</sub>'+(P.m?'(x '+(P.m>0?'− ':'+ ')+mf(Math.abs(P.m))+')':' x'),
+  pr(P){if(Math.abs(P.a-1)<1e-9)return[['Примечание','Основание логарифма должно быть a > 0 и a ≠ 1.']];
+   const r=[['Область определения','D(y) = '+ivl(mf(P.m),INF,0,0)],['Область значений','E(y) = R'],['Асимптота','x = '+mf(P.m)+' (вертикальная)'],['Нули','x = '+mf(P.m+1)]];
+   if(P.m<0)r.push(['Пересечение с осью Oy','(0; '+fxs(Math.log(-P.m)/Math.log(P.a))+')']);
+   r.push(['Монотонность',P.a>1?'возрастающая (a > 1)':'убывающая (0 < a < 1)']);return r},
+  pts:P=>Math.abs(P.a-1)>1e-9?[[P.m+1,0,'r']]:[],pts2:()=>[],asy:P=>({x:[P.m],y:[]})},
+ sin:{n:'Синус',p:[['A',-3,3,0.5,1],['k',0.5,4,0.5,1],['n',-3,3,0.5,0]],f:(x,P)=>P.A*Math.sin(P.k*x)+P.n,
+  fx:P=>'y = '+(P.A===1?'':P.A===-1?'−':mf(P.A))+'sin '+(P.k===1?'':mf(P.k))+'x'+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){return[['Область определения','D(y) = R'],['Область значений','E(y) = '+ivl(mf(P.n-Math.abs(P.A)),mf(P.n+Math.abs(P.A)),1,1)],['Наименьший период','T = 2π / k = '+fpi(2/P.k)],['Наибольшее значение',mf(P.n+Math.abs(P.A))],['Наименьшее значение',mf(P.n-Math.abs(P.A))],['Чётность',P.n?'ни чётная, ни нечётная':'нечётная']]},
+  pts:()=>[],pts2:P=>[[0,P.n,'y']]},
+ cos:{n:'Косинус',p:[['A',-3,3,0.5,1],['k',0.5,4,0.5,1],['n',-3,3,0.5,0]],f:(x,P)=>P.A*Math.cos(P.k*x)+P.n,
+  fx:P=>'y = '+(P.A===1?'':P.A===-1?'−':mf(P.A))+'cos '+(P.k===1?'':mf(P.k))+'x'+(P.n?(P.n>0?' + ':' − ')+mf(Math.abs(P.n)):''),
+  pr(P){return[['Область определения','D(y) = R'],['Область значений','E(y) = '+ivl(mf(P.n-Math.abs(P.A)),mf(P.n+Math.abs(P.A)),1,1)],['Наименьший период','T = 2π / k = '+fpi(2/P.k)],['Наибольшее значение',mf(P.n+Math.abs(P.A))],['Наименьшее значение',mf(P.n-Math.abs(P.A))],['Чётность','чётная']]},
+  pts:()=>[],pts2:P=>[[0,P.A+P.n,'y']]},
+ tan:{n:'Тангенс',p:[['A',-3,3,0.5,1],['k',0.5,3,0.5,1]],f:(x,P)=>{const c=Math.cos(P.k*x);return Math.abs(c)<1e-3?NaN:P.A*Math.tan(P.k*x)},
+  fx:P=>'y = '+(P.A===1?'':P.A===-1?'−':mf(P.A))+'tg '+(P.k===1?'':mf(P.k))+'x',
+  pr(P){return[['Область определения','x ≠ '+fpi(0.5/P.k)+' + '+fpi(1/P.k)+'·n, n ∈ Z'],['Область значений','E(y) = R'],['Наименьший период','T = π / k = '+fpi(1/P.k)],['Асимптоты','x = '+fpi(0.5/P.k)+' + '+fpi(1/P.k)+'·n'],['Чётность','нечётная'],['Монотонность',P.A>0?'возрастает на каждом промежутке':'убывает на каждом промежутке']]},
+  pts:()=>[],pts2:()=>[[0,0,'r']],asy:P=>{const xs=[];for(let j=-12;j<=12;j++)xs.push((Math.PI/2+Math.PI*j)/P.k);return{x:xs,y:[]}}},
+ cust:{n:'Своя функция',p:[],custom:1}
+};
+/* xavfsiz ifoda tahlilchisi: + − * / ^, sin cos tg ctg sqrt abs ln log exp, pi, e */
+function mParse(src){
+  const s=String(src).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/×|·/g,'*').replace(/÷|:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/π/g,'pi').replace(/tan/g,'tg').replace(/cot/g,'ctg').replace(/arcsin/g,'asin').replace(/arccos/g,'acos').replace(/arctg/g,'atan');
+  const FN={sin:Math.sin,cos:Math.cos,tg:Math.tan,ctg:x=>1/Math.tan(x),sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp,asin:Math.asin,acos:Math.acos,atan:Math.atan};
+  const T=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;T.push({t:'n',v:parseFloat(s.slice(i,j))});i=j;continue}
+    if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);
+      while(w){let f=null;for(const k of ['asin','acos','atan','sqrt','sin','cos','ctg','tg','abs','exp','ln','log','pi','x','e']){if(w.startsWith(k)){f=k;break}}
+        if(!f)throw new Error('?');if(f==='x')T.push({t:'x'});else if(f==='pi')T.push({t:'n',v:Math.PI});else if(f==='e')T.push({t:'n',v:Math.E});else T.push({t:'f',v:FN[f]});w=w.slice(f.length)}
+      i=j;continue}
+    if('+-*/^()|'.includes(c)){T.push({t:c});i++;continue}
+    throw new Error('?')}
+  /* yashirin ko‘paytirish: 2x, 3(x+1), (x)(x), x sin */
+  const U=[];for(let k=0;k<T.length;k++){const a=U[U.length-1],b=T[k];
+    if(a&&(a.t==='n'||a.t==='x'||a.t===')')&&(b.t==='n'||b.t==='x'||b.t==='f'||b.t==='('))U.push({t:'*'});U.push(b)}
+  let p=0;const peek=()=>U[p],eat=t=>{if(!U[p]||U[p].t!==t)throw new Error('?');p++};
+  function E(){let n=Tm();while(peek()&&(peek().t==='+'||peek().t==='-')){const o=U[p++].t,r=Tm(),l=n;n=o==='+'?(x=>l(x)+r(x)):(x=>l(x)-r(x))}return n}
+  function Tm(){let n=F();while(peek()&&(peek().t==='*'||peek().t==='/')){const o=U[p++].t,r=F(),l=n;n=o==='*'?(x=>l(x)*r(x)):(x=>l(x)/r(x))}return n}
+  function F(){if(peek()&&peek().t==='-'){p++;const a=F();return x=>-a(x)}if(peek()&&peek().t==='+'){p++;return F()}let b=Pw();return b}
+  function Pw(){const b=A();if(peek()&&peek().t==='^'){p++;const e=F();return x=>Math.pow(b(x),e(x))}return b}
+  function A(){const t=peek();if(!t)throw new Error('?');
+    if(t.t==='n'){p++;const v=t.v;return()=>v}if(t.t==='x'){p++;return x=>x}
+    if(t.t==='('){p++;const e=E();eat(')');return e}
+    if(t.t==='|'){p++;const e=E();eat('|');return x=>Math.abs(e(x))}
+    if(t.t==='f'){p++;const f=t.v;let a;if(peek()&&peek().t==='('){p++;a=E();eat(')')}else a=Pw();return x=>f(a(x))}
+    throw new Error('?')}
+  const r=E();if(p!==U.length)throw new Error('?');return r}
+let mg={f:'kv',P:{},sc:32,cx:0,cy:0,expr:'x^3 − 3x',fn:null,err:false};
+function mgP(){const F=GF[mg.f];if(!mg.P[mg.f]){mg.P[mg.f]={};F.p.forEach(q=>mg.P[mg.f][q[0]]=q[4])}return mg.P[mg.f]}
+function mgZeros(f,x0,x1){const out=[];const N=4000,h=(x1-x0)/N;let pa=x0,va=f(pa);
+  for(let i=1;i<=N&&out.length<6;i++){const b=x0+i*h,vb=f(b);
+    if(isFinite(va)&&isFinite(vb)){if(va===0){out.push(pa)}else if(va*vb<0&&Math.abs(va)<1e3&&Math.abs(vb)<1e3){let lo=pa,hi=b,fl=va;for(let k=0;k<60;k++){const m=(lo+hi)/2,fm=f(m);if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}out.push((lo+hi)/2)}}
+    pa=b;va=vb}
+  return out.filter((v,i,a)=>!i||Math.abs(v-a[i-1])>1e-6)}
+function mgFn(){const F=GF[mg.f];if(F.custom){try{mg.fn=mParse(mg.expr);mg.fn(1);mg.err=false}catch(e){mg.fn=null;mg.err=true}return mg.fn}const P=mgP();return x=>F.f(x,P)}
+function mgDraw(){const cv=$('mgc');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#0a0f1d';c.fillRect(0,0,w,h);
+  const sc=mg.sc,X=x=>w/2+(x-mg.cx)*sc,Y=y=>h/2-(y-mg.cy)*sc,ix=px=>(px-w/2)/sc+mg.cx;
+  const st=[0.25,0.5,1,2,5,10,20,50].find(v=>v*sc>=30)||100;
+  c.lineWidth=1;c.font='10px system-ui,sans-serif';
+  const xa=Math.floor(ix(0)/st)*st,xb=ix(w),ya=mg.cy-h/2/sc,yb=mg.cy+h/2/sc;
+  for(let v=xa;v<=xb;v+=st){c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();c.moveTo(X(v),0);c.lineTo(X(v),h);c.stroke()}
+  for(let v=Math.floor(ya/st)*st;v<=yb;v+=st){c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();c.moveTo(0,Y(v));c.lineTo(w,Y(v));c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.3;c.beginPath();c.moveTo(0,Y(0));c.lineTo(w,Y(0));c.moveTo(X(0),0);c.lineTo(X(0),h);c.stroke();
+  c.fillStyle='#8f9bb3';const ay=Math.min(h-4,Math.max(12,Y(0)+12)),ax=Math.min(w-4,Math.max(4,X(0)-4));
+  for(let v=xa;v<=xb;v+=st){if(Math.abs(v)<1e-9)continue;c.textAlign='center';c.fillText(mf(v,2),X(v),ay)}
+  for(let v=Math.floor(ya/st)*st;v<=yb;v+=st){if(Math.abs(v)<1e-9)continue;c.textAlign=X(0)<30?'left':'right';c.fillText(mf(v,2),X(0)<30?ax+8:ax,Y(v)+3)}
+  c.fillStyle='#cfd6e4';c.textAlign='right';c.fillText('x',w-4,Y(0)-5);c.textAlign='left';c.fillText('y',X(0)+5,10);
+  const F=GF[mg.f],f=mgFn();if(!f)return;const P=F.custom?null:mgP();
+  if(!F.custom&&F.asy){const A=F.asy(P);c.strokeStyle='rgba(180,190,210,.5)';c.setLineDash([5,5]);c.lineWidth=1.2;c.beginPath();A.x.forEach(v=>{c.moveTo(X(v),0);c.lineTo(X(v),h)});A.y.forEach(v=>{c.moveTo(0,Y(v));c.lineTo(w,Y(v))});c.stroke();c.setLineDash([])}
+  c.strokeStyle='#ffb547';c.lineWidth=2.6;c.beginPath();let pen=false,py=0;
+  for(let px=0;px<=w;px+=0.5){const y=f(ix(px));if(!isFinite(y)){pen=false;continue}const sy=Y(y);
+    if(pen&&(Math.abs(sy-py)>h*1.5)){pen=false}if(sy<-h*2||sy>h*3){pen=false;py=sy;continue}
+    if(pen)c.lineTo(px,sy);else c.moveTo(px,sy);pen=true;py=sy}
+  c.stroke();
+  let pts=[];if(F.custom){mgZeros(f,ix(0),ix(w)).forEach(z=>pts.push([z,0,'r']));const y0=f(0);if(isFinite(y0))pts.push([0,y0,'y'])}else pts=[...F.pts(P),...F.pts2(P)];
+  pts.forEach(([x,y,t])=>{if(!isFinite(x)||!isFinite(y))return;c.beginPath();c.arc(X(x),Y(y),5,0,7);c.fillStyle=t==='r'?'#7ddca0':t==='v'?'#4aa3ff':'#d59cff';c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()});
+}
+function mgInfo(){const F=GF[mg.f];let fxs0,rows;
+  if(F.custom){const f=mgFn();if(!f)return{fx:'—',rows:[['Ошибка','Проверьте выражение. Например: x^2 − 4x + 3,  2sin(x),  sqrt(x+4),  1/(x−2)']]};
+    fxs0='y = '+mg.expr;const z=mgZeros(f,-30,30);const y0=f(0);
+    rows=[['Нули (приближённо)',z.length?z.map(v=>mf(v,3)).join(';  '):'на [−30; 30] не найдены'],['Пересечение с осью Oy',isFinite(y0)?'(0; '+mf(y0,3)+')':'нет']];
+    rows.push(['Правила записи','x^2 — степень, sqrt( ) — корень, |x| — модуль, sin cos tg ctg ln log, pi']);return{fx:fxs0,rows}}
+  const P=mgP();return{fx:F.fx(P),rows:F.pr(P)}}
+function mgRows(rows){return'<dl class="icdl mgdl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>'}
+function mgHTML(){const F=GF[mg.f];
+  let h='<div class="sinfSeg mgfam">'+Object.keys(GF).map(k=>'<button type="button" data-gf="'+k+'" aria-pressed="'+(k===mg.f)+'">'+GF[k].n+'</button>').join('')+'</div>';
+  const I=mgInfo();
+  h+='<div class="ic mgbox"><div class="mgfx" id="mgfx">'+I.fx+'</div><div class="mgcv"><canvas id="mgc" aria-label="График функции"></canvas><div class="mgz"><button type="button" data-gz="1" aria-label="Приблизить">＋</button><button type="button" data-gz="-1" aria-label="Отдалить">−</button><button type="button" data-gz="0" aria-label="В центр">⌂</button></div></div>';
+  if(F.custom)h+='<label class="mgin"><span>y =</span><input type="text" id="mgexpr" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+mg.expr.replace(/"/g,'')+'"></label><div class="mgex">'+['x^2 − 4x + 3','x^3 − 3x','2sin(x)','sqrt(x+4)','1/(x−2)','|x−1| − 2','2^x − 3','ln(x)'].map(e=>'<button type="button" data-ge="'+e+'">'+e+'</button>').join('')+'</div>';
+  else{const P=mgP();h+=F.p.map(([k,a,b,s])=>'<label class="mgs"><span>'+k+' = <b id="mgv_'+k+'">'+mf(P[k],2)+'</b></span><input type="range" data-gp="'+k+'" min="'+a+'" max="'+b+'" step="'+s+'" value="'+P[k]+'"></label>').join('')}
+  h+='<p class="src mglg"><i style="background:#7ddca0"></i>нули <i style="background:#4aa3ff"></i>вершина <i style="background:#d59cff"></i>пересечение с Oy · График можно двигать пальцем</p></div>';
+  h+='<div class="ic"><div class="ich"><span class="ici">📋</span><div><b>Свойства функции</b></div></div><div id="mgprop">'+mgRows(I.rows)+'</div></div>';
+  return h}
+function mgUpd(){const I=mgInfo();const a=$('mgfx'),b=$('mgprop');if(a)a.innerHTML=I.fx;if(b)b.innerHTML=mgRows(I.rows);mgDraw()}
+
+/* ---------- 2. YECHUVCHILAR ---------- */
+let ms={kv:['1','−5','6'],tg:['1','−3','−4','>'],sys:['2','3','8','1','−1','−1'],pr:['a','3','4','10'],fz:['1','250','12','',''],lg:['1','2','32',''],tr:['150'],cb:['7','3']};
+const mn=v=>pn(String(v).replace(/−/g,'-'));
+function msIn(k,i,lab,w){return'<label class="msi'+(w?' w':'')+'"><span>'+lab+'</span><input type="text" inputmode="decimal" autocomplete="off" data-ms="'+k+'" data-mi="'+i+'" value="'+(ms[k][i]||'')+'"></label>'}
+function msSel(k,i,opts){return'<div class="sinfSeg mssel">'+opts.map(([v,t])=>'<button type="button" data-mk="'+k+'" data-mi="'+i+'" data-mv="'+v+'" aria-pressed="'+(ms[k][i]===v)+'">'+t+'</button>').join('')+'</div>'}
+const msStep=a=>'<ol class="mss">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const msAns=(t)=>'<div class="msans">'+t+'</div>';
+function sqrtS(D){let k=1,m=D;for(let f=2;f*f<=m;f++)while(m%(f*f)===0){m/=f*f;k*=f}return[k,m]}
+function quadExact(a,b,c){/* butun koeffitsiyentlar uchun aniq ildizlar */
+  const D=b*b-4*a*c;if(D<0)return null;const s=Math.round(Math.sqrt(D));
+  if(s*s===D)return[qs(Qf(-b-s,2*a)),qs(Qf(-b+s,2*a))];
+  const [k,m]=sqrtS(D);let p=-b,q=k,d=2*a;const g=gcdI(gcdI(p,q),d);p/=g;q/=g;d/=g;if(d<0){p=-p;d=-d}
+  const rt=(q===1?'':q)+'√'+m;const body=(p?mneg(p)+' ± ':'± ')+rt;return[d===1?body:'('+body+') / '+d]}
+function msKv(){const [a,b,c]=ms.kv.map(mn);if(![a,b,c].every(isFinite))return msAns('Введите коэффициенты.');
+  if(a===0){if(b===0)return msAns(c===0?'Любое x является решением.':'Решений нет.');return msStep(['a = 0 — уравнение линейное: '+poly([[b,'x'],[c,'']])+' = 0'])+msAns('x = '+fxs(-c/b))}
+  const D=b*b-4*a*c;const st=['D = b² − 4ac = '+par(b)+'² − 4 · '+par(a)+' · '+par(c)+' = '+mf(D)];let ans;
+  if(D<0){st.push('D < 0 — действительных корней нет.');ans='Действительных корней нет'}
+  else if(D===0){st.push('D = 0 — один корень: x = −b / (2a)');ans='x = '+fxs(-b/(2*a))}
+  else{st.push('D > 0 — два корня: x₁,₂ = (−b ± √D) / (2a)');const s=Math.sqrt(D),x1=(-b-s)/(2*a),x2=(-b+s)/(2*a);
+    const isInt=[a,b,c].every(v=>Number.isInteger(v));const ex=isInt?quadExact(a,b,c):null;
+    if(ex&&ex.length===1)ans='x₁,₂ = '+ex[0]+'<br><small>x₁ ≈ '+mf(Math.min(x1,x2),4)+',  x₂ ≈ '+mf(Math.max(x1,x2),4)+'</small>';
+    else ans='x₁ = '+fx(Math.min(x1,x2),4)+',  x₂ = '+fx(Math.max(x1,x2),4)}
+  if(D>=0)st.push('Теорема Виета: x₁ + x₂ = −b/a = '+fxs(-b/a)+';  x₁ · x₂ = c/a = '+fxs(c/a));
+  return msStep(st)+msAns(ans)}
+function msTg(){const [a0,b0,c0]=ms.tg.slice(0,3).map(mn);let sg=ms.tg[3];if(![a0,b0,c0].every(isFinite))return msAns('Введите коэффициенты.');
+  if(a0===0)return msAns('Должно быть a ≠ 0 (квадратное неравенство).');
+  let a=a0,b=b0,c=c0;const st=[];if(a<0){a=-a;b=-b;c=-c;sg={'>':'<','<':'>','≥':'≤','≤':'≥'}[sg];st.push('Умножаем обе части на −1 (знак меняется): '+poly([[a,'x²'],[b,'x'],[c,'']])+' '+sg+' 0')}
+  const D=b*b-4*a*c;st.push('D = '+mf(D));const strict=sg==='>'||sg==='<',up=sg==='>'||sg==='≥';let ans;
+  if(D<0){st.push('D < 0 и a > 0 — выражение всегда положительно.');ans=up?'x ∈ R (все числа)':'Решений нет (∅)'}
+  else if(D===0){const x0=fxs(-b/(2*a));st.push('D = 0 — выражение обращается в 0 в точке x = '+x0+' — в остальных точках оно положительно.');ans=sg==='>'?'x ∈ '+ivl(NINF,x0,0,0)+' ∪ '+ivl(x0,INF,0,0):sg==='≥'?'x ∈ R':sg==='<'?'Решений нет (∅)':'x = '+x0}
+  else{const s=Math.sqrt(D),x1=fxs((-b-s)/(2*a)),x2=fxs((-b+s)/(2*a));st.push('Корни: x₁ = '+x1+',  x₂ = '+x2+'. Ветви параболы направлены вверх — между корнями выражение отрицательно, вне их положительно.');
+    ans=up?'x ∈ '+ivl(NINF,x1,0,!strict)+' ∪ '+ivl(x2,INF,!strict,0):'x ∈ '+ivl(x1,x2,!strict,!strict)}
+  return msStep(st)+msAns(ans)}
+function msSys(){const [a1,b1,c1,a2,b2,c2]=ms.sys.map(mn);if(![a1,b1,c1,a2,b2,c2].every(isFinite))return msAns('Введите коэффициенты.');
+  const d=a1*b2-a2*b1,dx=c1*b2-c2*b1,dy=a1*c2-a2*c1;
+  const st=['Δ = a₁b₂ − a₂b₁ = '+mf(d),'Δx = c₁b₂ − c₂b₁ = '+mf(dx),'Δy = a₁c₂ − a₂c₁ = '+mf(dy)];
+  if(d!==0){st.push('Формулы Крамера: x = Δx / Δ,  y = Δy / Δ');return msStep(st)+msAns('x = '+fxs(dx/d)+',  y = '+fxs(dy/d))}
+  st.push('Δ = 0');return msStep(st)+msAns(dx===0&&dy===0?'Бесконечно много решений (уравнения совпадают)':'Решений нет (прямые параллельны)')}
+function msPr(){const t=ms.pr[0],[x1,d,n]=ms.pr.slice(1).map(mn);if(![x1,d,n].every(isFinite))return msAns('Введите значения.');
+  if(!(n>=1&&Number.isInteger(n)))return msAns('n должно быть натуральным числом.');
+  if(t==='a'){const an=x1+(n-1)*d,S=(2*x1+(n-1)*d)*n/2;return msStep(['aₙ = a₁ + (n − 1)d = '+mf(x1)+' + '+mf(n-1)+' · '+par(d)+' = '+fxs(an),'Sₙ = (a₁ + aₙ) · n / 2 = ('+mf(x1)+' + '+fxs(an)+') · '+mf(n)+' / 2 = '+fxs(S)])+msAns('a<sub>'+n+'</sub> = '+fxs(an)+',  S<sub>'+n+'</sub> = '+fxs(S))}
+  const q=d,bn=x1*Math.pow(q,n-1),S=q===1?x1*n:x1*(Math.pow(q,n)-1)/(q-1);const st=['bₙ = b₁ · qⁿ⁻¹ = '+mf(x1)+' · '+par(q)+'<sup>'+mf(n-1)+'</sup> = '+fxs(bn),q===1?'так как q = 1, Sₙ = b₁ · n = '+fxs(S):'Sₙ = b₁(qⁿ − 1) / (q − 1) = '+fxs(S)];
+  let a='b<sub>'+n+'</sub> = '+fxs(bn)+',  S<sub>'+n+'</sub> = '+fxs(S);if(Math.abs(q)<1){const Si=x1/(1-q);st.push('|q| < 1 — бесконечно убывающая прогрессия: S = b₁ / (1 − q) = '+fxs(Si));a+='<br>S = '+fxs(Si)}
+  return msStep(st)+msAns(a)}
+function msFz(){const m=ms.fz[0],[a,p,b,n]=ms.fz.slice(1).map(mn);
+  if(m==='1'){if(!isFinite(a)||!isFinite(p))return msAns('Введите значения.');return msStep([tp('{p}% от {a} = {a} · {p} / 100',{a:mf(a),p:mf(p)})])+msAns(fxs(a*p/100))}
+  if(m==='2'){if(!isFinite(a)||!isFinite(p)||!p)return msAns('Введите значения.');return msStep([tp('сколько процентов {a} составляет от {b}: {a} / {b} · 100%',{a:mf(a),b:mf(p)})])+msAns(mf(a/p*100,3)+'%')}
+  if(m==='3'){if(!isFinite(a)||!isFinite(p)||!p)return msAns('Введите значения.');return msStep([tp('{p}% числа равны {a} → число = {a} · 100 / {p}',{a:mf(a),p:mf(p)})])+msAns(fxs(a*100/p))}
+  if(m==='4'){if(![a,p,b].every(isFinite))return msAns('Введите значения.');const r=a*(1+p/100)*(1+b/100),ch=(r/a-1)*100;
+    return msStep([tp('{a} · (1 {p}/100) · (1 {q}/100) = {r}',{a:mf(a),p:sgn(p),q:sgn(b),r:mf(r,4)}),'Общее изменение: '+(ch>=0?'+':'')+mf(ch,4)+'%'])+msAns(mf(r,4)+'  ('+(ch>=0?'+':'')+mf(ch,3)+'%)')}
+  if(![a,p,n].every(isFinite))return msAns('Введите значения.');const r=a*Math.pow(1+p/100,n);
+  return msStep(['S = S₀ · (1 + p/100)ⁿ = '+mf(a)+' · (1 '+sgn(p)+'/100)<sup>'+mf(n)+'</sup>'])+msAns('S ≈ '+mf(r,2))}
+function msLg(){const m=ms.lg[0],[a,b]=ms.lg.slice(1).map(mn);if(!isFinite(a)||!isFinite(b))return msAns('Введите значения.');
+  if(m==='1'){if(a<=0||a===1)return msAns('Основание должно быть a > 0 и a ≠ 1.');if(b<=0)return msAns('Число под логарифмом должно быть b > 0.');const v=Math.log(b)/Math.log(a);
+    return msStep(['log<sub>'+mf(a)+'</sub> '+mf(b)+' = c  ⇔  '+mf(a)+'<sup>c</sup> = '+mf(b),'c = ln '+mf(b)+' / ln '+mf(a)])+msAns('log<sub>'+mf(a)+'</sub> '+mf(b)+' = '+fx(v,4))}
+  if(m==='2'){const v=Math.pow(a,b);if(!isFinite(v))return msAns('Результат не определён (например, дробная степень отрицательного числа).');return msStep([mf(a)+'<sup>'+mf(b)+'</sup>'])+msAns(mf(a)+'<sup>'+mf(b)+'</sup> = '+fx(v,6))}
+  if(!(b>=2&&Number.isInteger(b)))return msAns('Степень корня n ≥ 2 должна быть натуральным числом.');if(a<0&&b%2===0)return msAns('Корень чётной степени из отрицательного числа не извлекается.');
+  const v=Math.sign(a)*Math.pow(Math.abs(a),1/b);return msStep(['<sup>'+b+'</sup>√'+par(a)])+msAns(fx(v,6))}
+const TRV={0:['0','1','0','—'],30:['1/2','√3/2','√3/3','√3'],45:['√2/2','√2/2','1','1'],60:['√3/2','1/2','√3','√3/3'],90:['1','0','—','0']};
+function trExact(d){/* standart burchaklar uchun aniq qiymatlar */
+  const a=((d%360)+360)%360;if(a%30!==0&&a%45!==0)return null;
+  const ref=a<=90?a:a<=180?180-a:a<=270?a-180:360-a;const v=TRV[ref];if(!v)return null;
+  const sS=a>180?-1:1,sC=(a>90&&a<270)?-1:1;const sg=(x,s)=>x==='0'||x==='—'?x:(s<0?'−':'')+x;
+  return[sg(v[0],sS),sg(v[1],sC),sg(v[2],sS*sC),sg(v[3],sS*sC)]}
+function msTr(){const d=mn(ms.tr[0]);if(!isFinite(d))return msAns('Введите угол.');const r=d*Math.PI/180;
+  const ex=trExact(d),s=Math.sin(r),c=Math.cos(r);const n=x=>Math.abs(x)<1e-12?0:x;
+  const tv=Math.abs(c)<1e-12?'не существует':mf(n(s/c),4),cv=Math.abs(s)<1e-12?'не существует':mf(n(c/s),4);
+  const rows=[['sin '+mf(d)+'°',ex?ex[0]:mf(n(s),4)],['cos '+mf(d)+'°',ex?ex[1]:mf(n(c),4)],['tg '+mf(d)+'°',ex?(ex[2]==='—'?'не существует':ex[2]):tv],['ctg '+mf(d)+'°',ex?(ex[3]==='—'?'не существует':ex[3]):cv]];
+  return msStep([mf(d)+'° = '+mf(d)+' · π / 180 = '+fpi(d/180)+' rad'])+'<dl class="icdl msdl">'+rows.map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl>'+(ex?'':'<p class="src">Значения приближённые (с точностью 4 знака).</p>')}
+const bf=n=>{let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r};const bs=b=>b.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function msCb(){const [n,k]=ms.cb.map(mn);if(!(Number.isInteger(n)&&Number.isInteger(k)&&n>=0&&k>=0))return msAns('n и k — целые неотрицательные числа.');if(n>60)return msAns('Пусть n ≤ 60.');if(k>n)return msAns('Должно быть k ≤ n.');
+  const P=bf(n),A=bf(n)/bf(n-k),C=A/bf(k);
+  return msStep(['Pₙ = n! = '+n+'!','Aₙᵏ = n! / (n − k)!','Cₙᵏ = n! / (k! · (n − k)!)'])+'<dl class="icdl msdl"><dt>'+n+'!</dt><dd>'+bs(P)+'</dd><dt>A<sub>'+n+'</sub><sup>'+k+'</sup> (размещения)</dt><dd>'+bs(A)+'</dd><dt>C<sub>'+n+'</sub><sup>'+k+'</sup> (сочетания)</dt><dd>'+bs(C)+'</dd></dl>'}
+const MSF={kv:msKv,tg:msTg,sys:msSys,pr:msPr,fz:msFz,lg:msLg,tr:msTr,cb:msCb};
+function msCard(k,ic0,title,form,inputs){return ic(ic0,title,'','','','<p class="lwf">'+form+'</p>'+inputs+'<div class="msout" data-mo="'+k+'">'+MSF[k]()+'</div>')}
+const MS_TABS=[
+ ['Квадратное уравнение',()=>msCard('kv','✖️','Квадратное уравнение','ax² + bx + c = 0','<div class="msrow">'+msIn('kv',0,'a')+msIn('kv',1,'b')+msIn('kv',2,'c')+'</div>')],
+ ['Неравенство',()=>msCard('tg','⚖️','Квадратное неравенство','ax² + bx + c ? 0','<div class="msrow">'+msIn('tg',0,'a')+msIn('tg',1,'b')+msIn('tg',2,'c')+'</div>'+msSel('tg',3,[['>','> 0'],['<','< 0'],['≥','≥ 0'],['≤','≤ 0']]))],
+ ['Система',()=>msCard('sys','🔀','Система с двумя неизвестными','a₁x + b₁y = c₁<br>a₂x + b₂y = c₂','<div class="msrow">'+msIn('sys',0,'a₁')+msIn('sys',1,'b₁')+msIn('sys',2,'c₁')+'</div><div class="msrow">'+msIn('sys',3,'a₂')+msIn('sys',4,'b₂')+msIn('sys',5,'c₂')+'</div>')],
+ ['Прогрессия',()=>msCard('pr','🔢','Прогрессии',ms.pr[0]==='a'?'aₙ = a₁ + (n − 1)d':'bₙ = b₁ · qⁿ⁻¹',msSel('pr',0,[['a','Арифметическая'],['g','Геометрическая']])+'<div class="msrow">'+msIn('pr',1,ms.pr[0]==='a'?'a₁':'b₁')+msIn('pr',2,ms.pr[0]==='a'?'d':'q')+msIn('pr',3,'n')+'</div>')],
+ ['Проценты',()=>{const m=ms.fz[0];const L={1:[['a','число'],['p','процент, %']],2:[['a','число'],['b','основное число']],3:[['a','значение'],['p','процент, %']],4:[['a','начальное значение'],['p','1-е изменение, %'],['q','2-е изменение, %']],5:[['S₀','начальная сумма'],['p','годовой процент, %'],['n','число лет']]}[m];
+   const idx=m==='4'?[1,2,3]:m==='5'?[1,2,4]:[1,2];
+   return msCard('fz','💯','Проценты',{1:'p% от числа = число · p / 100',2:'отношение a к b, %',3:'число = значение · 100 / p',4:'последовательное изменение (уменьшение — отрицательное число)',5:'сложные проценты: S = S₀(1 + p/100)ⁿ'}[m],msSel('fz',0,[['1','p% от числа'],['2','Сколько процентов?'],['3','Найти число'],['4','Последовательное изменение'],['5','Сложные проценты']])+'<div class="msrow">'+L.map((l,i)=>msIn('fz',idx[i],l[0]+' — '+l[1],1)).join('')+'</div>')}],
+ ['Логарифм и степень',()=>{const m=ms.lg[0];return msCard('lg','📐','Логарифм, степень, корень',{1:'log<sub>a</sub> b',2:'a<sup>b</sup>',3:'ⁿ√a'}[m],msSel('lg',0,[['1','log<sub>a</sub> b'],['2','aᵇ'],['3','ⁿ√a']])+'<div class="msrow">'+(m==='3'?msIn('lg',1,'a — число')+msIn('lg',2,'n — степень'):msIn('lg',1,m==='1'?'a — основание':'a')+msIn('lg',2,'b'))+'</div>')}],
+ ['Тригонометрия',()=>msCard('tr','📏','Тригонометрические значения угла','α — в градусах','<div class="msrow">'+msIn('tr',0,'α, °')+'</div>')],
+ ['Комбинаторика',()=>msCard('cb','🎲','Комбинаторика','n! ,  Aₙᵏ ,  Cₙᵏ','<div class="msrow">'+msIn('cb',0,'n')+msIn('cb',1,'k')+'</div>')]];
+
+/* ---------- 3. FORMULALAR ---------- */
+const mfl=(t,lines)=>ic('📌',t,'','','','<div class="mfl">'+lines.map(l=>'<div>'+l+'</div>').join('')+'</div>');
+const LG='log<sub>a</sub>';
+const MF_TABS=[
+ ['Алгебра',()=>mfl('Формулы сокращённого умножения',['(a ± b)² = a² ± 2ab + b²','a² − b² = (a − b)(a + b)','(a ± b)³ = a³ ± 3a²b + 3ab² ± b³','a³ + b³ = (a + b)(a² − ab + b²)','a³ − b³ = (a − b)(a² + ab + b²)'])
+  +mfl('Степени и корни',['aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ : aⁿ = aᵐ⁻ⁿ','(aᵐ)ⁿ = aᵐⁿ','(ab)ⁿ = aⁿbⁿ','a⁰ = 1 <span class="mc">(a ≠ 0)</span>','a⁻ⁿ = 1 / aⁿ','a<sup>m/n</sup> = ⁿ√aᵐ','√(ab) = √a · √b <span class="mc">(a, b ≥ 0)</span>','√(a²) = |a|'])
+  +mfl('Логарифм',[LG+' b = c ⇔ aᶜ = b <span class="mc">(a > 0, a ≠ 1, b > 0)</span>','a<sup>'+LG+' b</sup> = b',LG+'(xy) = '+LG+' x + '+LG+' y',LG+'(x / y) = '+LG+' x − '+LG+' y',LG+' xⁿ = n · '+LG+' x',LG+' b = log<sub>c</sub> b / log<sub>c</sub> a',LG+' b = 1 / log<sub>b</sub> a','lg x = log<sub>10</sub> x,  ln x = log<sub>e</sub> x'])
+  +mfl('Квадратное уравнение',['ax² + bx + c = 0,  D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)','Виет: x₁ + x₂ = −b / a,  x₁ · x₂ = c / a','ax² + bx + c = a(x − x₁)(x − x₂)','Приведённое: x² + px + q = 0 → x₁ + x₂ = −p,  x₁x₂ = q'])
+  +mfl('Модуль',['|a| = a, если a ≥ 0;  |a| = −a, если a < 0','|x| < a ⇔ −a < x < a','|x| > a ⇔ x < −a или x > a','|a · b| = |a| · |b|'])],
+ ['Тригонометрия',()=>mfl('Основные тождества',['sin²α + cos²α = 1','tg α = sin α / cos α,  ctg α = cos α / sin α','tg α · ctg α = 1','1 + tg²α = 1 / cos²α','1 + ctg²α = 1 / sin²α'])
+  +mfl('Формулы сложения',['sin(α ± β) = sin α cos β ± cos α sin β','cos(α ± β) = cos α cos β ∓ sin α sin β','tg(α ± β) = (tg α ± tg β) / (1 ∓ tg α tg β)'])
+  +mfl('Двойной угол и понижение степени',['sin 2α = 2 sin α cos α','cos 2α = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α','tg 2α = 2 tg α / (1 − tg²α)','sin²α = (1 − cos 2α) / 2','cos²α = (1 + cos 2α) / 2'])
+  +mfl('Преобразование суммы в произведение',['sin α + sin β = 2 sin((α + β)/2) cos((α − β)/2)','sin α − sin β = 2 cos((α + β)/2) sin((α − β)/2)','cos α + cos β = 2 cos((α + β)/2) cos((α − β)/2)','cos α − cos β = −2 sin((α + β)/2) sin((α − β)/2)'])
+  +mfl('Простейшие уравнения (n ∈ Z)',['sin x = a (|a| ≤ 1): x = (−1)ⁿ arcsin a + πn','cos x = a (|a| ≤ 1): x = ± arccos a + 2πn','tg x = a: x = arctg a + πn','sin x = 0: x = πn;  cos x = 0: x = π/2 + πn'])
+  +ic('📊','Таблица значений','','','','<div class="tbl open"><table><tbody><tr><th>α</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th></tr><tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td></tr><tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td></tr><tr><td>tg</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>—</td><td>0</td></tr><tr><td>ctg</td><td>—</td><td>√3</td><td>1</td><td>√3/3</td><td>0</td><td>—</td></tr></tbody></table></div><p class="src">180° = π радиан</p>')],
+ ['Прогрессии и проценты',()=>mfl('Арифметическая прогрессия',['aₙ = a₁ + (n − 1)d','Sₙ = (a₁ + aₙ) · n / 2 = (2a₁ + (n − 1)d) · n / 2','aₙ = (aₙ₋₁ + aₙ₊₁) / 2','aₘ + aₙ = aₖ + aₗ <span class="mc">(m + n = k + l)</span>'])
+  +mfl('Геометрическая прогрессия',['bₙ = b₁ · qⁿ⁻¹','Sₙ = b₁(qⁿ − 1) / (q − 1) <span class="mc">(q ≠ 1)</span>','bₙ² = bₙ₋₁ · bₙ₊₁','Бесконечно убывающая (|q| < 1): S = b₁ / (1 − q)'])
+  +mfl('Проценты',['p% от числа a: a · p / 100','число a составляет (a / b) · 100% от b','после увеличения на p%: a(1 + p/100);  после уменьшения на p%: a(1 − p/100)','Сложные проценты: S = S₀(1 + p/100)ⁿ'])],
+ ['Производная',()=>mfl('Таблица производных',['(C)′ = 0','(xⁿ)′ = n · xⁿ⁻¹','(√x)′ = 1 / (2√x)','(1 / x)′ = −1 / x²','(eˣ)′ = eˣ,  (aˣ)′ = aˣ ln a','(ln x)′ = 1 / x,  ('+LG+' x)′ = 1 / (x ln a)','(sin x)′ = cos x,  (cos x)′ = −sin x','(tg x)′ = 1 / cos²x,  (ctg x)′ = −1 / sin²x'])
+  +mfl('Правила дифференцирования',['(u ± v)′ = u′ ± v′','(C · u)′ = C · u′','(u · v)′ = u′v + uv′','(u / v)′ = (u′v − uv′) / v²','(f(g(x)))′ = f′(g(x)) · g′(x)'])
+  +mfl('Применение производной',['Касательная: y = f(x₀) + f′(x₀)(x − x₀)','f′(x₀) = k = tg α — угловой коэффициент касательной','f′(x) > 0 — возрастает,  f′(x) < 0 — убывает','если f′ меняет знак с + на − — максимум, с − на + — минимум','v(t) = s′(t),  a(t) = v′(t)'])],
+ ['Интеграл',()=>mfl('Первообразные',['∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C <span class="mc">(n ≠ −1)</span>','∫ dx / x = ln|x| + C','∫ eˣ dx = eˣ + C,  ∫ aˣ dx = aˣ / ln a + C','∫ sin x dx = −cos x + C','∫ cos x dx = sin x + C','∫ dx / cos²x = tg x + C,  ∫ dx / sin²x = −ctg x + C'])
+  +mfl('Определённый интеграл',['Ньютон–Лейбниц: ∫ₐᵇ f(x) dx = F(b) − F(a)','Площадь криволинейной трапеции: S = ∫ₐᵇ f(x) dx <span class="mc">(f(x) ≥ 0)</span>','Площадь между двумя линиями: S = ∫ₐᵇ (f(x) − g(x)) dx <span class="mc">(f ≥ g)</span>'])],
+ ['Планиметрия',()=>mfl('Треугольник',['S = ½ a · h','S = ½ ab · sin γ','Герон: S = √(p(p − a)(p − b)(p − c)),  p = (a + b + c) / 2','S = p · r,  S = abc / (4R)','Пифагор: c² = a² + b²','Теорема косинусов: a² = b² + c² − 2bc · cos α','Теорема синусов: a / sin α = b / sin β = c / sin γ = 2R','Правильный треугольник: S = a²√3 / 4,  h = a√3 / 2'])
+  +mfl('Четырёхугольники',['Квадрат: S = a²,  d = a√2','Прямоугольник: S = ab,  d² = a² + b²','Параллелограмм: S = a · h = ab · sin α','Ромб: S = d₁d₂ / 2','Трапеция: S = (a + b) · h / 2,  средняя линия = (a + b) / 2'])
+  +mfl('Окружность и многоугольник',['Длина окружности: C = 2πR','Площадь круга: S = πR²','Длина дуги: l = πRα / 180°','Площадь сектора: S = πR²α / 360°','Сумма внутренних углов n-угольника: 180°(n − 2)','Внутренний угол правильного n-угольника: 180°(n − 2) / n'])],
+ ['Стереометрия',()=>mfl('Многогранники',['Куб: V = a³,  S = 6a²,  d = a√3','Прямоугольный параллелепипед: V = abc,  S = 2(ab + bc + ac),  d² = a² + b² + c²','Призма: V = S<sub>asos</sub> · h','Пирамида: V = ⅓ S<sub>asos</sub> · h'])
+  +mfl('Тела вращения',['Цилиндр: V = πR²h,  S<sub>yon</sub> = 2πRh,  S<sub>полн</sub> = 2πR(R + h)','Конус: V = ⅓ πR²h,  S<sub>yon</sub> = πRl,  l² = R² + h²','Усечённый конус: V = ⅓ πh(R² + Rr + r²)','Шар: V = ⁴⁄₃ πR³,  S = 4πR²'])],
+ ['Координаты и вероятность',()=>mfl('Координаты и векторы',['Расстояние: d = √((x₂ − x₁)² + (y₂ − y₁)²)','Середина отрезка: ((x₁ + x₂)/2; (y₁ + y₂)/2)','Прямая: y = kx + b;  параллельность: k₁ = k₂;  перпендикулярность: k₁k₂ = −1','Окружность: (x − a)² + (y − b)² = R²','Длина вектора: |a| = √(x² + y²)','Скалярное произведение: a · b = x₁x₂ + y₁y₂ = |a||b| cos φ'])
+  +mfl('Комбинаторика',['Pₙ = n!,  0! = 1','Aₙᵏ = n! / (n − k)!','Cₙᵏ = n! / (k!(n − k)!),  Cₙᵏ = Cₙⁿ⁻ᵏ'])
+  +mfl('Вероятность и статистика',['P(A) = m / n <span class="mc">(благоприятные исходы / все исходы)</span>','P(Ā) = 1 − P(A)','Независимые события: P(A · B) = P(A) · P(B)','Несовместные события: P(A + B) = P(A) + P(B)','Среднее арифметическое: x̄ = (x₁ + x₂ + … + xₙ) / n'])]];
+
+/* ---------- 4. TESTLAR ---------- */
+const Ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pk=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v=0;while(!v)v=Ri(a,b);return v};
+const par=v=>v<0?'('+mf(v)+')':mf(v);
+const sgn=v=>v<0?'− '+mf(-v):'+ '+mf(v);
+function mq(q,ans,ds,sol){const set=[String(ans)];for(const d of ds){const s=String(d);if(set.length>=4)break;if(d!=null&&s!=='NaN'&&s!=='—'&&!set.includes(s))set.push(s)}
+  const A=String(ans),mF=A.match(/^(−?)(\d+)\/(\d+)$/),mN=A.match(/^(.*?)(−?\d+(?:,\d+)?)([^\d]*)$/);let k=1;
+  const add=s=>{if(set.length<4&&!set.includes(s))set.push(s)};
+  while(set.length<4&&k<60){if(mF){const n=(mF[1]?-1:1)*+mF[2],d=+mF[3];add(fr(n+k,d));add(fr(n-k,d));add(fr(n,d+k))}
+    else if(mN){const v=pn(mN[2].replace('−','-'));add(mN[1]+mf(v+k,3)+mN[3]);add(mN[1]+mf(v-k,3)+mN[3])}else add('—'+k);k++}
+  const o=set.slice(0,4).map((t,i)=>({t,c:i===0}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  return{q,o:o.map(x=>x.t),a:o.findIndex(x=>x.c),sol}}
+const fr=(n,d)=>qs(Qf(n,d));
+const MG={
+ foiz:[
+  ()=>{const p=pk([5,10,12,15,20,25,30,40,60,75]),a=pk([80,120,150,200,240,300,360,400,450,500,600,800]);const r=a*p/100;return mq(tp('Найдите {p}% от числа {a}.',{a,p}),mf(r),[mf(a*p/10),mf(a*(100-p)/100),mf(a*(p+5)/100),mf(r*2)],tp('{a} · {p} / 100 = {r}',{a,p,r:mf(r)}))},
+  ()=>{const [p,q]=pk([[20,20],[10,10],[25,20],[50,50],[20,25],[30,10],[40,25]]);const ch=Math.round(((1+p/100)*(1-q/100)-1)*1000)/10;const fmt=c=>c===0?'не изменилась':c>0?tp('увеличилась на {c}%',{c:mf(c,1)}):tp('уменьшилась на {c}%',{c:mf(-c,1)});
+    return mq(tp('Цену товара сначала повысили на {p}%, затем снизили на {q}%. Как изменилась цена по сравнению с первоначальной?',{p,q}),fmt(ch),[fmt(p-q),fmt(-ch),fmt(ch+5),fmt(0),fmt(ch-2),fmt(p+q),fmt(ch+10)],tp('(1 + {p}/100) · (1 − {q}/100) = {r} → {s}',{p,q,r:mf((1+p/100)*(1-q/100),4),s:fmt(ch)}))},
+  ()=>{const b=pk([40,50,80,120,150,200,250,400]),p=pk([10,15,20,25,30,40,60,75,80]);const a=b*p/100;if(!Number.isInteger(a))return MG.foiz[0]();return mq(tp('Сколько процентов составляет число {a} от числа {b}?',{a,b}),p+'%',[(100-p)+'%',mf(b/a,2)+'%',mf(p/10)+'%',(p+5)+'%'],tp('{a} / {b} · 100% = {p}%',{a,b,p}))},
+  ()=>{const p=pk([10,20,25,40,50]),x=pk([60,80,120,160,200,240]);const a=x*p/100;return mq(tp('{p}% числа равны {a}. Найдите это число.',{p,a}),mf(x),[mf(a*p/100),mf(a*p),mf(x+a),mf(x/2)],tp('{a} · 100 / {p} = {x}',{a,p,x}))}],
+ teng:[
+  ()=>{const x=nz(-6,6),a=nz(2,7),c=nz(-5,8);if(a===c)return MG.teng[0]();const b=Ri(-9,9),d=(a-c)*x+b;return mq(tp('Решите уравнение: {l} = {r}',{l:poly([[a,'x'],[b,'']]),r:poly([[c,'x'],[d,'']])}),'x = '+mf(x),['x = '+mf(-x),'x = '+mf(x+1),'x = '+fxs((d+b)/(a-c)),'x = '+mf(x-2)],tp('{k} = {m} → x = {x}',{k:poly([[a-c,'x']]),m:mf(d-b),x:mf(x)}))},
+  ()=>{let r1=nz(-7,7),r2=nz(-7,7);if(r1===r2)r2=r1+Ri(1,4);const b=-(r1+r2),c=r1*r2,t=Ri(0,2);const eq=poly([[1,'x²'],[b,'x'],[c,'']])+' = 0';
+    if(t===0)return mq(tp('Найдите сумму корней уравнения {e}.',{e:eq}),mf(r1+r2),[mf(-(r1+r2)),mf(c),mf(-c),mf(r1+r2+1)],tp('Теорема Виета: x₁ + x₂ = −b/a = {s}',{s:mf(r1+r2)}));
+    if(t===1)return mq(tp('Найдите произведение корней уравнения {e}.',{e:eq}),mf(c),[mf(-c),mf(r1+r2),mf(-(r1+r2)),mf(c+1)],tp('Теорема Виета: x₁ · x₂ = c/a = {p}',{p:mf(c)}));
+    return mq(tp('Дано: {e}. Найдите x₁² + x₂².',{e:eq}),mf(r1*r1+r2*r2),[mf((r1+r2)**2),mf(r1*r1+r2*r2+2*c),mf((r1+r2)**2+c),mf(Math.abs(r1*r1-r2*r2))],tp('x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = {s}² − 2 · ({p}) = {r}',{s:mf(r1+r2),p:mf(c),r:mf(r1*r1+r2*r2)}))},
+  ()=>{let r1=nz(-6,6),r2=nz(-6,6);if(r1===r2)r2=r1+2;const [a,b]=[Math.min(r1,r2),Math.max(r1,r2)];const eq=poly([[1,'x²'],[-(a+b),'x'],[a*b,'']])+' = 0';const f=(p,q)=>mf(p)+'; '+mf(q);
+    return mq(tp('Решите уравнение: {e}',{e:eq}),f(a,b),[f(-b,-a),f(a,-b),f(-a,b),f(a+1,b+1)],tp('D = {d}, x₁ = {a}, x₂ = {b}',{d:mf((a+b)**2-4*a*b),a:mf(a),b:mf(b)}))},
+  ()=>{let r1=Ri(-6,4),r2=r1+Ri(2,7);const s=pk(['<','≤']);const n=s==='<'?r2-r1-1:r2-r1+1;
+    return mq(tp('Найдите количество целых решений неравенства {e}.',{e:poly([[1,'x²'],[-(r1+r2),'x'],[r1*r2,'']])+' '+s+' 0'}),String(n),[String(s==='<'?n+2:n-2),String(n+1),String(r2-r1),String(n+3)],tp('Корни: {a} и {b}. Решение: {i}. Целых чисел: {n}.',{a:mf(r1),b:mf(r2),i:ivl(mf(r1),mf(r2),s==='≤',s==='≤'),n}))},
+  ()=>{const a=pk([2,3,5]),k=Ri(2,5),m=Ri(1,4);const x=k-m;return mq(tp('Решите уравнение: {a}<sup>x + {m}</sup> = {v}',{a,m,v:Math.pow(a,k)}),'x = '+mf(x),['x = '+mf(k),'x = '+mf(k+m),'x = '+mf(x+1),'x = '+mf(-x)],tp('{v} = {a}<sup>{k}</sup> → x + {m} = {k} → x = {x}',{v:Math.pow(a,k),a,k,m,x:mneg(x)}))}],
+ prog:[
+  ()=>{const a1=Ri(-10,15),d=nz(-5,6),n=Ri(6,25);const an=a1+(n-1)*d;return mq(tp('В арифметической прогрессии a₁ = {a}, d = {d}. Найдите a<sub>{n}</sub>.',{a:mf(a1),d:mf(d),n}),mf(an),[mf(a1+n*d),mf(a1+(n-2)*d),mf(a1*n),mf(an+d*2)],tp('aₙ = a₁ + (n − 1)d = {a} + {k} · {d} = {r}',{a:mf(a1),k:n-1,d:par(d),r:mf(an)}))},
+  ()=>{const a1=Ri(-5,12),d=nz(-3,5),n=Ri(5,20);const S=(2*a1+(n-1)*d)*n/2;return mq(tp('В арифметической прогрессии a₁ = {a}, d = {d}. Найдите сумму первых {n} членов.',{a:mf(a1),d:mf(d),n}),mf(S),[mf((2*a1+n*d)*n/2),mf((a1+(n-1)*d)*n),mf(S+d),mf((2*a1+(n-1)*d)*(n-1)/2)],tp('Sₙ = (2a₁ + (n − 1)d) · n / 2 = {r}',{r:mf(S)}))},
+  ()=>{const b1=pk([1,2,3,-2,4,5]),q=pk([2,3,-2]),n=Ri(4,7);const bn=b1*Math.pow(q,n-1);return mq(tp('В геометрической прогрессии b₁ = {b}, q = {q}. Найдите b<sub>{n}</sub>.',{b:mf(b1),q:mf(q),n}),mf(bn),[mf(b1*Math.pow(q,n)),mf(b1*Math.pow(q,n-2)),mf(-bn),mf(b1*q*(n-1))],tp('bₙ = b₁ · qⁿ⁻¹ = {b} · {q}<sup>{k}</sup> = {r}',{b:mf(b1),q:par(q),k:n-1,r:mf(bn)}))},
+  ()=>{const [qn,qd]=pk([[1,2],[1,3],[-1,2],[2,3],[1,4],[-1,3]]);const b1=pk([6,12,18,24,36]);const S=Qf(b1*qd,qd-qn);
+    return mq(tp('В бесконечно убывающей геометрической прогрессии b₁ = {b}, q = {q}. Найдите сумму её членов.',{b:b1,q:fr(qn,qd)}),qs(S),[fr(b1*qd,qd+qn),fr(b1*qn,qd-qn),mf(b1*2),fr(b1*qd,qd)],tp('S = b₁ / (1 − q) = {b} / (1 − ({q})) = {s}',{b:b1,q:fr(qn,qd),s:qs(S)}))}],
+ logd:[
+  ()=>{const [p,m]=pk([[2,1],[2,2],[2,3],[3,1],[3,2],[5,1],[2,4],[3,3]]);const n=pk([-2,-1,1,2,3,4,5,6].filter(v=>v!==0));const base=Math.pow(p,m);const arg=Math.pow(p,n);const r=Qf(n,m);
+    return mq(tp('Вычислите: log<sub>{b}</sub> {a}',{b:base,a:n<0?fr(1,Math.pow(p,-n)):arg}),qs(r),[qs(Qf(m,n)),qs(Qf(-n,m)),mf(n),qs(Qf(n+1,m))],tp('{b} = {p}<sup>{m}</sup>, {a} = {p}<sup>{n}</sup> → {n} / {m} = {r}',{b:base,p,m,n:mneg(n),a:n<0?fr(1,Math.pow(p,-n)):arg,r:qs(r)}))},
+  ()=>{const [b,x,y,k]=pk([[6,4,9,2],[6,2,3,1],[10,4,25,2],[10,2,50,2],[12,3,4,1],[15,9,25,2],[2,4,8,5],[3,9,9,4],[4,2,8,2]]);
+    return mq(tp('Вычислите: log<sub>{b}</sub> {x} + log<sub>{b}</sub> {y}',{b,x,y}),String(k),[String(k+1),String(k-1),mf(x+y),String(k*2)],tp('log<sub>{b}</sub>({x} · {y}) = log<sub>{b}</sub> {p} = {k}',{b,x,y,p:x*y,k}))},
+  ()=>{const a=pk([2,3,5]),m=Ri(3,8),n=Ri(2,6),k=Ri(2,7);const e=m+n-k;if(e<0||e>6)return MG.logd[2]();const r=Math.pow(a,e);
+    return mq(tp('Вычислите: {a}<sup>{m}</sup> · {a}<sup>{n}</sup> : {a}<sup>{k}</sup>',{a,m,n,k}),mf(r),[mf(Math.pow(a,e+2)),mf(Math.pow(a,e+1)),mf(Math.pow(a,Math.max(0,e-1))),mf(a*e)],tp('{a}<sup>{m} + {n} − {k}</sup> = {a}<sup>{e}</sup> = {r}',{a,m,n,k,e,r:mf(r)}))},
+  ()=>{const [a,b]=pk([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[8,18],[12,27]]);const r=Math.sqrt(a*b);
+    return mq(tp('Вычислите: √{a} · √{b}',{a,b}),mf(r),[mf(a*b),mf(r+2),mf(Math.sqrt(a+b),2),mf(r/2)],tp('√({a} · {b}) = √{p} = {r}',{a,b,p:a*b,r:mf(r)}))},
+  ()=>{const a=pk([2,3,5,7]),b=pk([4,8,9,16,25,27]);return mq(tp('Вычислите: {a}<sup>log<sub>{a}</sub> {b}</sup>',{a,b}),String(b),[String(a),String(a*b),String(b*b),mf(Math.log(b)/Math.log(a),2)],tp('a<sup>log<sub>a</sub> b</sup> = b = {b}',{b}))}],
+ trig:[
+  ()=>{const [x,y,z]=pk([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);const t=Ri(0,1);
+    if(t===0)return mq(tp('cos α = {c}, α — угол I четверти. Найдите sin α.',{c:fr(x,z)}),fr(y,z),[fr(x,y),fr(z,y),fr(-y,z),fr(y,x)],tp('sin α = √(1 − cos²α) = √(1 − {c2}) = {s}',{c2:fr(x*x,z*z),s:fr(y,z)}));
+    return mq(tp('sin α = {s}, α — угол I четверти. Найдите tg α.',{s:fr(x,z)}),fr(x,y),[fr(y,x),fr(y,z),fr(x,z),fr(z,y)],tp('cos α = {c}, tg α = sin α / cos α = {t}',{c:fr(y,z),t:fr(x,y)}))},
+  ()=>{const T=[['sin 30°',Qf(1,2)],['cos 60°',Qf(1,2)],['tg 45°',Qf(1)],['ctg 45°',Qf(1)],['sin 90°',Qf(1)],['cos 0°',Qf(1)],['cos 90°',Qf(0)],['cos 180°',Qf(-1)],['sin 150°',Qf(1,2)],['cos 120°',Qf(-1,2)],['sin 270°',Qf(-1)]];
+    const A=pk(T);let B=pk(T);while(B===A)B=pk(T);const c1=pk([1,2,4]),c2=pk([1,2,3]);const v=Qf(c1*A[1].n*B[1].d+c2*B[1].n*A[1].d,A[1].d*B[1].d);
+    const ex=(c1===1?'':c1)+A[0]+' + '+(c2===1?'':c2)+B[0];return mq(tp('Вычислите: {e}',{e:ex}),qs(v),[qs(Qf(v.n+v.d,v.d)),qs(Qf(v.n-v.d,v.d)),qs(Qf(-v.n,v.d)),qs(Qf(2*v.n+v.d,2*v.d))],tp('{a} = {x}, {b} = {y} → {r}',{a:A[0],x:qs(A[1]),b:B[0],y:qs(B[1]),r:qs(v)}))},
+  ()=>{const a=pk([15,22.5,75]);const t=pk(['s','c']);const ans=t==='s'?(a===15?'1/2':a===75?'1/2':'√2/2'):(a===15?'√3/2':a===75?'−√3/2':'√2/2');
+    return mq(t==='s'?tp('Вычислите: 2 sin {a}° cos {a}°',{a:mf(a,1)}):tp('Вычислите: cos²{a}° − sin²{a}°',{a:mf(a,1)}),ans,['√3/2','1/2','√2/2','1','−1/2','√3/3'].filter(v=>v!==ans),t==='s'?tp('2 sin α cos α = sin 2α = sin {b}° = {r}',{b:mf(2*a,0),r:ans}):tp('cos²α − sin²α = cos 2α = cos {b}° = {r}',{b:mf(2*a,0),r:ans}))},
+  ()=>{const [d,r]=pk([[30,'π/6'],[45,'π/4'],[60,'π/3'],[90,'π/2'],[120,'2π/3'],[135,'3π/4'],[150,'5π/6'],[270,'3π/2'],[210,'7π/6']]);
+    return mq(tp('Выразите {d}° в радианах.',{d}),r,['π/6','π/4','π/3','π/2','2π/3','3π/4','5π/6','3π/2','7π/6','π'].filter(v=>v!==r).sort(()=>Math.random()-0.5),tp('{d}° · π / 180° = {r}',{d,r}))}],
+ hos:[
+  ()=>{const a=nz(-3,3),b=Ri(-4,4),c=Ri(-6,6),d=Ri(-5,5),x=Ri(-3,3);const v=3*a*x*x+2*b*x+c;
+    return mq(tp('Дано f(x) = {f}. Найдите f′({x}).',{f:poly([[a,'x³'],[b,'x²'],[c,'x'],[d,'']]),x:mf(x)}),mf(v),[mf(a*x*x*x+b*x*x+c*x+d),mf(3*a*x*x+b*x+c),mf(v+c),mf(-v)],tp('f′(x) = {g}, f′({x}) = {v}',{g:poly([[3*a,'x²'],[2*b,'x'],[c,'']]),x:mf(x),v:mf(v)}))},
+  ()=>{const m=nz(-5,5),k=Ri(-8,10);const t=Ri(0,1);const f=poly([[1,'x²'],[-2*m,'x'],[k,'']]);
+    if(t===0)return mq(tp('Найдите точку минимума функции f(x) = {f}.',{f}),'x = '+mf(m),['x = '+mf(-m),'x = '+mf(2*m),'x = '+mf(k),'x = '+mf(m+1)],tp('f′(x) = 2x {s} = 0 → x = {m}',{s:sgn(-2*m),m:mf(m)}));
+    return mq(tp('Найдите наименьшее значение функции f(x) = {f}.',{f}),mf(k-m*m),[mf(k+m*m),mf(k),mf(m),mf(k-2*m*m)],tp('при x = {m}: f = {v}',{m:mf(m),v:mf(k-m*m)}))},
+  ()=>{const a=nz(-3,3),b=Ri(-5,5),x0=Ri(-2,3);const k=2*a*x0+b;return mq(tp('Найдите угловой коэффициент касательной к графику функции y = {f} в точке x₀ = {x}.',{f:poly([[a,'x²'],[b,'x'],[Ri(-5,5),'']]),x:mf(x0)}),mf(k),[mf(a*x0*x0+b*x0),mf(k+b),mf(-k),mf(2*a+b)],tp('k = f′(x₀) = {g} = {k}',{g:'2 · '+par(a)+' · '+par(x0)+' '+sgn(b),k:mf(k)}))},
+  ()=>{const t=Ri(1,4),a=nz(-4,4),b=Ri(-5,5);const v=a*t*t/2+b*t;const q=toQ(v);
+    return mq(tp('Вычислите: ∫₀<sup>{t}</sup> ({f}) dx',{t,f:poly([[a,'x'],[b,'']])}),qs(q),[mf(a*t+b),mf(a*t*t+b*t),qs(toQ(v+b)),qs(toQ(a*t*t/2))],tp('F(x) = {F}, F({t}) − F(0) = {v}',{F:poly([[a/2,'x²'],[b,'x']]),t,v:qs(q)}))},
+  ()=>{const t=Ri(1,3);return mq(tp('Найдите площадь фигуры, ограниченной линиями y = x², x = 0, x = {t} и осью Ox.',{t}),fr(t*t*t,3),[mf(t*t),fr(t*t*t,2),mf(t*t*t),fr(t*t,3)],tp('S = ∫₀<sup>{t}</sup> x² dx = x³/3 |₀<sup>{t}</sup> = {s}',{t,s:fr(t*t*t,3)}))}],
+ geom:[
+  ()=>{const [x,y,z]=pk([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]);return mq(tp('Катеты прямоугольного треугольника равны {a} и {b}. Найдите гипотенузу.',{a:x,b:y}),String(z),[String(x+y),String(z+1),String(y),mf(Math.sqrt(x*y),2)],tp('c = √({a}² + {b}²) = √{s} = {c}',{a:x,b:y,s:x*x+y*y,c:z}))},
+  ()=>{const a=Ri(3,12),b=Ri(3,12);return mq(tp('Катеты прямоугольного треугольника равны {a} и {b}. Найдите его площадь.',{a,b}),fxs(a*b/2),[mf(a*b),mf(a+b),fxs((a+b)/2),mf(2*(a+b))],tp('S = ab / 2 = {a} · {b} / 2 = {s}',{a,b,s:fxs(a*b/2)}))},
+  ()=>{const r=Ri(2,9),t=Ri(0,1);return t?mq(tp('Радиус круга {r}. Найдите его площадь.',{r}),(r*r)+'π',[(2*r)+'π',(4*r*r)+'π',(r*r*2)+'π',r+'π'],tp('S = πR² = {s}π',{s:r*r})):mq(tp('Радиус окружности {r}. Найдите её длину.',{r}),(2*r)+'π',[(r*r)+'π',r+'π',(4*r)+'π',(2*r+1)+'π'],tp('C = 2πR = {c}π',{c:2*r}))},
+  ()=>{const a=Ri(2,9),t=Ri(0,1);return t?mq(tp('Ребро куба равно {a}. Найдите его объём.',{a}),String(a*a*a),[String(6*a*a),String(a*a),String(3*a),String(a*a*a+a)],tp('V = a³ = {v}',{v:a*a*a})):mq(tp('Ребро куба равно {a}. Найдите площадь его полной поверхности.',{a}),String(6*a*a),[String(a*a*a),String(4*a*a),String(a*a),String(12*a)],tp('S = 6a² = {s}',{s:6*a*a}))},
+  ()=>{const r=Ri(2,6),h=Ri(2,10),t=Ri(0,1);return t?mq(tp('Радиус основания цилиндра {r}, высота {h}. Найдите его объём.',{r,h}),(r*r*h)+'π',[(2*r*h)+'π',(r*h)+'π',(r*r*h*2)+'π',(r*r*h)+'π/3'],tp('V = πR²h = {v}π',{v:r*r*h})):mq(tp('Радиус основания конуса {r}, высота {h}. Найдите его объём.',{r,h:3*h}),(r*r*h)+'π',[(3*r*r*h)+'π',(r*h)+'π',(r*r)+'π',(2*r*r*h)+'π'],tp('V = ⅓πR²h = ⅓ · {r2} · {h} · π = {v}π',{r2:r*r,h:3*h,v:r*r*h}))},
+  ()=>{const n=pk([5,6,8,9,10,12,15,18]);const a=180*(n-2)/n;return mq(tp('Найдите внутренний угол правильного {n}-угольника.',{n}),mf(a)+'°',[mf(180*(n-2))+'°',mf(360/n)+'°',mf(180-a+10)+'°',mf(a+10)+'°'],tp('180° · (n − 2) / n = 180° · {k} / {n} = {a}°',{k:n-2,n,a:mf(a)}))},
+  ()=>{const a=Ri(4,14),b=Ri(2,a-1),h=Ri(2,9);return mq(tp('Основания трапеции {a} и {b}, высота {h}. Найдите её площадь.',{a,b,h}),fxs((a+b)*h/2),[mf((a+b)*h),mf(a*b*h/2),fxs((a+b)/2),mf(a*h)],tp('S = (a + b) · h / 2 = {s}',{s:fxs((a+b)*h/2)}))},
+  ()=>{const [d1,d2]=pk([[6,8],[10,24],[16,30],[12,16],[18,24]]);const s=Math.sqrt(d1*d1/4+d2*d2/4);return mq(tp('Диагонали ромба равны {a} и {b}. Найдите его сторону.',{a:d1,b:d2}),mf(s),[mf(d1*d2/2),mf((d1+d2)/2),mf(s+2),mf(d1+d2)],tp('a = √(({a}/2)² + ({b}/2)²) = {s}',{a:d1,b:d2,s:mf(s)}))}],
+ komb:[
+  ()=>{const n=Ri(5,10),k=Ri(2,3);const C=Number(bf(n)/(bf(k)*bf(n-k))),A=Number(bf(n)/bf(n-k));return mq(tp('Сколькими способами можно выбрать группу из {k} человек из {n} учеников?',{n,k}),String(C),[String(A),String(n*k),String(C+n),String(Number(bf(n))/Number(bf(k)))],tp('C<sub>{n}</sub><sup>{k}</sup> = {n}! / ({k}! · {m}!) = {c}',{n,k,m:n-k,c:C}))},
+  ()=>{const n=Ri(5,10);const A=n*(n-1);return mq(tp('Сколькими способами можно выбрать старосту и его заместителя из {n} кандидатов?',{n}),String(A),[String(A/2),String(n*n),String(2*n),String(A-n)],tp('A<sub>{n}</sub><sup>2</sup> = {n} · {m} = {a}',{n,m:n-1,a:A}))},
+  ()=>{const n=Ri(4,6);const P=Number(bf(n));return mq(tp('Сколькими способами можно расставить на полке {n} разных книг?',{n}),String(P),[String(n*n),String(P/n),String(2*n),String(Number(bf(n-1)))],tp('Pₙ = {n}! = {p}',{n,p:P}))},
+  ()=>{const r=Ri(2,9),b=Ri(2,9);return mq(tp('В коробке {r} красных и {b} синих шаров. Найдите вероятность того, что наугад взятый шар окажется красным.',{r,b}),fr(r,r+b),[fr(b,r+b),fr(r,b),fr(1,r+b),fr(r+1,r+b+1)],tp('P = {r} / ({r} + {b}) = {p}',{r,b,p:fr(r,r+b)}))},
+  ()=>{const s=Ri(3,11);let m=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s)m++;return mq(tp('Брошены два игральных кубика. Найдите вероятность того, что сумма очков равна {s}.',{s}),fr(m,36),[fr(m+1,36),fr(1,6),fr(m,12),fr(Math.max(1,m-1),36)],tp('Всего исходов 36, благоприятных {m} → P = {p}',{m,p:fr(m,36)}))},
+  ()=>{const a=Ri(2,9),b=Ri(2,9),c=Ri(2,9),d=Ri(2,9),e=Ri(2,9);const s=a+b+c+d+e;return mq(tp('Найдите среднее арифметическое чисел {l}.',{l:[a,b,c,d,e].join('; ')}),mf(s/5,2),[mf(s),mf(s/4,2),mf((Math.max(a,b,c,d,e)+Math.min(a,b,c,d,e))/2,2),mf(s/5+1,2)],tp('({l}) / 5 = {s} / 5 = {r}',{l:[a,b,c,d,e].join(' + '),s,r:mf(s/5,2)}))}]};
+const MT_TOP=[['mix','🎯 Смешанный'],['foiz','💯 Проценты'],['teng','✖️ Уравнения'],['prog','🔢 Прогрессии'],['logd','📐 Степень и логарифм'],['trig','📏 Тригонометрия'],['hos','📈 Производная и интеграл'],['geom','📦 Геометрия'],['komb','🎲 Комбинаторика и вероятность']];
+let mt={top:'mix',n:10,qs:null,i:0,ans:[],t0:0,best:{}};
+try{mt.best=JSON.parse(localStorage.getItem('koinot-mt')||'{}')||{}}catch(e){}
+function mtGen(){const keys=mt.top==='mix'?Object.keys(MG):[mt.top];const out=[],seen=new Set();let g=0;
+  while(out.length<mt.n&&g<400){g++;const k=mt.top==='mix'?keys[out.length%keys.length]:keys[0];
+    let q;try{q=pk(MG[k])()}catch(e){continue}if(!q||q.a<0||seen.has(q.q))continue;seen.add(q.q);out.push(q)}
+  return out}
+function mtHTML(){
+  if(!mt.qs){let h=ic('🎓','Тесты для абитуриентов','','Выберите тему. Вопросы каждый раз составляются заново, числа тоже меняются — поэтому можно тренироваться бесконечно. После каждого ответа показывается решение.','','');
+    h+=ih3('Тема')+'<div class="mtop">'+MT_TOP.map(([k,n])=>'<button type="button" data-mtt="'+k+'" aria-pressed="'+(k===mt.top)+'">'+n+(mt.best[k]!=null?'<small>лучший: '+mt.best[k]+'%</small>':'')+'</button>').join('')+'</div>';
+    h+=ih3('Количество вопросов')+'<div class="sinfSeg">'+[5,10,20,30].map(n=>'<button type="button" data-mtn="'+n+'" aria-pressed="'+(n===mt.n)+'">'+n+' </button>').join('')+'</div>';
+    return h+'<button type="button" class="icb big mtgo" data-mtgo="1">▶ Начать тест</button>'+inote('Вопросы составлены по темам, часто встречающимся в тестах Milliy sertifikat и вступительных экзаменах в вузы.')}
+  const Q=mt.qs;
+  if(mt.i>=Q.length){const ok=mt.ans.filter((a,i)=>a===Q[i].a).length,pc=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-mt.t0)/1000);
+    let h='<div class="ic fqres"><div class="fqbig">'+(pc>=90?'🏆':pc>=70?'🎉':pc>=50?'👍':'📚')+'</div><b>'+ok+' / '+Q.length+'</b><p>'+pc+'% · '+Math.floor(sec/60)+' мин '+(sec%60)+' с</p><p>'+(pc>=90?'Отличный результат!':pc>=70?'Хорошо! Потренируйтесь ещё немного.':pc>=50?'Неплохо. Повторите темы, в которых ошиблись.':'Повторите формулы и попробуйте ещё раз.')+'</p>'
+      +'<button type="button" class="icb big" data-mtgo="1">🔄 Ещё раз эту тему</button><button type="button" class="icb" data-mtback="1" style="width:100%;margin-top:8px">← Выбрать тему</button></div>';
+    const W=Q.map((q,i)=>[q,i]).filter(([q,i])=>mt.ans[i]!==q.a);
+    if(W.length)h+=ih3('Работа над ошибками')+W.map(([q,i])=>'<div class="ic"><p class="mtq">'+(i+1)+'. '+q.q+'</p><p>✅ <b>'+q.o[q.a]+'</b>'+(mt.ans[i]!=null?' · ❌ '+q.o[mt.ans[i]]:'')+'</p><p class="hwhy"><b>Решение:</b> '+q.sol+'</p></div>').join('');
+    return h}
+  const q=Q[mt.i],an=mt.ans[mt.i];
+  let h='<div class="mtbar"><i style="width:'+(mt.i/Q.length*100)+'%"></i></div><div class="fqh"><span>'+(mt.i+1)+' / '+Q.length+'</span><span>✅ '+mt.ans.filter((a,i)=>a===Q[i].a).length+'</span></div>';
+  h+='<div class="ic"><p class="mtq">'+q.q+'</p><div class="mtopts">'+q.o.map((o,i)=>{let c='mto';if(an!=null){if(i===q.a)c+=' ok';else if(i===an)c+=' no'}return'<button type="button" class="'+c+'" data-mta="'+i+'"'+(an!=null?' disabled':'')+'><span>'+'ABCD'[i]+'</span>'+o+'</button>'}).join('')+'</div>';
+  if(an!=null)h+='<p class="fqfb">'+(an===q.a?'✅ Верно!':'❌ Неверно. Правильный ответ: '+'ABCD'[q.a])+'</p><p class="hwhy"><b>Решение:</b> '+q.sol+'</p><button type="button" class="icb big" data-mtn2="1">'+(mt.i+1<Q.length?'Следующий вопрос →':'Посмотреть результат')+'</button>';
+  return h+'</div><button type="button" class="icb" data-mtback="1">✕ Остановить тест</button>'}
+
+/* ---------- Sahifalar ---------- */
+infoPage('mgraph','Графики функций','Выберите функцию и двигайте коэффициенты',[['📈',mgHTML]]);
+INFO.mgraph.after=()=>{mgDraw();const cv=$('mgc');if(!cv)return;let d=null;
+  cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,mg.cx,mg.cy];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!d)return;mg.cx=d[2]-(e.clientX-d[0])/mg.sc;mg.cy=d[3]+(e.clientY-d[1])/mg.sc;mgDraw()});
+  const up=()=>{d=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)};
+INFO.mgraph.click=(e,P)=>{const f=e.target.closest('[data-gf]');if(f){mg.f=f.dataset.gf;const y=P.scrollTop;infoRender('mgraph');P.scrollTop=y;const s=P.querySelector('.mgfam [aria-pressed=true]');if(s)s.parentNode.scrollLeft=Math.max(0,s.offsetLeft-s.parentNode.clientWidth/2+s.clientWidth/2);return}
+  const z=e.target.closest('[data-gz]');if(z){const v=+z.dataset.gz;if(v===0){mg.sc=32;mg.cx=0;mg.cy=0}else mg.sc=Math.max(4,Math.min(200,mg.sc*(v>0?1.5:1/1.5)));mgDraw();return}
+  const g=e.target.closest('[data-ge]');if(g){mg.expr=g.dataset.ge;const i=$('mgexpr');if(i)i.value=mg.expr;mgUpd()}};
+$('P_mgraph').addEventListener('input',e=>{const t=e.target;if(t.dataset.gp){const P=mgP();P[t.dataset.gp]=+t.value;const v=$('mgv_'+t.dataset.gp);if(v)v.textContent=mf(+t.value,2);mgUpd()}else if(t.id==='mgexpr'){mg.expr=t.value;mgUpd()}});
+infoPage('msolve','Калькуляторы-решатели','Введите числа — решение появится по шагам',MS_TABS);
+INFO.msolve.click=(e,P)=>{const s=e.target.closest('[data-mk]');if(s){ms[s.dataset.mk][+s.dataset.mi]=s.dataset.mv;const y=P.scrollTop;infoRender('msolve');P.scrollTop=y}};
+$('P_msolve').addEventListener('input',e=>{const t=e.target;if(!t.dataset.ms)return;ms[t.dataset.ms][+t.dataset.mi]=t.value;const o=$('P_msolve').querySelector('[data-mo="'+t.dataset.ms+'"]');if(o)o.innerHTML=MSF[t.dataset.ms]()});
+infoPage('mform','Формулы по математике','Основные формулы для абитуриента',MF_TABS);
+infoPage('mtest','Тесты для абитуриентов','Выберите тему — каждый раз новые вопросы',[['📝',mtHTML]]);
+INFO.mtest.click=(e,P)=>{const R=()=>{infoRender('mtest')};
+  const t=e.target.closest('[data-mtt]');if(t){mt.top=t.dataset.mtt;const y=P.scrollTop;R();P.scrollTop=y;return}
+  const n=e.target.closest('[data-mtn]');if(n){mt.n=+n.dataset.mtn;const y=P.scrollTop;R();P.scrollTop=y;return}
+  if(e.target.closest('[data-mtgo]')){mt.qs=mtGen();mt.i=0;mt.ans=[];mt.t0=Date.now();R();return}
+  if(e.target.closest('[data-mtback]')){mt.qs=null;R();return}
+  const a=e.target.closest('[data-mta]');if(a&&mt.qs&&mt.ans[mt.i]==null){mt.ans[mt.i]=+a.dataset.mta;const y=P.scrollTop;R();P.scrollTop=y;return}
+  if(e.target.closest('[data-mtn2]')){mt.i++;if(mt.i>=mt.qs.length){const ok=mt.ans.filter((x,i)=>x===mt.qs[i].a).length,pc=Math.round(ok/mt.qs.length*100);if(mt.best[mt.top]==null||pc>mt.best[mt.top]){mt.best[mt.top]=pc;try{localStorage.setItem('koinot-mt',JSON.stringify(mt.best))}catch(x){}}}R();return}};
 
 LAB2D.push(...Object.keys(INFO));PHYS.push('pbilim','plish');{const A=['acal','amars','aexo','arock','amyth'];ASTRO.push(...A);ASTRO2.push(...A);}
 
